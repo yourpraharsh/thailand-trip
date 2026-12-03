@@ -578,12 +578,30 @@ const maps = q => "https://www.google.com/maps/search/?api=1&query=" + encodeURI
 
 /* Approximate opening hours, highlighted next to each place. Check on the day. */
 const CLOSES = {
-  "White Temple":"~8am–5pm", "Black House":"~9am–5pm", "Blue Temple":"~7am–8pm", "Happy Street":"Sun evenings, till ~10pm",
-  "Clock tower light show":"7, 8 and 9pm", "Night Bazaar":"till ~midnight", "Wat Pho":"~8am–6:30pm", "Wat Arun":"~8am–6pm",
-  "Doi Suthep":"till ~8pm", "Green Bus":"be there by 15:00"
+  "Clock tower light show":"7, 8 and 9pm", "Green Bus":"be there by 15:00"
+};
+// Opening hours from Google Maps (checked Dec 2026), keyed by the map search. Holidays (31 Dec, 1 Jan) may differ.
+const HOURS = {
+  "Wat Rong Khun White Temple Chiang Rai":"8am–5pm", "Baan Dam Museum Chiang Rai":"9am–5pm",
+  "Wat Huay Pla Kang Chiang Rai":"7am–9pm", "Wat Rong Suea Ten Blue Temple Chiang Rai":"7am–8pm",
+  "Wat Phra Kaew Chiang Rai":"7am–6pm", "San Khong Noi Road Sunday Walking Street Chiang Rai":"Sundays 4–10pm",
+  "Jetyod Road Chiang Rai":"bars ~5pm–1am", "Chiang Mai Night Bazaar":"5pm–midnight",
+  "Wat Umong Chiang Mai":"4am–8pm", "Wat Phra That Doi Suthep":"5am–9pm",
+  "The Islander Chiang Mai":"reception 9am–10pm", "Wat Phra Singh Chiang Mai":"5:30am–7:30pm",
+  "Wat Chedi Luang Chiang Mai":"5am–10:30pm", "Tha Phae Gate Chiang Mai":"open 24 h",
+  "Anchan Vegetarian Restaurant Chiang Mai":"11:30am–8pm, closed Mon", "Goodsouls Kitchen Chiang Mai":"8am–10pm",
+  "North Gate Jazz Co-Op Chiang Mai":"7pm–midnight",
+  "Cafe Amazon Experience Flagship Store Ari Bangkok":"7am–8pm", "Grand Palace Bangkok":"8:30am–3:30pm",
+  "Wat Pho Bangkok":"8am–7:30pm", "Wat Arun Bangkok":"8am–6pm",
+  "Supanniga Eating Room Tha Tien Bangkok":"11am–10pm", "% Arabica Bangkok Empire Tower":"7am–9pm",
+  "CentralWorld Bangkok":"mall 10am–10pm; countdown is outdoors", "ICONSIAM Bangkok":"mall 10am–10pm",
+  "On Store Bangkok One Bangkok":"10am–10pm", "TSUTAYA BOOKSTORE One Bangkok":"10am–10pm",
+  "Lumphini Park Bangkok":"4:30am–10pm", "Khao Rang Viewpoint Phuket":"open 24 h",
+  "Phi Phi Viewpoint":"6am–7:30pm", "Garlic 1992 Phi Phi":"11am–11pm"
 };
 const CLOSE_KEYS = Object.keys(CLOSES).sort((a, b) => b.length - a.length);
-const closeTag = title => { const k = CLOSE_KEYS.find(k => String(title).includes(k)); return k ? ` <span class="closetag">⏰ ${CLOSES[k]}</span>` : ""; };
+const closeTag = (title, q) => { const h = q && HOURS[q]; if (h) return ` <span class="closetag" title="Google Maps hours; holidays may differ">⏰ ${h}</span>`;
+  const k = CLOSE_KEYS.find(k => String(title).includes(k)); return k ? ` <span class="closetag">⏰ ${CLOSES[k]}</span>` : ""; };
 
 const CITY_ORDER = ["rai","mai","bkk","pkt","pp"];
 const CITY = {
@@ -875,10 +893,11 @@ const days = [
     ["13:30","sleep","Thai massage, then rest","About ฿300–400 for an hour.","Thai massage Old City Chiang Mai"],
     ["~16:00","food","Evening cooking class","Market tour, then cook (and eat) dinner. Most schools do vegetarian versions.","cooking class Chiang Mai"],
     ["21:00","drink","North Gate Jazz Co-op","Live jazz spilling onto the street. Zoe in Yellow for a louder night.","North Gate Jazz Co-Op Chiang Mai",{opts:OPT.cmNight}]]},
-  {id:"thu-31", city:"bkk", place:"bkk", d:"Thu 31", move:["mai","bkk"], sum:"Meet her at the Café Amazon flagship and walk Ari’s café lanes, Grand Palace, Wat Pho and Wat Arun, late lunch facing Wat Arun, sunset boat, % Arabica on the 55th floor, Khao San and Chinatown at night, then the CentralWorld fireworks.", todo:[
+  {id:"thu-31", city:"bkk", place:"bkk", d:"Thu 31", move:["mai","bkk"], sum:"Meet her at the Café Amazon flagship and walk Ari’s café lanes, Grand Palace, Wat Pho and Wat Arun, late lunch facing Wat Arun through sunset, an evening boat past the lit-up temples, % Arabica on the 55th floor, the TSUTAYA bookstore, Khao San and Chinatown at night, then the CentralWorld fireworks.", todo:[
     ["Morning","Eat breakfast: no meal on SL 507"],
     ["Her","Drop her big bag at Mercure, then BTS Sala Daeng → Siam → Ari (~30 min); leave by ~11:40 to meet at Café Amazon around 12:15"],
     ["Wear","Long trousers and covered shoulders: the Grand Palace is strict"],
+    ["18:10","Be at Tha Tien pier (N8) for the evening boat; last boats around 19:00"],
     ["Night","Trains for the countdown; don’t count on a Grab around midnight"]], stops:[
     ["10:30","plane","Fly CNX → DMK","SL 507, lands 11:45 at Terminal 2. PNR JVDLRM. Backpack only, so no hotel stop.",AP.DMK,{cta:[["Web check-in",URL_.lion]]}],
     ["12:00","car","Grab from DMK to Ari","20–25 minutes; Ari is on the way into the city.","Cafe Amazon Experience Flagship Store Ari Bangkok"],
@@ -888,18 +907,19 @@ const days = [
     ["13:40","temple","Grand Palace and Wat Phra Kaew","The Emerald Buddha. Ticket office closes 15:30; ~฿500. Strictest dress code.","Grand Palace Bangkok"],
     ["14:45","temple","Wat Pho","10 minutes’ walk south. The Reclining Buddha.","Wat Pho Bangkok"],
     ["15:45","temple","Wat Arun","Cross-river ferry from Tha Tien. Climb the central tower. Leave by ~16:40.","Wat Arun Bangkok"],
-    ["16:50","food","Late lunch by Tha Tien, facing Wat Arun","Supanniga Eating Room’s rooftop has the classic view (check its vegetarian options); otherwise the small places around Tha Tien.","Supanniga Eating Room Tha Tien Bangkok",{opts:OPT.bkkVeg}],
-    ["17:30","boat","Sunset boat from Tha Tien to Sathorn pier","Chao Phraya boat downstream past the temples as the sun sets (~17:55), about 25 minutes.","Sathorn Pier Bangkok"],
-    ["17:55","bus","BTS Saphan Taksin → Chong Nonsi","Two stops; Saphan Taksin is right above Sathorn pier.","Chong Nonsi BTS station Bangkok"],
-    ["18:05","coffee","% Arabica, 55th floor, Empire Tower","The skyline lit up on New Year’s Eve; open until 21:00. Exit 5, then the EA lift at the back of the lobby. No entry fee; buy a drink. Small and first-come, so expect a wait.","% Arabica Bangkok Empire Tower"],
-    ["19:00","car","Grab to Khao San","About 30 minutes; allow more for New Year’s Eve traffic.","Khao San Road Bangkok"],
-    ["19:30","drink","Khao San Road and Soi Rambuttri at night","Neon, music from every bar, street food and the New Year’s Eve crowd.","Khao San Road Bangkok"],
-    ["20:45","car","Tuk-tuk to Chinatown","About 15 minutes.","Yaowarat Road Bangkok"],
-    ["21:00","food","Chinatown at night: street-food dinner","Yaowarat Road, Wat Mangkon Kamalawat, Soi Nana bars. Look for yellow jay flags.","Yaowarat Road Bangkok",{opts:OPT.bkkVeg}],
-    ["22:15","drink","Optional: Wallflowers Upstairs rooftop","Garden rooftop bar with live music near Soi Nana, open 18:00–01:00. New Year’s Eve may mean a cover or bookings; check ahead.","Wallflowers Upstairs Bangkok",{cta:[["Time Out","https://www.timeout.com/bangkok/bars/wallflowers-upstairs"]]}],
+    ["16:50","food","Late lunch by Tha Tien, facing Wat Arun","Supanniga Eating Room’s rooftop has the classic view (check its vegetarian options); otherwise the small places around Tha Tien. Stay through sunset (~17:55), then walk down to the pier by 18:10.","Supanniga Eating Room Tha Tien Bangkok",{opts:OPT.bkkVeg}],
+    ["18:15","boat","Evening boat past the lit-up temples: Tha Tien pier (N8) → Sathorn","Board at Tha Tien pier (N8), at the end of Soi Tha Tien off Maharat Road, about 5 minutes’ walk from Wat Pho and Supanniga. Ride downstream about 25 minutes: Wat Arun lit up on your right, the Grand Palace and Wat Pho on your left. Take whichever public boat comes first: the orange-flag Chao Phraya Express (pay on board, about ฿16) or a ThaiGo electric boat (ThaiGo day pass, ₹132 on Klook). Last boats run around 19:00, so ask at the pier in the afternoon. Missed it? Take the ฿5 cross-river ferry to Wat Arun and back for the lit view, then the MRT from Sanam Chai to Silom.","Tha Tien Pier Bangkok",{cta:[["Directions to Tha Tien pier","https://www.google.com/maps/dir/?api=1&destination=Tha+Tien+Pier+N8+Bangkok&travelmode=walking"],["ThaiGo day pass","https://www.klook.com/en-IN/search/?query=thai%20go%20day%20pass"]]}],
+    ["18:40","bus","BTS Saphan Taksin → Chong Nonsi","Two stops; Saphan Taksin is right above Sathorn pier.","Chong Nonsi BTS station Bangkok"],
+    ["18:55","coffee","% Arabica, 55th floor, Empire Tower","The skyline lit up on New Year’s Eve; open until 21:00. Exit 5, then the EA lift at the back of the lobby. No entry fee; buy a drink. Small and first-come, so expect a wait.","% Arabica Bangkok Empire Tower"],
+    ["19:40","car","Grab to One Bangkok","About 10 minutes from Empire Tower; allow more for New Year’s Eve traffic.","TSUTAYA BOOKSTORE One Bangkok"],
+    ["19:50","book","TSUTAYA BOOKSTORE, One Bangkok","Japanese bookstore and café over two floors (The Storeys, level G). Open till 22:00 on Google Maps; check New Year’s Eve hours. About 40 minutes.","TSUTAYA BOOKSTORE One Bangkok"],
+    ["20:30","car","Grab to Khao San","About 35 minutes; allow more for New Year’s Eve traffic.","Khao San Road Bangkok"],
+    ["21:05","drink","Khao San Road and Soi Rambuttri at night","Neon, music from every bar, street food and the New Year’s Eve crowd.","Khao San Road Bangkok"],
+    ["22:00","car","Tuk-tuk to Chinatown","About 15 minutes.","Yaowarat Road Bangkok"],
+    ["22:15","food","Chinatown at night: street-food dinner","Yaowarat Road, Wat Mangkon Kamalawat, Soi Nana bars. Look for yellow jay flags.","Yaowarat Road Bangkok",{opts:OPT.bkkVeg}],
     ["23:00","bus","MRT Wat Mangkon → Silom, BTS Sala Daeng → Siam","About 30 minutes. Late-night service isn’t confirmed yet; check before the night.","Siam BTS station Bangkok"],
     ["23:30","sunset","CentralWorld fireworks","The countdown is at CentralWorld Square on Ratchaprasong, about 10 minutes’ walk along the skywalk from Siam. Fireworks and a drone show over the junction at midnight. Arriving at 23:30 you’ll be at the edges, but the fireworks are overhead so you’ll still see them. If trains stop, Mercure is about a 45-minute walk.","CentralWorld Bangkok"]]},
-  {id:"fri-1", city:"pkt", place:"pkt", d:"Fri 1", move:["bkk","pkt"], sum:"Sleep in, the On store, a run in Lumphini, coffee at Tsutaya, fly to Phuket, Mai Khao, Phuket Old Town.", todo:[
+  {id:"fri-1", city:"pkt", place:"pkt", d:"Fri 1", move:["bkk","pkt"], sum:"Sleep in, the On store, a run in Lumphini, a quick coffee, fly to Phuket, Mai Khao, Phuket Old Town.", todo:[
     ["12:00","Check out of Mercure"],
     ["By 12:00","Grab from Mercure to Don Mueang (12:30 at the latest)"],
     ["At HKT","Go straight to Mai Khao once her bag arrives"]], stops:[
@@ -907,7 +927,7 @@ const days = [
     ["9:40","bus","MRT Sam Yan → Lumphini","Two stops, about 10 minutes; or a 25-minute walk.","Lumphini MRT station Bangkok"],
     ["10:00","shop","On store, One Bangkok","The Storeys, 1st floor, right by Lumphini Park. Opens 10:00.","On Store Bangkok One Bangkok",{cta:[["Store info","https://www.on.com/en-in/explore/stores/bangkok-one-bangkok"]]}],
     ["10:20","run","Run in Lumphini Park","Around the lake, about 40 minutes. It’ll be ~30°C by now: carry water and keep it easy.","Lumphini Park Bangkok"],
-    ["11:00","book","TSUTAYA BOOKSTORE + coffee","Same building (The Storeys, level G). Coffee at its Book & Café (Wawee Coffee). Check New Year’s Day hours.","TSUTAYA BOOKSTORE One Bangkok"],
+    ["11:00","coffee","Quick coffee, One Bangkok","Wawee Coffee inside TSUTAYA (The Storeys, level G) or any café in the building; you saw the bookstore last night. Check New Year’s Day hours.","TSUTAYA BOOKSTORE One Bangkok"],
     ["11:30","hotel","Back to Mercure, shower, check out","MRT Lumphini → Sam Yan. Check-out is 12:00.","Mercure Bangkok Surawong"],
     ["12:00","car","Grab from Mercure to DMK","35–45 minutes on the tollway, arriving ~12:45; Grab because of her 15 kg bag. Leave by 12:30 at the latest. Bag drop closes 14:15.",AP.DMK],
     ["15:15","plane","Fly DMK → HKT","FD 3017, lands 16:50. You: SCG5JP. Her: DI987X (seat 34F, 15 kg bag).",AP.HKT,{cta:[["Web check-in",URL_.airasia]],cut:[["14:15","bag drop closes"],["14:55","gate closes"]]}],
@@ -1000,16 +1020,16 @@ const places = {
     ["Thu 31","13:40","temple","Grand Palace and Wat Phra Kaew","The Emerald Buddha; ticket office closes 15:30.","Grand Palace Bangkok"],
     ["Thu 31","14:45","temple","Wat Pho","The Reclining Buddha.","Wat Pho Bangkok",null,null,"a-watpho"],
     ["Thu 31","15:45","temple","Wat Arun","Riverside temple; ferry from Tha Tien.","Wat Arun Bangkok"],
-    ["Thu 31","17:30","boat","Sunset boat to Sathorn","Tha Tien → Sathorn on the Chao Phraya at sunset.","Sathorn Pier Bangkok"],
-    ["Thu 31","18:05","coffee","% Arabica, 55th floor","The skyline at night.","% Arabica Bangkok Empire Tower"],
-    ["Thu 31","19:30","drink","Khao San Road at night","Neon, bars, the New Year’s Eve crowd.","Khao San Road Bangkok"],
-    ["Thu 31","21:00","food","Chinatown (Yaowarat)","Street food and neon.","Yaowarat Road Bangkok"],
-    ["Thu 31","22:15","drink","Wallflowers Upstairs (optional)","Chinatown rooftop bar, live music.","Wallflowers Upstairs Bangkok"],
+    ["Thu 31","18:15","boat","Evening boat past the lit temples","Public boat from Tha Tien pier (N8) to Sathorn: Wat Arun and the Grand Palace lit up. Last boats around 19:00.","Tha Tien Pier Bangkok"],
+    ["Thu 31","18:55","coffee","% Arabica, 55th floor","The skyline at night.","% Arabica Bangkok Empire Tower"],
+    ["Thu 31","19:50","book","TSUTAYA BOOKSTORE, One Bangkok","Japanese bookstore with a café; open till 22:00.","TSUTAYA BOOKSTORE One Bangkok"],
+    ["Thu 31","21:05","drink","Khao San Road at night","Neon, bars, the New Year’s Eve crowd.","Khao San Road Bangkok"],
+    ["Thu 31","22:15","food","Chinatown (Yaowarat)","Street food and neon.","Yaowarat Road Bangkok"],
     ["Thu 31","23:30","sunset","CentralWorld countdown","Fireworks and drone show over Ratchaprasong, 10 minutes’ walk from Siam.","CentralWorld Bangkok",null,null,"a-countdown"],
     ["Thu 31","Alt.","sunset","ICONSIAM riverside fireworks","Biggest show, but slow to get back from.","ICONSIAM Bangkok"],
     ["Fri 1","10:00","shop","On store, One Bangkok","Running brand’s store by Lumphini Park; opens 10:00.","On Store Bangkok One Bangkok"],
     ["Fri 1","10:20","run","Lumphini Park","Run around the lake.","Lumphini Park Bangkok"],
-    ["Fri 1","11:00","book","TSUTAYA BOOKSTORE, One Bangkok","Japanese bookstore with a café; coffee here.","TSUTAYA BOOKSTORE One Bangkok"]],
+    ["Fri 1","11:00","coffee","Quick coffee, One Bangkok","Wawee Coffee inside TSUTAYA, after the run.","TSUTAYA BOOKSTORE One Bangkok"]],
   pkt:[
     ["Fri 1","~17:35","plane","Mai Khao Beach","Planes landing low over the beach.","Mai Khao Beach plane spotting Phuket",null,null,"a-maikhao"],
     ["Fri 1","20:00","art","Phuket Old Town","Sino-Portuguese shophouses on Thalang Road and Soi Romanee.","Thalang Road Phuket Old Town"],
@@ -1040,8 +1060,8 @@ const food = {
     ["Wed 30","~16:00","food","Cooking class dinner","You eat what you cook.","cooking class Chiang Mai"],
     ["Wed 30","21:00","drink","Live music and bars","North Gate Jazz, Zoe in Yellow, Thapae East.","North Gate Jazz Co-Op Chiang Mai",null,OPT.cmNight]],
   bkk:[
-    ["Thu 31","16:50","food","Late lunch facing Wat Arun","Supanniga Eating Room rooftop or small places by Tha Tien; or the 90s pizza place if it’s nearby.","Supanniga Eating Room Tha Tien Bangkok",null,OPT.bkkVeg],
-    ["Thu 31","21:00","food","New Year’s Eve dinner","Chinatown jay stalls, or May Kaidee for vegan Thai.","Yaowarat Road Bangkok",null,OPT.bkkVeg]],
+    ["Thu 31","16:50","food","Late lunch facing Wat Arun","Supanniga Eating Room rooftop or small places by Tha Tien; stay through sunset; or the 90s pizza place if it’s nearby.","Supanniga Eating Room Tha Tien Bangkok",null,OPT.bkkVeg],
+    ["Thu 31","22:15","food","New Year’s Eve dinner","Chinatown jay stalls, or May Kaidee for vegan Thai.","Yaowarat Road Bangkok",null,OPT.bkkVeg]],
   pkt:[
     ["Fri 1","20:00","food","Dinner in Phuket Old Town","Thalang Road area.","Thalang Road Phuket Old Town",null,OPT.pktOld],
     ["Mon 4","19:30","food","Dinner in Patong","Indian vegetarian is easy to find.","vegetarian Indian restaurant Patong",null,OPT.patong],
@@ -1344,7 +1364,7 @@ document.getElementById("dayList").innerHTML = days.map(x => `
       return `<li><a class="row" href="${maps(s[4])}" target="_blank" rel="noopener" aria-label="${esc(s[2])}, open in Google Maps">
         <span class="t">${s[0]}</span>
         <span class="k">${ic(s[1])}</span>
-        <span class="n">${s[2]}${closeTag(s[2])}${s[3]?`<span class="d">${s[3]}</span>`:""}</span>
+        <span class="n">${s[2]}${closeTag(s[2],s[4])}${s[3]?`<span class="d">${s[3]}</span>`:""}</span>
         <span class="go">${ic("ext")}</span>
       </a>${ex?`<div class="act">${cutHtml(ex.cut)}${(ex.cta||[]).map(c => cta(c[0], c[1])).join("")}${optsHtml(ex.opts)}</div>`:""}</li>`;
     }).join("")}
@@ -1386,7 +1406,7 @@ const actInfo = a => { if (!a) return ""; const free = a.status === "Free";
   return `<div class="act"><div class="ainfo"><div class="ai-top"><span class="status ${free?"ok":"todo"}">${a.status}</span><b class="ai-price">${a.price}</b><span class="ai-when">${a.when}</span></div><p class="ai-tip">${a.tip}</p>${a.status === "To book" ? refField(a.key) : ""}${a.cta.length ? `<div class="links">${a.cta.map(c => cta(c[0], c[1])).join("")}</div>` : ""}</div></div>`; };
 const listTab = data => city => `<ul class="stops">${data[city].map((p, i, arr) => dateSep(i, arr, q => q[0], "li") + `<li><a class="row" href="${maps(p[5])}" target="_blank" rel="noopener" aria-label="${esc(p[3])}, open in Google Maps">
   <span class="t">${p[0]}<br><span style="font-weight:500">${p[1]}</span></span><span class="k">${ic(p[2])}</span>
-  <span class="n">${p[3]}${closeTag(p[3])}<span class="d">${p[4]}</span></span><span class="go">${ic("ext")}</span></a>
+  <span class="n">${p[3]}${closeTag(p[3],p[5])}<span class="d">${p[4]}</span></span><span class="go">${ic("ext")}</span></a>
   ${p[8] ? actInfo(ACT[p[8]]) : ""}${p[6]?`<div class="act">${cta(p[6][0], p[6][1])}</div>`:""}${p[7]?`<div class="act">${optsHtml(p[7])}</div>`:""}</li>`).join("")}</ul>`;
 const CR_GUIDE = [
   ["🚶 Walk", ["Wat Phra Kaew","Wat Phra Singh","Wat Chiang Yuen","Wat Mung Muang","Blue Temple"]],
