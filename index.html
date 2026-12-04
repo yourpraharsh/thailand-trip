@@ -464,6 +464,9 @@ button.doc{font:inherit;text-align:left;cursor:pointer;width:100%}
 .doc .dt small{font-size:12.5px;color:var(--muted)}
 .doc .do{font-size:12.5px;font-weight:600;color:var(--bkk);white-space:nowrap}
 .vibes{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}
+.vibes i.run{background:var(--ok-soft);border-color:var(--ok);color:var(--ok);font-weight:650}
+.runlocs{display:flex;flex-direction:column;gap:6px;margin:8px 0 4px}.runloc{display:flex;gap:6px;align-items:flex-start;font-size:13.5px;font-weight:400;line-height:1.4;color:var(--ink);text-decoration:none;padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:var(--bg)}.runloc b{color:var(--ok);flex:none;min-width:44px}.runloc svg{flex:none;width:14px;height:14px;margin-left:auto;margin-top:2px;color:var(--muted)}.runroute{font-size:13px;font-weight:400;color:var(--muted);padding-left:10px}
+.runsum{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}.runsum span{font-size:13px;font-weight:600;padding:6px 12px;border-radius:999px;background:var(--ok-soft);color:var(--ok)}
 .vibes i{font-style:normal;font-weight:500;font-size:11.5px;line-height:1;padding:4px 8px;border-radius:999px;background:var(--bg);border:1px solid var(--line);color:var(--ink);white-space:nowrap}
 .fvp{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px}
 .fvp i{font-style:normal;font-size:12px;line-height:1;padding:5px 9px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink);white-space:nowrap}
@@ -557,6 +560,7 @@ footer{padding:26px 0 40px;color:var(--muted);font-size:13px}
     <div class="callout" id="vegTip"></div>
     <p class="legend"><span class="vdot" aria-hidden="true"></span> Vegetarian or vegan</p><div class="ptabs" role="tablist" id="ftabs"></div><div id="flist" role="tabpanel"></div></section>
   <section id="days"><div class="sechead"><h2>Day by day</h2><button type="button" class="chip" id="dayAll">Expand all</button></div><p class="wxnote" id="wxNote">Typical late-December weather for now. The live forecast takes over once your dates are within 16 days (from about 11 Dec). 📍 shows the place each day’s weather is for.</p><div class="wxstrip" id="wxStrip"></div><div id="dayList"></div></section>
+  <section id="runs"><h2>Runs</h2><p class="wxnote">Every run on the trip, in order, with the exact start and finish. Tap a location to open it in Google Maps.</p><div id="runList"></div></section>
   <section id="sleep"><h2>Sleep</h2><p class="wxnote">Estimated from your day plans. 🌙 late night · ⏰ early start · 😴 a chance to catch up. She follows the same pattern from 31 Dec.</p><div class="slsum" id="slSum"></div><div id="slList"></div></section>
   <section id="budget"><h2>Budget</h2><div class="ptabs" role="tablist" id="btabs"></div><div class="budget" id="budgetList"></div></section>
   <section id="checklist"><h2>Still to do</h2><p class="wxnote">Drag ⠿ to move a task to another week. Tap any text to edit it.</p><ul class="todo" id="todoList"></ul><button type="button" class="chip" id="todoReset" style="margin-top:10px">Reset to the original list</button></section>
@@ -610,9 +614,9 @@ const VIBE = {
   "Wat Rong Khun White Temple Chiang Rai":"CIU","Baan Dam Museum Chiang Rai":"UI","Wat Huay Pla Kang Chiang Rai":"ILP",
   "Lalitta Cafe Chiang Rai":"IS","Wat Rong Suea Ten Blue Temple Chiang Rai":"CI","Chivit Thamma Da Chiang Rai":"SIF",
   "Wat Phra Kaew Chiang Rai":"PSG","CAT n A CUP Cat Cafe Chiang Rai":"KS","Jetyod Road Chiang Rai":"NV","Kalae Cafe Nangnon Coffee Chiang Rai":"SFG",
-  "BigBoy Elephant Chiang Mai":"UK","Wat Umong Chiang Mai":"PSG","Nimmanhaemin Road Chiang Mai":"TIH","Wat Phra That Doi Suthep":"CPL",
+  "BigBoy Elephant Chiang Mai":"UK","Wat Umong Chiang Mai":"PSG","Nimmanhaemin Road Chiang Mai":"TIH","Yayee Rooftop Bar Chiang Mai":"TIL","Wat Phra That Doi Suthep":"CPL",
   "Chiang Mai Night Bazaar":"FHV","Zoe in Yellow Chiang Mai":"N","Tha Phae Gate Chiang Mai":"CA","Wat Phra Singh Chiang Mai":"CP",
-  "Wat Chedi Luang Chiang Mai":"CPI","Wat Phan Tao Chiang Mai":"GPI","Blendory Studio Chiang Mai":"US","The Best Thai Cooking Course Chiang Mai":"UF",
+  "Wat Chedi Luang Chiang Mai":"CPI","Wat Phan Tao Chiang Mai":"GPI","Wat Pha Lat Chiang Mai":"GPA","Wat Sri Suphan Chiang Mai":"UIP","Blendory Studio Chiang Mai":"US","The Best Thai Cooking Course Chiang Mai":"UF",
   "Anchan Vegetarian Restaurant Chiang Mai":"F","Goodsouls Kitchen Chiang Mai":"FS","North Gate Jazz Co-Op Chiang Mai":"NU",
   "Cafe Amazon Experience Flagship Store Ari Bangkok":"TI","Soi Ari 1 Bangkok":"TS","Grand Palace Bangkok":"CIP","Wat Pho Bangkok":"CP",
   "Wat Arun Bangkok":"CI","Tha Tien Pier Bangkok":"UI","% Arabica Bangkok Empire Tower":"TIL","TSUTAYA BOOKSTORE One Bangkok":"TI",
@@ -622,7 +626,7 @@ const VIBE = {
   "vegetarian Indian restaurant Patong":"F","Loh Dalum Beach Phi Phi":"WN","Phi Phi Viewpoint":"LIA","Maya Bay Phi Phi Leh":"CBI",
   "Pileh Lagoon Phi Phi":"BU","Bamboo Island Phi Phi":"BSW","Long Beach Phi Phi":"BSW","Garlic 1992 Phi Phi":"F"
 };
-const vibeTags = q => { const v = VIBE[q]; return v ? `<span class="vibes">${[...v].map(k => `<i>${VT[k]}</i>`).join("")}</span>` : ""; };
+const vibeTags = (q, icon) => { const v = VIBE[q] || "", run = icon === "run"; return (v || run) ? `<span class="vibes">${run ? `<i class="run">🏃 Run</i>` : ""}${[...v].filter(k => !(run && k === "A")).map(k => `<i>${VT[k]}</i>`).join("")}</span>` : ""; };
 const CLOSES = {
   "Clock tower light show":"7, 8 and 9pm", "Green Bus":"be there by 17:30"
 };
@@ -632,9 +636,9 @@ const HOURS = {
   "Wat Huay Pla Kang Chiang Rai":"7am–9pm", "Wat Rong Suea Ten Blue Temple Chiang Rai":"7am–8pm",
   "Wat Phra Kaew Chiang Rai":"7am–6pm", "Lalitta Cafe Chiang Rai":"8am–7:30pm", "Chivit Thamma Da Chiang Rai":"9am–10pm", "Kalae Cafe Nangnon Coffee Chiang Rai":"8am–5pm", "CAT n A CUP Cat Cafe Chiang Rai":"11:30am–9pm", "San Khong Noi Road Sunday Walking Street Chiang Rai":"Sundays 4–10pm",
   "Jetyod Road Chiang Rai":"bars ~5pm–1am", "Chiang Mai Night Bazaar":"5pm–midnight",
-  "Wat Umong Chiang Mai":"4am–8pm", "Wat Phra That Doi Suthep":"5am–9pm",
+  "Wat Umong Chiang Mai":"4am–8pm", "Wat Phra That Doi Suthep":"5am–9pm", "Yayee Rooftop Bar Chiang Mai":"5pm–midnight",
   "The Islander Chiang Mai":"reception 9am–10pm", "Wat Phra Singh Chiang Mai":"5:30am–7:30pm",
-  "Wat Chedi Luang Chiang Mai":"5am–10:30pm", "Tha Phae Gate Chiang Mai":"open 24 h",
+  "Wat Chedi Luang Chiang Mai":"5am–10:30pm", "Wat Sri Suphan Chiang Mai":"10am–5pm", "Tha Phae Gate Chiang Mai":"open 24 h",
   "Anchan Vegetarian Restaurant Chiang Mai":"11:30am–8pm, closed Mon", "Goodsouls Kitchen Chiang Mai":"8am–10pm",
   "North Gate Jazz Co-Op Chiang Mai":"7pm–midnight", "Blendory Studio Chiang Mai":"10am–5pm, closed Sat–Sun",
   "Cafe Amazon Experience Flagship Store Ari Bangkok":"7am–8pm", "Grand Palace Bangkok":"8:30am–3:30pm",
@@ -921,21 +925,25 @@ const days = [
     ["17:30","bus","At Terminal 1","Show the printed ticket and your passport.","Chiang Rai Bus Terminal 1"],
     ["18:00","bus","Green Bus X111 → Chiang Mai (last bus)","Booked on 12Go: #ABILGTG, seat 4A (left window), GreenBus Express. Arrives Chiang Mai Bus Terminal 3 (Arcade) at 21:45. Show the 12Go voucher (screenshot or print) with your actual passport (T7132119 is on the voucher); check in 30 minutes before. The AC is very cold: keep a layer out of your bag. Green Bus hotline +66 53 266 480.","Chiang Rai Bus Terminal 1"],
     ["~22:15","bed","Check in at Angmo","Grab from Arcade Terminal 3, about 15–20 minutes. Reception closes at 22:00, so ask Angmo for the front-door code beforehand. Pay the ฿1,820 balance in cash the next day. Grab a bite on the way; bed by 23:00 for the 7:00 BigBoy pickup.","Angmo Hostel by Amaka Chiang Mai"]]},
-  {id:"tue-29", city:"mai", place:"mai", d:"Tue 29", sum:"BigBoy elephant sanctuary, Wat Umong, Nimman cafés, Doi Suthep sunset, dinner at the Night Bazaar, then the Zoe in Yellow bars.", todo:[
+  {id:"tue-29", city:"mai", place:"mai", d:"Tue 29", sum:"BigBoy elephant sanctuary, Wat Umong, Nimman cafés, a rooftop sunset in Nimman, dinner at the Night Bazaar, then the Zoe in Yellow bars.", todo:[
     ["Night before","Confirm the BigBoy pickup (7:00–7:30 at Angmo)"],
-    ["Bring","Change of clothes, sunscreen, insect repellent, a light layer for Doi Suthep"]], stops:[
+    ["Bring","Change of clothes, sunscreen, insect repellent"],
+    ["Night","Alarm for 5:15 and a Grab for 5:45 tomorrow: Doi Suthep sunrise"]], stops:[
     ["7:00","paw","BigBoy Elephant: observation program","Pickup 7:00–7:30 at Angmo, back around 14:00. No touching or riding: you prepare their food and vitamins, place it out and watch from a distance, plus a Pad Thai workshop. ฿1,300, cash at the Angmo desk. Bring sunscreen and insect repellent.","BigBoy Elephant Chiang Mai"],
     ["14:30","temple","Wat Umong","Forest temple with tunnels, near Nimman and on the way up to Doi Suthep.","Wat Umong Chiang Mai"],
     ["15:30","coffee","Nimman cafés","Coffee and a veg late lunch.","Nimmanhaemin Road Chiang Mai",{opts:OPT.cmNimman}],
-    ["~17:00","mountain","Doi Suthep for sunset","Grab up ฿300–400, or a red songthaew from Chiang Mai University. Entry about ฿30.","Wat Phra That Doi Suthep"],
-    ["19:15","shop","Night Bazaar and Anusarn market: dinner and a wander","Grab straight down from Doi Suthep (about 40 minutes). Food courts at Anusarn and Kalare, stalls along Chang Klan Road; plenty of vegetarian stalls. Open till midnight.","Chiang Mai Night Bazaar"],
-    ["~21:15","drink","Zoe in Yellow bars","About 10 minutes by Grab or tuk-tuk from the Night Bazaar. Open-air bar cluster on Ratvithi Road in the Old City: loud music, backpacker crowd, busy till about midnight. Walkable from Angmo; North Gate Jazz is nearby for something calmer.","Zoe in Yellow Chiang Mai",{opts:OPT.cmNight}]]},
-  {id:"wed-30", city:"mai", place:"mai", d:"Wed 30", sum:"Moat run, Old City temples, khao soi, a herbal inhaler workshop, a massage, the Best Thai Cooking class, live jazz. She lands in Bangkok today.", todo:[
+    ["17:15","drink","Sunset at Yayee Rooftop Bar","Cosy rooftop on Hotel Yayee in Nimman, with Doi Suthep on the skyline. Open from 5pm; sunset is around 17:55. Craft cocktails and bar bites.","Yayee Rooftop Bar Chiang Mai"],
+    ["19:15","shop","Night Bazaar and Anusarn market: dinner and a wander","Grab from Nimman, about 20 minutes. Food courts at Anusarn and Kalare, stalls along Chang Klan Road; plenty of vegetarian stalls. Open till midnight.","Chiang Mai Night Bazaar"],
+    ["~21:15","drink","Zoe in Yellow bars","About 10 minutes by Grab or tuk-tuk from the Night Bazaar. Open-air bar cluster on Ratvithi Road in the Old City: loud music, backpacker crowd, busy till about midnight. Walkable from Angmo; North Gate Jazz is nearby for something calmer. Head back by about 22:45 tonight: sunrise alarm at 5:15.","Zoe in Yellow Chiang Mai",{opts:OPT.cmNight}]]},
+  {id:"wed-30", city:"mai", place:"mai", d:"Wed 30", sum:"Doi Suthep at sunrise, a trail run down past Wat Pha Lat, Old City temples, khao soi, a herbal inhaler workshop, a massage, the Best Thai Cooking class, live jazz. She lands in Bangkok today.", todo:[
     ["Anytime","Web check-in for SL 507 (JVDLRM)", URL_.lion],
     ["Anytime","Web check-in for FD 3017 (SCG5JP)", URL_.airasia],
     ["Night","Pack: leave Angmo at 8:45 tomorrow"]], stops:[
-    ["7:30","run","Morning run: Old City moat loop","About 6.5 km around the moat, starting from Angmo. Flat, shaded in places, quiet at this hour.","Tha Phae Gate Chiang Mai"],
-    ["9:00","temple","Old City temples (walk)","Wat Phra Singh, Wat Chedi Luang, then Wat Phan Tao next door; all walkable from Angmo.","Wat Chedi Luang Chiang Mai"],
+    ["5:45","mountain","Doi Suthep for sunrise","Grab up from Angmo, about 35–40 minutes (฿300–400). Temple opens at 5am, entry about ฿30. Sunrise is around 6:55; late December often brings mist over the city below. Bring a jacket: it's cold at the top.","Wat Phra That Doi Suthep"],
+    ["7:30","run","Trail run down the Monk's Trail","About 5 km downhill, light by now. Upper section from the road just below the temple down to Wat Pha Lat, a jungle temple by a waterfall (~30 min); lower section to the trailhead at the end of Suthep Road (~30 min). Steep, with roots and rocks: grippy shoes, go easy. Ask Angmo where the upper trail leaves the road.","Wat Pha Lat Chiang Mai"],
+    ["8:30","car","Grab back to Angmo","About 15 minutes from the trailhead; quick shower before the temples.","Angmo Hostel by Amaka Chiang Mai"],
+    ["9:15","temple","Old City temples (walk)","Wat Phra Singh, Wat Chedi Luang, then Wat Phan Tao next door; all walkable from Angmo.","Wat Chedi Luang Chiang Mai"],
+    ["10:45","temple","Wat Sri Suphan (Silver Temple)","About 15 minutes' walk south of Chedi Luang, on Wua Lai Road (the silversmith street). The ordination hall is covered entirely in hand-hammered silver. Entry about ฿50; men only inside the silver hall. Grab from here to lunch.","Wat Sri Suphan Chiang Mai"],
     ["11:45","food","Vegan khao soi","Goodsouls Kitchen or Reform Kafé in the Old City.","Goodsouls Kitchen Chiang Mai",{opts:OPT.cmVeg}],
     ["13:00","art","Thai herbal inhaler workshop, Blendory Studio","About an hour: blend your own yadom from Thai herbs and oils, with coconut desserts and tea. Mahidol Road, about 15 minutes south of the Old City by Grab. ₹1,652 on Klook, free cancellation 24 hours ahead; open Mon–Fri 10am–5pm.","Blendory Studio Chiang Mai",{cta:[["Klook","https://www.klook.com/en-IN/search/?query=thai%20herbal%20inhaler%20chiang%20mai"]]}],
     ["14:30","sleep","Thai massage near Angmo","About ฿300–400 for an hour; keep it to ~50 minutes so you’re back for the 15:30 pickup.","Thai massage Old City Chiang Mai"],
@@ -987,7 +995,7 @@ const days = [
   {id:"sat-2", city:"pp", place:"pp", d:"Sat 2", move:["pkt","pp"], sum:"Khao Rang run, late-morning ferry to Phi Phi, wander Tonsai and Loh Dalum, the Viewpoint at sunset, then roam the village and the Loh Dalum fire shows at night.", todo:[
     ["~10:00","Ferry pickup (or a 20-minute Grab to Rassada); check the confirmed time"],
     ["Island","Confirm tomorrow’s boat tour meeting point and time"]], stops:[
-    ["8:00","run","Morning run up Khao Rang (Rang Hill)","About 1.5 km from the Old Town, uphill to a viewpoint over Phuket Town; roughly 45 minutes there and back.","Khao Rang Viewpoint Phuket"],
+    ["8:00","run","Morning run up Khao Rang (Rang Hill)","About 2 km each way from Aekkeko, uphill to a viewpoint over Phuket Town; roughly 45 minutes there and back.","Khao Rang Viewpoint Phuket"],
     ["9:00","coffee","Breakfast in the Old Town","Shower and check out of Aekkeko.","Aekkeko hostel Phuket"],
     ["~10:00","car","Pickup or Grab to Rassada Pier","About 20 minutes. Be at the pier by 10:30.","Rassada Pier Phuket"],
     ["11:00","boat","Ferry Rassada → Tonsai","Big boat, about 2 hours. Check the sailing time when booking.","Rassada Pier Phuket"],
@@ -1031,7 +1039,7 @@ const acts = [
   {key:"a-sanctuary", name:"BigBoy Elephant: observation program", city:"mai", when:"Tue 29, 7:00–14:00", status:"Paid", price:"฿1,365 paid via Angmo (ref 6H2XPX9W9R)", tip:"Observation only: no touching, bathing or riding. Pickup 7:00–7:30 at Angmo, back around 14:00. Includes food prep, a vitamin workshop and a Pad Thai workshop. Paid by card on 4 Dec together with the cooking class (฿2,310 total).", q:"BigBoy Elephant Chiang Mai", cta:[["WhatsApp Angmo","https://wa.me/66808216599"]]},
   {key:"a-cooking", name:"The Best Thai Cooking class", city:"mai", when:"Wed 30, 15:30–20:30", status:"Paid", price:"฿945 paid via Angmo (ref 6H2XPX9W9R)", tip:"6 dishes, groups of 4–10, chef Perm, farm in the rice fields 20–25 minutes north. Pickup 15:30–16:00 at Angmo. Angmo has told the school you’re vegetarian (eggs fine). Paid by card on 4 Dec.", q:"The Best Thai Cooking Course Chiang Mai", cta:[["WhatsApp Angmo","https://wa.me/66808216599"]]},
   {key:"a-inhaler", name:"Thai herbal inhaler workshop", city:"mai", when:"Wed 30, ~13:00", status:"To book", price:"₹1,652 on Klook", tip:"Blendory Studio, Mahidol Road, about 15 minutes by Grab. About an hour, open Mon–Fri 10am–5pm. Free cancellation 24 hours ahead.", q:"Blendory Studio Chiang Mai", cta:[["Klook","https://www.klook.com/en-IN/search/?query=thai%20herbal%20inhaler%20chiang%20mai"]]},
-  {key:"a-doisuthep", name:"Doi Suthep", city:"mai", when:"Tue 29, ~17:00", status:"Free", price:"~฿30 entry", tip:"Sunset over the city. Bring a light jacket. Angmo runs a Monk’s Trail tour (Doi Suthep, Wat Pha Lad, Wat Umong) at ฿500 each with 3+ people; ask if a group is going that afternoon.", q:"Wat Phra That Doi Suthep", cta:[]},
+  {key:"a-doisuthep", name:"Doi Suthep", city:"mai", when:"Wed 30, 5:45", status:"Free", price:"~฿30 entry", tip:"Sunrise over the city, often above the morning mist, then run down the Monk’s Trail past Wat Pha Lat. Bring a light jacket. Angmo runs a Monk’s Trail tour (Doi Suthep, Wat Pha Lad, Wat Umong) at ฿500 each with 3+ people; ask if a group is going that afternoon.", q:"Wat Phra That Doi Suthep", cta:[]},
   {key:"a-watpho", name:"Grand Palace, Wat Pho and Wat Arun", city:"bkk", when:"Thu 31, 13:40–16:40", status:"Pay on the day", price:"~฿500 + ~฿300 + ~฿200", tip:"Cover shoulders and knees. Cross-river ferry from Tha Tien pier.", q:"Wat Pho Bangkok", cta:[]},
   {key:"a-countdown", name:"CentralWorld countdown", city:"bkk", when:"Thu 31, from 23:30", status:"Free", price:"Free", tip:"Fireworks and a drone show over Ratchaprasong at midnight. Arriving at 23:30 means watching from the edges; Siam station is easier than Chit Lom.", q:"CentralWorld Bangkok", cta:[]},
   {key:"a-maikhao", name:"Plane spotting at Mai Khao", city:"pkt", when:"Fri 1, ~17:35–18:30", status:"Free", price:"Free", tip:"Check Flightradar24 at the airport for the landing direction. Stay behind the signs.", q:"Mai Khao Beach plane spotting Phuket", cta:[]},
@@ -1059,13 +1067,15 @@ const places = {
     ["Tue 29","7:00","paw","BigBoy Elephant (observation)","Feed and watch from a distance; back ~14:00.","BigBoy Elephant Chiang Mai",null,null,"a-sanctuary"],
     ["Tue 29","14:30","temple","Wat Umong","Forest temple with tunnels.","Wat Umong Chiang Mai"],
     ["Tue 29","15:30","coffee","Nimman","Cafés, malls and boutiques.","Nimmanhaemin Road Chiang Mai"],
-    ["Tue 29","~17:00","mountain","Doi Suthep","Temple and sunset view over the city.","Wat Phra That Doi Suthep",null,null,"a-doisuthep"],
+    ["Tue 29","17:15","drink","Yayee Rooftop Bar","Rooftop sunset in Nimman, Doi Suthep on the skyline.","Yayee Rooftop Bar Chiang Mai"],
     ["Tue 29","19:15","shop","Night Bazaar and Anusarn market","Dinner and a wander; open till midnight.","Chiang Mai Night Bazaar"],
     ["Tue 29","~21:15","drink","Zoe in Yellow bars","Open-air bar cluster in the Old City.","Zoe in Yellow Chiang Mai"],
-    ["Wed 30","7:30","run","Old City moat run","About 6.5 km loop around the moat from Angmo.","Tha Phae Gate Chiang Mai"],
-    ["Wed 30","9:00","temple","Wat Phra Singh","Classic Lanna temple in the Old City.","Wat Phra Singh Chiang Mai"],
-    ["Wed 30","9:30","temple","Wat Chedi Luang","Huge ruined chedi.","Wat Chedi Luang Chiang Mai"],
+    ["Wed 30","5:45","mountain","Doi Suthep","Temple and sunrise view over the city.","Wat Phra That Doi Suthep",null,null,"a-doisuthep"],
+    ["Wed 30","7:30","temple","Wat Pha Lat","Jungle temple on the Monk's Trail, passed on the run down.","Wat Pha Lat Chiang Mai"],
+    ["Wed 30","9:15","temple","Wat Phra Singh","Classic Lanna temple in the Old City.","Wat Phra Singh Chiang Mai"],
+    ["Wed 30","9:45","temple","Wat Chedi Luang","Huge ruined chedi.","Wat Chedi Luang Chiang Mai"],
     ["Wed 30","10:15","temple","Wat Phan Tao","Teak temple next to Chedi Luang; free and photogenic.","Wat Phan Tao Chiang Mai"],
+    ["Wed 30","10:45","temple","Wat Sri Suphan (Silver Temple)","Hall covered in hand-hammered silver, on Wua Lai Road.","Wat Sri Suphan Chiang Mai"],
     ["Wed 30","13:00","art","Thai herbal inhaler workshop","Blendory Studio: blend your own yadom.","Blendory Studio Chiang Mai",null,null,"a-inhaler"],
     ["Wed 30","15:30","food","The Best Thai Cooking class","Market, then 6 dishes on a farm.","The Best Thai Cooking Course Chiang Mai",null,null,"a-cooking"],
     ["Wed 30","Anytime","art","Tha Phae Gate","The Old City’s east gate, towards the Night Bazaar.","Tha Phae Gate Chiang Mai"]],
@@ -1247,7 +1257,7 @@ document.getElementById("journey").innerHTML = journey.map(n => {
 
 document.getElementById("jump").innerHTML =
   `<a href="#flights">✈️ Flights</a><a href="#stays">🛏️ Stays</a><a href="#places">📍 Places &amp; activities</a><a href="#food">🍜 Food</a>` +
-  `<a href="#days">🗓️ Day by day</a>` +
+  `<a href="#days">🗓️ Day by day</a><a href="#runs">🏃 Runs</a>` +
   `<a href="#sleep">😴 Sleep</a><a href="#budget">💰 Budget</a><a href="#checklist">✅ To do</a>` +
   (location.hostname.endsWith("github.io") ? "" : `<a href="#docs">📄 Documents</a>`);
 
@@ -1426,7 +1436,7 @@ document.getElementById("dayList").innerHTML = days.map(x => `
       return `<li><a class="row" href="${maps(s[4])}" target="_blank" rel="noopener" aria-label="${esc(s[2])}, open in Google Maps">
         <span class="t">${s[0]}</span>
         <span class="k">${ic(s[1])}</span>
-        <span class="n">${s[2]}${closeTag(s[2],s[4])}${s[3]?`<span class="d">${s[3]}</span>`:""}${vibeTags(s[4])}</span>
+        <span class="n">${s[2]}${closeTag(s[2],s[4])}${s[3]?`<span class="d">${s[3]}</span>`:""}${vibeTags(s[4],s[1])}</span>
         <span class="go">${ic("ext")}</span>
       </a>${ex?`<div class="act">${cutHtml(ex.cut)}${(ex.cta||[]).map(c => cta(c[0], c[1])).join("")}${optsHtml(ex.opts)}</div>`:""}</li>`;
     }).join("")}
@@ -1468,8 +1478,51 @@ const actInfo = a => { if (!a) return ""; const free = a.status === "Free";
   return `<div class="act"><div class="ainfo"><div class="ai-top"><span class="status ${free?"ok":"todo"}">${a.status}</span><b class="ai-price">${a.price}</b><span class="ai-when">${a.when}</span></div><p class="ai-tip">${a.tip}</p>${a.status === "To book" ? refField(a.key) : ""}${a.cta.length ? `<div class="links">${a.cta.map(c => cta(c[0], c[1])).join("")}</div>` : ""}</div></div>`; };
 const listTab = data => city => `<ul class="stops">${data[city].map((p, i, arr) => dateSep(i, arr, q => q[0], "li") + `<li><a class="row" href="${maps(p[5])}" target="_blank" rel="noopener" aria-label="${esc(p[3])}, open in Google Maps">
   <span class="t">${p[0]}<br><span style="font-weight:500">${p[1]}</span></span><span class="k">${ic(p[2])}</span>
-  <span class="n">${p[3]}${closeTag(p[3],p[5])}<span class="d">${p[4]}</span>${vibeTags(p[5])}</span><span class="go">${ic("ext")}</span></a>
+  <span class="n">${p[3]}${closeTag(p[3],p[5])}<span class="d">${p[4]}</span>${vibeTags(p[5],p[2])}</span><span class="go">${ic("ext")}</span></a>
   ${p[8] ? actInfo(ACT[p[8]]) : ""}${p[6]?`<div class="act">${cta(p[6][0], p[6][1])}</div>`:""}${p[7]?`<div class="act">${optsHtml(p[7])}</div>`:""}</li>`).join("")}</ul>`;
+const RUNINFO = {
+  "Chiang Rai Clock Tower":{km:4, terr:"Flat, city streets", city:"Chiang Rai",
+    start:["Get Hi Hostel, 1041/7 Satharn Payabarn Road, behind Wat Jet Yod","Get Hi Hostel Chiang Rai"],
+    route:"Clock Tower → Wat Phra Kaew → Wat Phra Singh → back to Get Hi",
+    end:["Back at Get Hi","Get Hi Hostel Chiang Rai"]},
+  "Wat Pha Lat Chiang Mai":{km:5, terr:"Trail, steep downhill", city:"Chiang Mai",
+    start:["Wat Phra That Doi Suthep: the upper Monk’s Trail leaves the road just below the temple","Wat Phra That Doi Suthep"],
+    route:"Doi Suthep → Wat Pha Lat → Monk’s Trail trailhead",
+    end:["Monk’s Trail trailhead, end of Suthep Road (Grab back to Angmo)","Monk's Trail Trailhead Chiang Mai"]},
+  "Lumphini Park Bangkok":{km:5, terr:"Flat park loop, hot", city:"Bangkok",
+    start:["Lumphini Park main gate, King Rama VI statue (Rama IV × Ratchadamri), across from One Bangkok","King Rama VI Monument Lumphini Park"],
+    route:"Two laps of the ~2.5 km path around the lake",
+    end:["Same gate, then walk over to One Bangkok for coffee","One Bangkok"]},
+  "Khao Rang Viewpoint Phuket":{km:4, terr:"Uphill road", city:"Phuket Town",
+    start:["Aekkeko Hostel, 55 Krabi Road, Phuket Old Town","Aekkeko hostel Phuket"],
+    route:"Up Khao Rang Road to the viewpoint at the top, and back down",
+    end:["Khao Rang Viewpoint (turnaround), then back to Aekkeko","Khao Rang Viewpoint Phuket"]},
+  "Phi Phi Viewpoint":{km:3, terr:"Steep steps", city:"Ko Phi Phi",
+    start:["Blue Flow Hostel, 58/19 Moo 1, Tonsai Village","Blue Flow Hostel Phi Phi"],
+    route:"Through Tonsai to the signposted steps → Viewpoint 1 → Viewpoint 2, and back down",
+    end:["Phi Phi Viewpoint (small entry fee at the top), then back to Blue Flow","Phi Phi Viewpoint"]}};
+function renderRuns() {
+  const runs = [];
+  days.forEach(d => (d.stops || []).forEach(st => { if (st[1] === "run") runs.push([d, st]); }));
+  const km = runs.reduce((a, [, st]) => a + ((RUNINFO[st[4]] || {}).km || 0), 0);
+  const loc = (lab, x) => `<a class="runloc" href="${maps(x[1])}" target="_blank" rel="noopener"><b>${lab}</b> ${x[0]} ${ic("ext")}</a>`;
+  document.getElementById("runList").innerHTML =
+    `<div class="runsum"><span>${runs.length} runs</span><span>about ${km} km in total</span></div>` +
+    `<ul class="stops">${runs.map(([d, st]) => { const ri = RUNINFO[st[4]]; return `<li><div class="row">
+  <span class="t">${d.d}<br><span style="font-weight:500">${st[0]}</span></span><span class="k">${ic("run")}</span>
+  <span class="n">${st[2]}${ri ? `<span class="vibes"><i class="run">📍 ${ri.city}</i><i class="run">🏃 ~${ri.km} km</i><i>${ri.terr}</i></span>
+  <span class="runlocs">${loc("Start", ri.start)}<span class="runroute">↳ ${ri.route}</span>${loc("Finish", ri.end)}</span>` : ""}<span class="d">${st[3]}</span></span></div></li>`; }).join("")}</ul>`;
+}
+renderRuns();
+const BKK_WISH = [
+  ["Wat Saket (Golden Mount) lit up, from a distance","Wat Saket Golden Mount Bangkok","The golden chedi on its hill glows after dark. Best seen from Phan Fa Lilat Bridge and Mahakan Fort on Ratchadamnoen Avenue.","Thu 31: your tuk-tuk from Khao San to Chinatown (~22:00) passes right by. Ask for a 5-minute stop at Phan Fa Bridge.","LIC"],
+  ["Wat Arun at night, from across the river","Wat Arun Bangkok","The prang lit gold against the river, seen from the Tha Tien side: the pier, the cross-river ferry, or a riverside rooftop (Sala Rattanakosin, Eagle Nest, The Deck).","Thu 31: stay at Supanniga’s rooftop until the lights come on (~18:30), then take the 18:45 boat; the hop-on hop-off boats run till 19:45.","ICU"],
+  ["Soi Nana, Chinatown","Soi Nana Chinatown Bangkok","Narrow Chinatown lane of tiny old shophouse bars: Teens of Thailand (gin), Ba Hao, and Tep Bar with live Thai music. Mostly open from early evening till late.","Thu 31: you’re in Chinatown from ~22:15, and it’s a 5-minute walk from Yaowarat Road. Expect it packed on New Year’s Eve. Not the Soi Nana on Sukhumvit, which is the red-light strip.","NTG"],
+  ["Talat Noi street","Talat Noi Bangkok","Old riverside Chinese-Portuguese quarter beside Chinatown: street art, crumbling mansions (So Heng Tai), tiny lanes and Mother Roaster café.","Best by day. At night, a quick 15-minute wander from Chinatown (about a 10-minute walk from Yaowarat) before the countdown.","IGS"]
+];
+const bkkWish = () => `<details class="guide"><summary><span>⭐ Bangkok wishlist</span><small>Not scheduled yet; each one shows where it could fit.</small></summary>
+  <ul class="stops" style="margin-top:10px">${BKK_WISH.map(([n, q, d, fit, v]) => `<li><a class="row" href="${maps(q)}" target="_blank" rel="noopener"><span class="t">Wish<br><span style="font-weight:500">list</span></span><span class="k">⭐</span>
+  <span class="n">${n}<span class="d">${d}</span><span class="d"><b>Fits:</b> ${fit}</span><span class="vibes">${[...v].map(k => `<i>${VT[k]}</i>`).join("")}</span></span><span class="go">${ic("ext")}</span></a></li>`).join("")}</ul></details>`;
 const CR_GUIDE = [
   ["🚶 Walk", ["Wat Phra Kaew","Wat Phra Singh","Wat Chiang Yuen","Wat Mung Muang","Blue Temple"]],
   ["🚕 Grab", ["White Temple","Singha Park","Blue Temple","Black House","Lalitta Cafe","Wat Huay Pla Kang"]],
@@ -1479,7 +1532,7 @@ const CR_GUIDE = [
 const CR_ON = new Set(["White Temple","Blue Temple","Black House","Wat Phra Kaew","Wat Phra Singh"]);
 const crGuide = () => `<details class="guide"><summary><span>📝 Chiang Rai guide from Together Backpackers</span><small>Their “by yourself” travel plan, grouped by how to get there. ✔ = already on your plan.</small></summary>
   <div class="ggrid">${CR_GUIDE.map(([h, l]) => `<div class="gcol"><b>${h}</b><ul>${l.map(n => `<li><a href="${maps(n.split(" / ")[0] + " Chiang Rai")}" target="_blank" rel="noopener">${n}</a>${CR_ON.has(n) ? ' <span class="gon">✔</span>' : ""}</li>`).join("")}</ul></div>`).join("")}</div></details>`;
-makeTabs("ptabs", "plist", c => `${places[c].length} places`, c => listTab(places)(c) + (c === "rai" ? crGuide() : ""));
+makeTabs("ptabs", "plist", c => `${places[c].length} places`, c => listTab(places)(c) + (c === "rai" ? crGuide() : c === "bkk" ? bkkWish() : ""));
 makeTabs("ftabs", "flist", c => `${food[c].length} spots`, listTab(food));
 
 const status = r => r[3] >= r[2] ? ["ok","Paid"] : r[3] > 0 ? ["part","Partly paid"] : ["todo","To pay"];
@@ -1528,7 +1581,7 @@ const SLEEP = [
   {n:"Sat 26 → Sun 27", b:23.5, w:29.5, sr:"6:35", at:"Home, Bengaluru", bed:"23:30", wake:"5:30", h:6, tags:["early"], why:"Leave Bellandur ~6:00 for the 9:45 flight.", nap:"On the flight to Bangkok (3 h).", tip:"Pack and web check-in the night before."},
   {n:"Sun 27 → Mon 28", b:25, w:31.5, sr:"6:55", at:"Get Hi, Chiang Rai", bed:"~1:00", wake:"7:15", h:6.25, tags:["late"], why:"Jetyod Road bars after a full travel day, then a 7:30 run, breakfast at Kalae and the 8:40 temple driver.", nap:"Green Bus 18:00–21:45: sleep for an hour.", tip:"Be back by ~00:30; it’s the trip’s first short night."},
   {n:"Mon 28 → Tue 29", b:23.5, w:31, sr:"6:55", at:"Angmo, Chiang Mai", bed:"23:00", wake:"6:30", h:7.5, tags:["early"], why:"18:00 bus, check in around 22:15 with the door code, then the BigBoy pickup at 7:00–7:30.", nap:"In the sanctuary van, if it’s a long ride.", tip:"Eat on the bus or grab food near Arcade; straight to bed."},
-  {n:"Tue 29 → Wed 30", b:25, w:31, sr:"6:55", at:"Angmo, Chiang Mai", bed:"~0:30", wake:"7:15", h:6.75, tags:["late"], why:"Zoe in Yellow till about midnight, then the moat run at 7:30 and temples from 9:00.", nap:"The 14:30 massage doubles as a rest before the cooking class.", tip:"Zoe in Yellow is a 10-minute walk from Angmo, so no ride home to wait for."},
+  {n:"Tue 29 → Wed 30", b:23, w:29.25, sr:"6:55", at:"Angmo, Chiang Mai", bed:"23:00", wake:"5:15", h:6.25, tags:["early"], why:"Leave Zoe in Yellow by about 22:45: the Grab to Doi Suthep for sunrise leaves at 5:45.", nap:"The 14:30 massage doubles as a rest before the cooking class.", tip:"Zoe in Yellow is a 10-minute walk from Angmo, so no ride home to wait for."},
   {n:"Wed 30 → Thu 31", b:25, w:31.75, sr:"6:55", at:"Angmo, Chiang Mai", bed:"~1:00", wake:"7:45", h:6.5, tags:["late"], why:"North Gate Jazz until late, then leave for CNX at 8:45.", nap:"Short flight to Bangkok (1 h 15).", tip:"Pack before jazz night; New Year’s Eve is next."},
   {n:"Thu 31 → Fri 1", b:25.5, w:33, sr:"6:40", at:"Mercure Surawong, Bangkok", bed:"~1:30", wake:"9:00", h:7.5, tags:["late","catch"], why:"CentralWorld fireworks, then a slow morning: On store at 10:00 before the run.", nap:"Flight to Phuket 15:15–16:50.", tip:"Your own room and blackout curtains: the best bed for a late night."},
   {n:"Fri 1 → Sat 2", b:25.5, w:31.75, sr:"6:50", at:"Aekkeko, Phuket Old Town", bed:"~1:30", wake:"7:45", h:6.25, tags:["late"], why:"Old Town bars late (Soi Romanee, Timber Hut), sleep in, then the 11:00 ferry.", nap:"2-hour ferry to Phi Phi.", tip:"Book the 11:00 ferry, not the 8:30, so the morning stays free."},
