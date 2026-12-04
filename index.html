@@ -163,6 +163,8 @@ span.status{padding:5px 12px!important;flex-shrink:0;box-sizing:border-box;min-w
 .brow .d{grid-column:1;font-size:13px;color:var(--muted)}
 .brow .a{grid-row:1/4;grid-column:2;align-self:center;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
 .brow.total{background:var(--bg)}
+.bgrp{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:14px 16px 6px;border-top:1px solid var(--line);font-size:12.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.bgrp b{font-variant-numeric:tabular-nums;letter-spacing:0;font-size:13px;color:var(--ink)}
 .brow.total .l,.brow.total .a{font-size:17px}
 .grand{display:grid;grid-template-columns:1fr auto;gap:4px 16px;align-items:center;background:var(--ink);color:var(--bg);border-radius:14px;padding:16px}
 .grand .l{font:700 18px "Mitr",system-ui,sans-serif}
@@ -444,6 +446,29 @@ span.status{padding:5px 12px!important;flex-shrink:0;box-sizing:border-box;min-w
 .fvcol.fx .a{color:var(--bkk)}
 .fvcol.vr .a{color:var(--todo)}
 .fvcol .d{font-size:12.5px;color:var(--muted);line-height:1.4}
+.docgrp h3{font-size:15px;margin:16px 0 8px}
+.docgrid{display:grid;gap:8px;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr))}
+.doc{display:flex;align-items:center;gap:10px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink);text-decoration:none;min-width:0}
+.doc:hover{border-color:var(--muted)}
+button.doc{font:inherit;text-align:left;cursor:pointer;width:100%}
+.docview{position:fixed;inset:0;z-index:200;background:var(--bg);display:flex;flex-direction:column}
+.docview[hidden]{display:none}
+.dvbar{display:flex;align-items:center;gap:8px;padding:10px 12px;border-bottom:1px solid var(--line);background:var(--surface)}
+.dvbar .dvt{flex:1;min-width:0;font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dvpages{flex:1;overflow:auto;-webkit-overflow-scrolling:touch;padding:12px;display:flex;flex-direction:column;align-items:center;gap:12px}
+.dvpg{background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.15);border-radius:4px;max-width:100%;height:auto}
+.dvmsg{margin:24px 0;font-size:14px;color:var(--muted)}
+.doc .di{font-size:20px}
+.doc .dt{display:flex;flex-direction:column;min-width:0;flex:1}
+.doc .dt b{font-size:14px;font-weight:600}
+.doc .dt small{font-size:12.5px;color:var(--muted)}
+.doc .do{font-size:12.5px;font-weight:600;color:var(--bkk);white-space:nowrap}
+.vibes{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}
+.vibes i{font-style:normal;font-weight:500;font-size:11.5px;line-height:1;padding:4px 8px;border-radius:999px;background:var(--bg);border:1px solid var(--line);color:var(--ink);white-space:nowrap}
+.fvp{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px}
+.fvp i{font-style:normal;font-size:12px;line-height:1;padding:5px 9px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink);white-space:nowrap}
+.fvcol.fx .fvp i{border-color:color-mix(in srgb,var(--bkk) 35%,var(--line));background:color-mix(in srgb,var(--bkk) 8%,var(--surface))}
+.fvcol.vr .fvp i{border-color:color-mix(in srgb,var(--todo) 35%,var(--line));background:color-mix(in srgb,var(--todo) 8%,var(--surface))}
 @media (max-width:520px){.bfv{grid-template-columns:1fr}}
 .slsum{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:8px;margin-bottom:12px}
 .slstat{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:10px 12px;display:flex;flex-direction:column;gap:2px}
@@ -535,6 +560,7 @@ footer{padding:26px 0 40px;color:var(--muted);font-size:13px}
   <section id="sleep"><h2>Sleep</h2><p class="wxnote">Estimated from your day plans. 🌙 late night · ⏰ early start · 😴 a chance to catch up. She follows the same pattern from 31 Dec.</p><div class="slsum" id="slSum"></div><div id="slList"></div></section>
   <section id="budget"><h2>Budget</h2><div class="ptabs" role="tablist" id="btabs"></div><div class="budget" id="budgetList"></div></section>
   <section id="checklist"><h2>Still to do</h2><p class="wxnote">Drag ⠿ to move a task to another week. Tap any text to edit it.</p><ul class="todo" id="todoList"></ul><button type="button" class="chip" id="todoReset" style="margin-top:10px">Reset to the original list</button></section>
+  <section id="docs"><h2>Documents</h2><p class="wxnote">Your tickets and booking confirmations, as you sent them. Tap to open the PDF; download them to your phone before you fly.</p><div id="docList"></div></section>
   <div class="simbox"><label for="simSel">🧪 Test the page as if it were</label><select id="simSel"></select></div>
   <footer>Booking numbers and ticks are saved in this browser only. Baht amounts use about ₹2.7 per baht. Your e-tickets win over anything here.</footer>
 </main>
@@ -577,14 +603,34 @@ const ic = n => `<svg class="i" viewBox="0 0 24 24" aria-hidden="true">${ICONS[n
 const maps = q => "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(q);
 
 /* Approximate opening hours, highlighted next to each place. Check on the day. */
+/* Vibe tags per place, keyed by its map search. */
+const VT = {U:"✨ Unique",I:"📸 Instagrammable",T:"🔥 Trendy",S:"🌿 Slow life",C:"🏛️ Iconic",P:"🛕 Spiritual",N:"🎉 Nightlife",B:"🏝️ Blue water",F:"🍜 Foodie",L:"🌄 Views",A:"🏃 Active",H:"🛍️ Shopping",G:"💎 Hidden gem",K:"🐾 Animals",V:"🏮 Local life",W:"🏖️ Beach"};
+const VIBE = {
+  "San Khong Noi Road Sunday Walking Street Chiang Rai":"VFH","Clock Tower Chiang Rai":"UI","Chiang Rai Clock Tower":"A",
+  "Wat Rong Khun White Temple Chiang Rai":"CIU","Baan Dam Museum Chiang Rai":"UI","Wat Huay Pla Kang Chiang Rai":"ILP",
+  "Lalitta Cafe Chiang Rai":"IS","Wat Rong Suea Ten Blue Temple Chiang Rai":"CI","Chivit Thamma Da Chiang Rai":"SIF",
+  "Wat Phra Kaew Chiang Rai":"PSG","CAT n A CUP Cat Cafe Chiang Rai":"KS","Jetyod Road Chiang Rai":"NV","Kalae Cafe Nangnon Coffee Chiang Rai":"SFG",
+  "BigBoy Elephant Chiang Mai":"UK","Wat Umong Chiang Mai":"PSG","Nimmanhaemin Road Chiang Mai":"TIH","Wat Phra That Doi Suthep":"CPL",
+  "Chiang Mai Night Bazaar":"FHV","Zoe in Yellow Chiang Mai":"N","Tha Phae Gate Chiang Mai":"CA","Wat Phra Singh Chiang Mai":"CP",
+  "Wat Chedi Luang Chiang Mai":"CPI","Wat Phan Tao Chiang Mai":"GPI","Blendory Studio Chiang Mai":"US","The Best Thai Cooking Course Chiang Mai":"UF",
+  "Anchan Vegetarian Restaurant Chiang Mai":"F","Goodsouls Kitchen Chiang Mai":"FS","North Gate Jazz Co-Op Chiang Mai":"NU",
+  "Cafe Amazon Experience Flagship Store Ari Bangkok":"TI","Soi Ari 1 Bangkok":"TS","Grand Palace Bangkok":"CIP","Wat Pho Bangkok":"CP",
+  "Wat Arun Bangkok":"CI","Tha Tien Pier Bangkok":"UI","% Arabica Bangkok Empire Tower":"TIL","TSUTAYA BOOKSTORE One Bangkok":"TI",
+  "Khao San Road Bangkok":"NC","Yaowarat Road Bangkok":"FCV","CentralWorld Bangkok":"NU","ICONSIAM Bangkok":"IH","On Store Bangkok One Bangkok":"HT",
+  "Lumphini Park Bangkok":"AS","Supanniga Eating Room Tha Tien Bangkok":"FL","Mai Khao Beach plane spotting Phuket":"UW",
+  "Thalang Road Phuket Old Town":"ISV","Khao Rang Viewpoint Phuket":"AL","Bangla Road Patong":"N","Patong Beach":"W",
+  "vegetarian Indian restaurant Patong":"F","Loh Dalum Beach Phi Phi":"WN","Phi Phi Viewpoint":"LIA","Maya Bay Phi Phi Leh":"CBI",
+  "Pileh Lagoon Phi Phi":"BU","Bamboo Island Phi Phi":"BSW","Long Beach Phi Phi":"BSW","Garlic 1992 Phi Phi":"F"
+};
+const vibeTags = q => { const v = VIBE[q]; return v ? `<span class="vibes">${[...v].map(k => `<i>${VT[k]}</i>`).join("")}</span>` : ""; };
 const CLOSES = {
-  "Clock tower light show":"7, 8 and 9pm", "Green Bus":"be there by 15:00"
+  "Clock tower light show":"7, 8 and 9pm", "Green Bus":"be there by 17:30"
 };
 // Opening hours from Google Maps (checked Dec 2026), keyed by the map search. Holidays (31 Dec, 1 Jan) may differ.
 const HOURS = {
   "Wat Rong Khun White Temple Chiang Rai":"8am–5pm", "Baan Dam Museum Chiang Rai":"9am–5pm",
   "Wat Huay Pla Kang Chiang Rai":"7am–9pm", "Wat Rong Suea Ten Blue Temple Chiang Rai":"7am–8pm",
-  "Wat Phra Kaew Chiang Rai":"7am–6pm", "Lalitta Cafe Chiang Rai":"8am–7:30pm", "Kalae Cafe Nangnon Coffee Chiang Rai":"8am–5pm", "CAT n A CUP Cat Cafe Chiang Rai":"11:30am–9pm", "San Khong Noi Road Sunday Walking Street Chiang Rai":"Sundays 4–10pm",
+  "Wat Phra Kaew Chiang Rai":"7am–6pm", "Lalitta Cafe Chiang Rai":"8am–7:30pm", "Chivit Thamma Da Chiang Rai":"9am–10pm", "Kalae Cafe Nangnon Coffee Chiang Rai":"8am–5pm", "CAT n A CUP Cat Cafe Chiang Rai":"11:30am–9pm", "San Khong Noi Road Sunday Walking Street Chiang Rai":"Sundays 4–10pm",
   "Jetyod Road Chiang Rai":"bars ~5pm–1am", "Chiang Mai Night Bazaar":"5pm–midnight",
   "Wat Umong Chiang Mai":"4am–8pm", "Wat Phra That Doi Suthep":"5am–9pm",
   "The Islander Chiang Mai":"reception 9am–10pm", "Wat Phra Singh Chiang Mai":"5:30am–7:30pm",
@@ -666,7 +712,7 @@ let simAt = null; try { simAt = localStorage.getItem(SIM_KEY); } catch (e) {}
 const nowMs = () => simAt ? new Date(simAt).getTime() : Date.now();
 /* Where am I? Based on the booked flights, bus and ferries (respects test mode). */
 const cityNow = () => { const t = nowMs();
-  return t < Date.parse("2026-12-28T16:00:00+07:00") ? "rai" : t < Date.parse("2026-12-31T10:30:00+07:00") ? "mai"
+  return t < Date.parse("2026-12-28T18:00:00+07:00") ? "rai" : t < Date.parse("2026-12-31T10:30:00+07:00") ? "mai"
     : t < Date.parse("2027-01-01T15:15:00+07:00") ? "bkk" : t < Date.parse("2027-01-02T11:00:00+07:00") ? "pkt"
     : t < Date.parse("2027-01-04T15:30:00+07:00") ? "pp" : "pkt"; };
 const TAB_SYNC = [];
@@ -845,7 +891,7 @@ const wxFor = (city, extra) => ({...WXT[city], ...(extra || {}), fc:false});
 const days = [
   {id:"sun-27", city:"rai", place:"rai", d:"Sun 27", move:["blr","bkk","rai"], sum:"Bengaluru to Chiang Rai via Bangkok, then Happy Street, the clock tower show and Jetyod Road.", todo:[
     ["Night before","Weigh your bag: 7 kg max on every flight until 5 Jan"],
-    ["Night before","Print the Green Bus e-ticket (DDVPQA) and screenshot every PNR"],
+    ["Night before","Screenshot the 12Go bus voucher (#ABILGTG) and every PNR"],
     ["24–27 Dec","Submit the Thailand Digital Arrival Card (TDAC)", URL_.tdac],
     ["Sat 26, 17:50+","Web check-in for VZ 134 with PNR SKZZAM", URL_.vietjet],
     ["At Get Hi","Pay ฿292 in cash, ask about tonight’s Walking Street outing and a 7:40 temple driver"]], stops:[
@@ -857,33 +903,33 @@ const days = [
     ["20:15","shop","Happy Street (Sunday Walking Street)","San Khong Noi Road. Local crowd, food stalls, a stage. Go with Get Hi’s Sunday group if it’s running; otherwise a short Grab or tuk-tuk.","San Khong Noi Road Sunday Walking Street Chiang Rai",{opts:OPT.crNight}],
     ["21:00","art","Clock tower light show","The last show of the night, 2 minutes from Jetyod Road.","Clock Tower Chiang Rai"],
     ["21:15","drink","Drinks on Jetyod Road","Start at the Clock Tower end (Alley Bar, Saints, Black Dog) and drift south to Peace House. Get Hi is 2–3 minutes away; keep it reasonable: 7:40 start tomorrow.","Jetyod Road Chiang Rai",{opts:OPT.crBars}]]},
-  {id:"mon-28", city:"rai", place:"rai", d:"Mon 28", move:["rai","mai"], sum:"Breakfast at Kalae, then all the colour temples: White at opening, the Black House, the white Big Buddha at Huay Pla Kang, lunch at Lalitta Café, Blue, Wat Phra Kaew, a cat café, then the 16:00 Green Bus to Chiang Mai.", todo:[
+  {id:"mon-28", city:"rai", place:"rai", d:"Mon 28", move:["rai","mai"], sum:"Breakfast at Kalae, then all the colour temples: White at opening, the Black House, the white Big Buddha at Huay Pla Kang, lunch at Lalitta Café, Blue, Chivit Thamma Da by the river, Wat Phra Kaew, a cat café, then the 18:00 Green Bus to Chiang Mai.", todo:[
     ["Before 8:40","Check out of Get Hi and take your bag: it rides in the driver’s car"],
-    ["15:30","At Terminal 1 with the printed ticket and your passport"],
-    ["Evening","Check in at Angmo (late arrival around 20:15)"]], stops:[
+    ["17:30","At Terminal 1 with the 12Go voucher (#ABILGTG) and your passport"],
+    ["Evening","Check in at Angmo around 22:15, with the door code (reception closes at 22:00)"]], stops:[
     ["7:30","run","Morning run: old-town loop","About 4 km past the clock tower, Wat Phra Kaew and Wat Phra Singh. Back by 8:00, then check out.","Chiang Rai Clock Tower"],
     ["8:05","coffee","Breakfast and coffee at Kalae Cafe Nangnon","Jetyod Road, 2 minutes from Get Hi; opens 8:00. Some of the best coffee in town from the Akha owner’s family farm, plus vegetarian-friendly brunch (the pancakes are famous). Check out of Get Hi first and bring your bag; skip Get Hi’s included breakfast or just grab a bite there.","Kalae Cafe Nangnon Coffee Chiang Rai"],
-    ["8:40","car","Driver to the White Temple","About 20 minutes south. A half-day driver (฿1,000–1,300) waits at each temple.","White Temple Wat Rong Khun"],
-    ["9:00","temple","White Temple (Wat Rong Khun)","Opens 8:00; tour buses build up from about 10:00, so head for the main hall first. No shorts or bare shoulders. ฿200.","Wat Rong Khun White Temple Chiang Rai"],
-    ["10:40","temple","Black House (Baan Dam)","About 35–40 minutes north across town. Black teak halls and art; about 50 minutes here. ฿80.","Baan Dam Museum Chiang Rai"],
-    ["11:50","temple","Wat Huay Pla Kang (Big Buddha)","About 20 minutes from Baan Dam. Giant white Guanyin and a 9-tier pagoda; take the lift up for the view.","Wat Huay Pla Kang Chiang Rai"],
-    ["12:35","coffee","Lunch at Lalitta Café","About 10 minutes from Huay Pla Kang. Fairy-tale garden with misty paths, moss and a big waterfall; eat on the upper deck by the falls. About ฿60 to enter. Busy at midday, so take photos first, then eat. Ask for “jay” (vegan) or “mai sai nuea” (no meat).","Lalitta Cafe Chiang Rai"],
-    ["13:30","temple","Blue Temple (Wat Rong Suea Ten)","About 15 minutes, near the centre. Vivid blue and gold; about 40 minutes. The driver then drops you at the clock tower (about 14:20).","Wat Rong Suea Ten Blue Temple Chiang Rai"],
-    ["14:30","temple","Wat Phra Kaew (walk)","About 8 minutes’ walk from the clock tower; where the Emerald Buddha was first found. A quick 20 minutes; skip if lunch runs long.","Wat Phra Kaew Chiang Rai"],
-    ["15:00","coffee","CAT ‘n’ A CUP cat café","About 10 minutes’ walk from Wat Phra Kaew, on Phaholyothin Road, 2 minutes from Terminal 1. About 20 friendly, well-kept cats; no entry fee, just order a drink (smoothies about ฿135). Leave by 15:25.","CAT n A CUP Cat Cafe Chiang Rai"],
-    ["15:30","bus","At Terminal 1","Show the printed ticket and your passport.","Chiang Rai Bus Terminal 1"],
-    ["16:00","bus","Green Bus X109 → Chiang Mai","Seat 6A (left window). Ticket DDVPQA, boarding code ABIKIIN. Arrives Arcade Terminal 3 around 19:45.","Chiang Rai Bus Terminal 1"],
-    ["~20:15","bed","Check in at Angmo","Grab from Arcade Terminal 3, about 15–20 minutes. Check-in runs until midnight. Pay the ฿1,820 balance in cash, and book the sanctuary and cooking class at the desk.","Angmo Hostel by Amaka Chiang Mai"],
-    ["21:00","shop","Night Bazaar and Anusarn market","Dinner and a wander; open till about midnight.","Chiang Mai Night Bazaar"]]},
-  {id:"tue-29", city:"mai", place:"mai", d:"Tue 29", sum:"BigBoy elephant sanctuary, Wat Umong, Nimman cafés, Doi Suthep sunset, then the Zoe in Yellow bars.", todo:[
+    ["8:40","car","Driver to the White Temple","About 20 minutes south. The driver waits at each stop and keeps your bag until about 16:55; agree the longer day’s price up front.","White Temple Wat Rong Khun"],
+    ["9:00","temple","White Temple (Wat Rong Khun)","Until about 10:20. Opens 8:00; tour buses build up from about 10:00, so head for the main hall first. No shorts or bare shoulders. ฿200.","Wat Rong Khun White Temple Chiang Rai"],
+    ["10:40","temple","Black House (Baan Dam)","About 35–40 minutes north across town. Black teak halls and art; until about 11:50. ฿80.","Baan Dam Museum Chiang Rai"],
+    ["12:05","temple","Wat Huay Pla Kang (Big Buddha)","About 20 minutes from Baan Dam. Giant white Guanyin and a 9-tier pagoda; take the lift up for the view (it runs till 18:00). Until about 13:05.","Wat Huay Pla Kang Chiang Rai"],
+    ["13:20","coffee","Lunch at Lalitta Café","About 10 minutes from Huay Pla Kang; until about 14:20. Fairy-tale garden with misty paths, moss and a big waterfall; eat on the upper deck by the falls. About ฿60 to enter. Busy at midday, so take photos first, then eat. Ask for “jay” (vegan) or “mai sai nuea” (no meat).","Lalitta Cafe Chiang Rai"],
+    ["14:35","temple","Blue Temple (Wat Rong Suea Ten)","About 15 minutes, near the centre. Vivid blue and gold; until about 15:15.","Wat Rong Suea Ten Blue Temple Chiang Rai"],
+    ["15:25","coffee","Chivit Thamma Da","About 10 minutes from the Blue Temple (reviewers walk it), on the Kok River. Chiang Rai’s most famous café: an old colonial-style house with a garden by the water, known for its cakes and afternoon tea. Until about 16:40; the driver then drops you at Wat Phra Kaew.","Chivit Thamma Da Chiang Rai"],
+    ["16:55","temple","Wat Phra Kaew","Where the Emerald Buddha was first found; open till 18:00. About 20 minutes.","Wat Phra Kaew Chiang Rai"],
+    ["17:15","coffee","CAT ‘n’ A CUP cat café (quick)","About 10 minutes’ walk from Wat Phra Kaew, on Phaholyothin Road, 2 minutes from Terminal 1. About 20 friendly cats; just order a drink. A quick 10 minutes, or skip it.","CAT n A CUP Cat Cafe Chiang Rai"],
+    ["17:30","bus","At Terminal 1","Show the printed ticket and your passport.","Chiang Rai Bus Terminal 1"],
+    ["18:00","bus","Green Bus X111 → Chiang Mai (last bus)","Booked on 12Go: #ABILGTG, seat 4A (left window), GreenBus Express. Arrives Chiang Mai Bus Terminal 3 (Arcade) at 21:45. Show the 12Go voucher (screenshot or print) with your actual passport (T7132119 is on the voucher); check in 30 minutes before. The AC is very cold: keep a layer out of your bag. Green Bus hotline +66 53 266 480.","Chiang Rai Bus Terminal 1"],
+    ["~22:15","bed","Check in at Angmo","Grab from Arcade Terminal 3, about 15–20 minutes. Reception closes at 22:00, so ask Angmo for the front-door code beforehand. Pay the ฿1,820 balance in cash the next day. Grab a bite on the way; bed by 23:00 for the 7:00 BigBoy pickup.","Angmo Hostel by Amaka Chiang Mai"]]},
+  {id:"tue-29", city:"mai", place:"mai", d:"Tue 29", sum:"BigBoy elephant sanctuary, Wat Umong, Nimman cafés, Doi Suthep sunset, dinner at the Night Bazaar, then the Zoe in Yellow bars.", todo:[
     ["Night before","Confirm the BigBoy pickup (7:00–7:30 at Angmo)"],
     ["Bring","Change of clothes, sunscreen, insect repellent, a light layer for Doi Suthep"]], stops:[
     ["7:00","paw","BigBoy Elephant: observation program","Pickup 7:00–7:30 at Angmo, back around 14:00. No touching or riding: you prepare their food and vitamins, place it out and watch from a distance, plus a Pad Thai workshop. ฿1,300, cash at the Angmo desk. Bring sunscreen and insect repellent.","BigBoy Elephant Chiang Mai"],
     ["14:30","temple","Wat Umong","Forest temple with tunnels, near Nimman and on the way up to Doi Suthep.","Wat Umong Chiang Mai"],
     ["15:30","coffee","Nimman cafés","Coffee and a veg late lunch.","Nimmanhaemin Road Chiang Mai",{opts:OPT.cmNimman}],
     ["~17:00","mountain","Doi Suthep for sunset","Grab up ฿300–400, or a red songthaew from Chiang Mai University. Entry about ฿30.","Wat Phra That Doi Suthep"],
-    ["19:30","food","Dinner in Nimman","Back down the hill.","vegetarian restaurant Nimman Chiang Mai"],
-    ["~21:00","drink","Zoe in Yellow bars","Open-air bar cluster on Ratvithi Road in the Old City: loud music, backpacker crowd, busy till about midnight. Walkable from Angmo; North Gate Jazz is nearby for something calmer.","Zoe in Yellow Chiang Mai",{opts:OPT.cmNight}]]},
+    ["19:15","shop","Night Bazaar and Anusarn market: dinner and a wander","Grab straight down from Doi Suthep (about 40 minutes). Food courts at Anusarn and Kalare, stalls along Chang Klan Road; plenty of vegetarian stalls. Open till midnight.","Chiang Mai Night Bazaar"],
+    ["~21:15","drink","Zoe in Yellow bars","About 10 minutes by Grab or tuk-tuk from the Night Bazaar. Open-air bar cluster on Ratvithi Road in the Old City: loud music, backpacker crowd, busy till about midnight. Walkable from Angmo; North Gate Jazz is nearby for something calmer.","Zoe in Yellow Chiang Mai",{opts:OPT.cmNight}]]},
   {id:"wed-30", city:"mai", place:"mai", d:"Wed 30", sum:"Moat run, Old City temples, khao soi, a herbal inhaler workshop, a massage, the Best Thai Cooking class, live jazz. She lands in Bangkok today.", todo:[
     ["Anytime","Web check-in for SL 507 (JVDLRM)", URL_.lion],
     ["Anytime","Web check-in for FD 3017 (SCG5JP)", URL_.airasia],
@@ -980,10 +1026,10 @@ const days = [
 days.forEach(x => { x.wx = wxFor(x.place, x.id === "tue-5" ? {note:"You’re only in Phuket for the morning. Mumbai and Bengaluru: warm and dry."} : null); });
 
 const acts = [
-  {key:"a-driver", name:"Half-day temple driver", city:"rai", when:"Mon 28, 8:40–14:20", status:"Ask at Get Hi", price:"~฿1,000–1,300", tip:"White Temple, Black House, Wat Huay Pla Kang, Lalitta Café and Blue Temple, with the driver waiting and your bag in the car; ask for a drop at the clock tower after. Ask at Get Hi’s desk the evening you arrive; if they run a temple day trip, check it’s back by 15:00 for the bus.", q:"White Temple Wat Rong Khun", cta:[]},
+  {key:"a-driver", name:"Half-day temple driver", city:"rai", when:"Mon 28, 8:40–16:55", status:"Ask at Get Hi", price:"~฿1,000–1,300", tip:"White Temple, Black House, Wat Huay Pla Kang, Lalitta Café, Blue Temple and Chivit Thamma Da, with the driver waiting and your bag in the car; ask for a drop at the clock tower after. Ask at Get Hi’s desk the evening you arrive; if they run a temple day trip, check it’s back by 15:00 for the bus.", q:"White Temple Wat Rong Khun", cta:[]},
   {key:"a-entry", name:"Temple entry fees", city:"rai", when:"Mon 28, from 9:00", status:"Pay on the day", price:"~฿300 total", tip:"The White Temple charges foreigners; the Blue Temple is free. Bring cash.", q:"Wat Rong Khun White Temple Chiang Rai", cta:[]},
-  {key:"a-sanctuary", name:"BigBoy Elephant: observation program", city:"mai", when:"Tue 29, 7:00–14:00", status:"Book at Angmo", price:"฿1,300 via Angmo", tip:"Observation only: no touching, bathing or riding. Pickup 7:00–7:30 at Angmo, back around 14:00. Includes food prep, a vitamin workshop and a Pad Thai workshop. Pay cash at the desk (card adds 5%).", q:"BigBoy Elephant Chiang Mai", cta:[["WhatsApp Angmo","https://wa.me/66808216599"]]},
-  {key:"a-cooking", name:"The Best Thai Cooking class", city:"mai", when:"Wed 30, 15:30–20:30", status:"Book at Angmo", price:"฿900 via Angmo", tip:"6 dishes, groups of 4–10, chef Perm, farm in the rice fields 20–25 minutes north. Pickup 15:30–16:00 at Angmo. Ask for vegetarian versions. Pay cash at the desk (card adds 5%).", q:"The Best Thai Cooking Course Chiang Mai", cta:[["WhatsApp Angmo","https://wa.me/66808216599"]]},
+  {key:"a-sanctuary", name:"BigBoy Elephant: observation program", city:"mai", when:"Tue 29, 7:00–14:00", status:"Paid", price:"฿1,365 paid via Angmo (ref 6H2XPX9W9R)", tip:"Observation only: no touching, bathing or riding. Pickup 7:00–7:30 at Angmo, back around 14:00. Includes food prep, a vitamin workshop and a Pad Thai workshop. Paid by card on 4 Dec together with the cooking class (฿2,310 total).", q:"BigBoy Elephant Chiang Mai", cta:[["WhatsApp Angmo","https://wa.me/66808216599"]]},
+  {key:"a-cooking", name:"The Best Thai Cooking class", city:"mai", when:"Wed 30, 15:30–20:30", status:"Paid", price:"฿945 paid via Angmo (ref 6H2XPX9W9R)", tip:"6 dishes, groups of 4–10, chef Perm, farm in the rice fields 20–25 minutes north. Pickup 15:30–16:00 at Angmo. Angmo has told the school you’re vegetarian (eggs fine). Paid by card on 4 Dec.", q:"The Best Thai Cooking Course Chiang Mai", cta:[["WhatsApp Angmo","https://wa.me/66808216599"]]},
   {key:"a-inhaler", name:"Thai herbal inhaler workshop", city:"mai", when:"Wed 30, ~13:00", status:"To book", price:"₹1,652 on Klook", tip:"Blendory Studio, Mahidol Road, about 15 minutes by Grab. About an hour, open Mon–Fri 10am–5pm. Free cancellation 24 hours ahead.", q:"Blendory Studio Chiang Mai", cta:[["Klook","https://www.klook.com/en-IN/search/?query=thai%20herbal%20inhaler%20chiang%20mai"]]},
   {key:"a-doisuthep", name:"Doi Suthep", city:"mai", when:"Tue 29, ~17:00", status:"Free", price:"~฿30 entry", tip:"Sunset over the city. Bring a light jacket. Angmo runs a Monk’s Trail tour (Doi Suthep, Wat Pha Lad, Wat Umong) at ฿500 each with 3+ people; ask if a group is going that afternoon.", q:"Wat Phra That Doi Suthep", cta:[]},
   {key:"a-watpho", name:"Grand Palace, Wat Pho and Wat Arun", city:"bkk", when:"Thu 31, 13:40–16:40", status:"Pay on the day", price:"~฿500 + ~฿300 + ~฿200", tip:"Cover shoulders and knees. Cross-river ferry from Tha Tien pier.", q:"Wat Pho Bangkok", cta:[]},
@@ -1003,18 +1049,19 @@ const places = {
     ["Mon 28","8:40","car","Half-day temple driver","Waits for you at each of the four temples.","White Temple Wat Rong Khun",null,null,"a-driver"],
     ["Mon 28","9:00","temple","White Temple (Wat Rong Khun)","Main hall first, before the 10:00 tour buses.","Wat Rong Khun White Temple Chiang Rai",null,null,"a-entry"],
     ["Mon 28","10:40","temple","Black House (Baan Dam)","Dark, dramatic art compound north of town.","Baan Dam Museum Chiang Rai"],
-    ["Mon 28","11:50","temple","Wat Huay Pla Kang (Big Buddha)","Giant white Guanyin and a 9-tier pagoda.","Wat Huay Pla Kang Chiang Rai"],
-    ["Mon 28","12:35","coffee","Lalitta Café","Fairy-tale waterfall garden café; lunch here.","Lalitta Cafe Chiang Rai"],
-    ["Mon 28","13:30","temple","Blue Temple (Wat Rong Suea Ten)","Vivid blue and gold, close to the centre.","Wat Rong Suea Ten Blue Temple Chiang Rai"],
-    ["Mon 28","14:30","temple","Wat Phra Kaew","Where the Emerald Buddha was first found.","Wat Phra Kaew Chiang Rai"],
-    ["Mon 28","15:00","coffee","CAT ‘n’ A CUP cat café","Cats and a drink, 2 minutes from the bus terminal.","CAT n A CUP Cat Cafe Chiang Rai"]],
+    ["Mon 28","12:05","temple","Wat Huay Pla Kang (Big Buddha)","Giant white Guanyin and a 9-tier pagoda.","Wat Huay Pla Kang Chiang Rai"],
+    ["Mon 28","13:20","coffee","Lalitta Café","Fairy-tale waterfall garden café; lunch here.","Lalitta Cafe Chiang Rai"],
+    ["Mon 28","14:35","temple","Blue Temple (Wat Rong Suea Ten)","Vivid blue and gold, close to the centre.","Wat Rong Suea Ten Blue Temple Chiang Rai"],
+    ["Mon 28","15:25","coffee","Chivit Thamma Da","Chiang Rai’s most famous café, on the Kok River.","Chivit Thamma Da Chiang Rai"],
+    ["Mon 28","16:55","temple","Wat Phra Kaew","Where the Emerald Buddha was first found.","Wat Phra Kaew Chiang Rai"],
+    ["Mon 28","17:15","coffee","CAT ‘n’ A CUP cat café","Cats and a drink, 2 minutes from the bus terminal.","CAT n A CUP Cat Cafe Chiang Rai"]],
   mai:[
-    ["Mon 28","21:00","shop","Night Bazaar and Anusarn market","Tourist shopping strip and food courts.","Chiang Mai Night Bazaar"],
     ["Tue 29","7:00","paw","BigBoy Elephant (observation)","Feed and watch from a distance; back ~14:00.","BigBoy Elephant Chiang Mai",null,null,"a-sanctuary"],
     ["Tue 29","14:30","temple","Wat Umong","Forest temple with tunnels.","Wat Umong Chiang Mai"],
     ["Tue 29","15:30","coffee","Nimman","Cafés, malls and boutiques.","Nimmanhaemin Road Chiang Mai"],
     ["Tue 29","~17:00","mountain","Doi Suthep","Temple and sunset view over the city.","Wat Phra That Doi Suthep",null,null,"a-doisuthep"],
-    ["Tue 29","~21:00","drink","Zoe in Yellow bars","Open-air bar cluster in the Old City.","Zoe in Yellow Chiang Mai"],
+    ["Tue 29","19:15","shop","Night Bazaar and Anusarn market","Dinner and a wander; open till midnight.","Chiang Mai Night Bazaar"],
+    ["Tue 29","~21:15","drink","Zoe in Yellow bars","Open-air bar cluster in the Old City.","Zoe in Yellow Chiang Mai"],
     ["Wed 30","7:30","run","Old City moat run","About 6.5 km loop around the moat from Angmo.","Tha Phae Gate Chiang Mai"],
     ["Wed 30","9:00","temple","Wat Phra Singh","Classic Lanna temple in the Old City.","Wat Phra Singh Chiang Mai"],
     ["Wed 30","9:30","temple","Wat Chedi Luang","Huge ruined chedi.","Wat Chedi Luang Chiang Mai"],
@@ -1061,9 +1108,8 @@ const food = {
     ["Sun 27","20:15","food","Happy Street food stalls","Dinner on the walk; look for yellow jay flags.","San Khong Noi Road Sunday Walking Street Chiang Rai",null,OPT.crNight],
     ["Sun 27","21:15","drink","Jetyod Road bars","Cat Bar for live music, Peace House for reggae.","Jetyod Road Chiang Rai",null,OPT.crBars],
     ["Mon 28","8:05","coffee","Kalae Cafe Nangnon","Breakfast and Akha farm coffee, 2 minutes from Get Hi.","Kalae Cafe Nangnon Coffee Chiang Rai"],
-    ["Mon 28","12:35","food","Lunch at Lalitta Café","Eat on the upper deck by the waterfall.","Lalitta Cafe Chiang Rai",null,OPT.crVeg]],
+    ["Mon 28","13:20","food","Lunch at Lalitta Café","Eat on the upper deck by the waterfall.","Lalitta Cafe Chiang Rai",null,OPT.crVeg]],
   mai:[
-    ["Mon 28","21:00","food","Night Bazaar food courts","Anusarn and Kalare.","Chiang Mai Night Bazaar"],
     ["Tue 29","15:30","coffee","Nimman: veg late lunch","Anchan for Thai veg; Pun Pun near Wat Suan Dok.","Anchan Vegetarian Restaurant Chiang Mai",null,OPT.cmNimman],
     ["Wed 30","11:45","food","Vegan khao soi","Goodsouls Kitchen, Reform Kafé or Free Bird Cafe in the Old City.","Goodsouls Kitchen Chiang Mai",null,OPT.cmVeg],
     ["Wed 30","15:30","food","Cooking class dinner","You eat what you cook: 6 dishes.","The Best Thai Cooking Course Chiang Mai"],
@@ -1090,26 +1136,28 @@ const budget = [
     ["FD 3017, DMK → HKT","HSBC portal, about 16% back (approx. fare)",12000,12000],
     ["HSBC best price guarantee refund","Credited back to your card",-1000,-1000],
     ["Get Hi Hostel deposit","€2.09 on Hostelworld (Together’s ₹135 comes back when you cancel)",210,210],
-    ["Green Bus, Chiang Rai → Chiang Mai","฿315",860,860],
+    ["Green Bus 16:00 (unused)","BusOnlineTicket DDVPQA, ฿315, non-refundable",860,860],
+    ["Green Bus 18:00, Chiang Rai → Chiang Mai","12Go #ABILGTG, seat 4A, $11.12",950,950],
     ["Mercure Bangkok Surawong, 31 Dec","12,000 Accor points + cash part",1186,1186],
     ["Bus + auto to and from BLR","About ₹400 each way, 27 Dec and 5 Jan",800,0],
     ["Travel insurance + eSIM","Not bought yet",1800,0]
   ]},
-  {title:"Thailand", cash:"Online or card means Grab, Klook and 12Go bookings, the hostel and bigger restaurants. Carry ฿20,000 in cash (the immigration amount); you need about ฿22,000, so top up from her spare cash or use a card for shopping: hostel balances ฿5,700, Angmo tours ฿2,200, entry fees ฿1,900, Chiang Rai driver ฿1,000, Phi Phi boat ฿1,750, massages ฿1,050, street food ฿6,700, shopping ฿1,850.", sub:"Estimates at about ₹2.7 per baht. Shared cabs are split with her. Accor stays are on points.", rows:[
+  {title:"Thailand", cash:"Online or card means Grab, Klook and 12Go bookings, the hostel and bigger restaurants. Carry ฿20,000 in cash (the immigration amount); it covers the roughly ฿18,050 you’ll spend in cash, with spare: hostel balances ฿5,700, entry fees ฿1,900, Chiang Rai driver ฿1,000, massages ฿1,050, street food ฿6,700, shopping ฿1,850.", sub:"Estimates at about ₹2.7 per baht. Shared cabs are split with her. Accor stays are on points.", rows:[
     ["Get Hi Hostel balance","฿292 cash at check-in",790,0,"off"],
     ["Angmo Hostel, 3 nights","฿2,332.80: €14.75 deposit paid, ฿1,820 cash at check-in",6345,1475,"off"],
     ["Blue Flow Hostel, Phi Phi, 2 nights","Your half: €8.62 deposit paid, ฿1,700 at check-in",5450,860,"off"],
     ["Sweett Lemon Hostel, Patong","Your bed: ₹690 deposit paid, ฿1,364 cash at the hostel",4365,690,"off"],
     ["Aekkeko Hostel, Phuket Old Town","Your bed: ₹235 deposit paid, ฿502 at the hostel",1610,235,"off"],
-    ["Ferries to and from Phi Phi","To book: Klook big boat, 11:00 out, 15:30 back, with transfers",3848,0,"on"],
+    ["Ferries to and from Phi Phi","Klook big boat both ways with pickup and Patong drop-off: ₹7,712 for two, your half",3856,0,"on"],
+    ["Chao Phraya hop-on hop-off boat","Klook 1-day pass, 31 Dec: ₹792 for two, your half",396,0,"on"],
     ["Airport, pier and bus-station cabs","CEI → hostel, Arcade → Angmo, Angmo → CNX, DMK → Siam, and your half of Siam → DMK, HKT → Mai Khao → Old Town, Patong → HKT",6000,0,"on"],
     ["Chiang Rai temple driver","Half day",2700,0,"off"],
     ["In-city Grab, BTS and songthaews","Happy Street, Doi Suthep, Nimman, Wat Pho, river ferry, Phi Phi longtails",3500,0,"on"],
     ["Entry fees","Chiang Rai temples ~฿300, Chiang Mai temples ~฿130, Grand Palace ~฿500, Wat Pho ~฿300, Wat Arun ~฿200, Phi Phi island and Viewpoint ~฿70, national park fee ~฿400",5150,0,"off"],
-    ["Elephant sanctuary","BigBoy observation, ฿1,300 via Angmo, cash at the desk",3510,0,"off"],
-    ["Cooking class","The Best Thai Cooking, ฿900 via Angmo, cash at the desk",2430,0,"off"],
-    ["Herbal inhaler workshop","Blendory Studio, Chiang Mai, Klook",1652,0,"on"],
-    ["Phi Phi boat tour","Group speedboat or your share of a longtail, excluding the park fee",4700,0,"off"],
+    ["Elephant sanctuary","BigBoy observation, ฿1,365 paid by card via Angmo",3686,3686,"on"],
+    ["Cooking class","The Best Thai Cooking, ฿945 paid by card via Angmo",2552,2552,"on"],
+    ["Herbal inhaler workshop","Blendory Studio, Chiang Mai, Klook",1612,0,"on"],
+    ["Phi Phi boat tour","Klook “Avoid the Crowds” full day with Bamboo and lunch, 3 Jan: ₹11,732 for two, less your half of the ₹1,000 Klook payment discount",5366,0,"on"],
     ["Massages × 3","About ฿350 each",2800,0,"off"],
     ["Shopping","Night markets and souvenirs",5000,0,"off"],
     ["Food and drinks: restaurants, cafés, bars","Card, about a third",10000,0,"on"],
@@ -1125,16 +1173,17 @@ const herBudget = [
     ["Bus + auto to and from BLR","About ₹400 each way, 30 Dec and 5 Jan",800,0],
     ["Travel insurance + eSIM","Not bought yet",1500,0]
   ]},
-  {title:"Thailand", cash:"Online or card means Grab, 12Go and bigger restaurants. She should carry ฿20,000 in cash (the immigration amount); she needs about ฿12,500, so the rest covers you or comes home: hostel balances ฿3,550, entry fees ฿1,450, Phi Phi boat ฿1,750, massages ฿700, street food ฿3,350, shopping ฿1,850.", sub:"Estimates at about ₹2.7 per baht. Shared cabs are split with you. ", rows:[
+  {title:"Thailand", cash:"Online or card means Grab, 12Go and bigger restaurants. She should carry ฿20,000 in cash (the immigration amount); she needs about ฿10,750, so the rest covers you or comes home: hostel balances ฿3,550, entry fees ฿1,450, massages ฿700, street food ฿3,350, shopping ฿1,850.", sub:"Estimates at about ₹2.7 per baht. Shared cabs are split with you. ", rows:[
     ["Sweett Lemon Hostel, Patong","Her bed: ₹690 deposit paid, ฿1,364 cash at the hostel",4365,690,"off"],
     ["Aekkeko Hostel, Phuket Old Town","Her bed: ₹235 deposit paid, ฿502 at the hostel",1610,235,"off"],
     ["Her hostel in Bangkok, 30 Dec","Estimate",1500,0,"on"],
     ["Blue Flow Hostel, Phi Phi, 2 nights","Her half: €8.61 deposit paid, ฿1,700 at check-in",5450,860,"off"],
-    ["Ferries to and from Phi Phi","To book: Klook big boat, 11:00 out, 15:30 back, with transfers",3848,0,"on"],
+    ["Ferries to and from Phi Phi","Klook big boat both ways with pickup and Patong drop-off: her half",3856,0,"on"],
+    ["Chao Phraya hop-on hop-off boat","Klook 1-day pass, 31 Dec: her half",396,0,"on"],
     ["Airport and pier cabs","Suvarnabhumi → Siam on 30 Dec, and her half of Siam → DMK, HKT → Mai Khao → Old Town, Patong → HKT",4400,0,"on"],
     ["In-city Grab, BTS and ferries","Bangkok on 30–31 Dec, Phi Phi longtails",1500,0,"on"],
     ["Entry fees","Grand Palace ~฿500, Wat Pho ~฿300, Wat Arun ~฿200, Phi Phi island and Viewpoint ~฿70, national park fee ~฿400",3950,0,"off"],
-    ["Phi Phi boat tour","Excluding the park fee",4700,0,"off"],
+    ["Phi Phi boat tour","Klook “Avoid the Crowds” full day, 3 Jan: her half, less her half of the ₹1,000 Klook payment discount",5366,0,"on"],
     ["Massages × 2","About ฿350 each",1900,0,"off"],
     ["Shopping","Night markets and souvenirs",5000,0,"off"],
     ["Food and drinks: restaurants, cafés, bars","Card; light eater",5000,0,"on"],
@@ -1146,13 +1195,14 @@ const todos = [
   ["#","This week, till Sun 6 Dec","Peak-week stays and ferries sell out first"],
   ["ferry","Book the Phi Phi ferries for both of you","Sat 2: ~11:00 Rassada → Tonsai, with Old Town pickup. Mon 4: 15:30 Tonsai → Rassada, with Patong drop-off. Big boat.", URL_.klook, "Book"],
   ["herhostel","Her hostel for 30 Dec, near Surawong","Silom, Sam Yan or Chinatown, so she can walk to Mercure on the 31st.", URL_.hostelworld, "Book"],
-  ["sanct","Book BigBoy (29 Dec, morning) and The Best Thai Cooking (30 Dec, afternoon) with Angmo","BigBoy observation ฿1,300, pickup 7:00–7:30. Cooking ฿900, pickup 15:30–16:00, vegetarian. Pay cash at the desk. Reply to their email or WhatsApp +66 80 821 6599.", "https://wa.me/66808216599", "WhatsApp"],
+  ["sanct","Get Angmo’s confirmation for BigBoy (29 Dec) and the cooking class (30 Dec)","Paid ฿2,310 by card on 4 Dec (ref 6H2XPX9W9R). Check their email confirms both dates and pickups, and ask about cancellation.", "https://wa.me/66808216599", "WhatsApp"],
   ["inhaler","Book the herbal inhaler workshop (30 Dec, ~13:00)","Blendory Studio on Klook, ₹1,652. Free cancellation 24 hours ahead.", "https://www.klook.com/en-IN/search/?query=thai%20herbal%20inhaler%20chiang%20mai", "Book"],
   ["#","Next week, Mon 7 – Sun 13 Dec","Insurance, cash and paperwork"],
   ["ins","Travel insurance for both of you","Make sure it covers trip delay and missed connections: the 27th is on separate tickets.", ""],
   ["baht","Order Thai baht cash","฿20,000 each (฿40,000 total), enough to show at immigration. You need about ฿34,500 between you, so pool it: the spare ฿5,500 is your buffer. Get ฿1,000–2,000 each in ฿20/50/100 notes for street food and tuk-tuks. Compare rates on a forex site or at your bank, and order for delivery before 22 Dec. Thai ATMs charge about ฿220 per withdrawal, so bring most of it from India.", ""],
   ["fast","Suvarnabhumi immigration fast track (27 Dec)","Optional, for the 2.5-hour connection.", URL_.klook, "Book"],
-  ["print","Print the Green Bus e-ticket","Required at check-in, with your passport.", ""],
+  ["print","Save the 12Go Green Bus voucher (#ABILGTG, 28 Dec 18:00)","Screenshot or print it; you board with it and your passport. The old 16:00 ticket is non-refundable, so just don’t use it.", ""],
+  ["doorcode","Ask Angmo for the front-door code","You arrive around 22:15 on 28 Dec; reception closes at 22:00.", "https://wa.me/66808216599", "WhatsApp"],
   ["#","Mon 14 – Sun 20 Dec","eSIMs, apps and cash"],
   ["run-lhon","Recheck runs: Lhon Runner, Chiang Mai","Weekly at the CMU stadium; schedule not published. DM to ask about 29 or 30 Dec.", "https://www.instagram.com/lhon.runner", "Instagram"],
   ["run-trail","Recheck runs: Trail Tuesdays, Chiang Mai","Tue 17:00 at CUP FINE DAY, 20 min out of town. Listed only for Jan–Feb; check if it runs on Tue 29 Dec.", "https://www.chiangmaicitylife.com/citynow/whats-on/sports/trail-tuesdays-trail-running-for-beginners-at-cup-fine-day/", "Details"],
@@ -1198,7 +1248,8 @@ document.getElementById("journey").innerHTML = journey.map(n => {
 document.getElementById("jump").innerHTML =
   `<a href="#flights">✈️ Flights</a><a href="#stays">🛏️ Stays</a><a href="#places">📍 Places &amp; activities</a><a href="#food">🍜 Food</a>` +
   `<a href="#days">🗓️ Day by day</a>` +
-  `<a href="#sleep">😴 Sleep</a><a href="#budget">💰 Budget</a><a href="#checklist">✅ To do</a>`;
+  `<a href="#sleep">😴 Sleep</a><a href="#budget">💰 Budget</a><a href="#checklist">✅ To do</a>` +
+  (location.hostname.endsWith("github.io") ? "" : `<a href="#docs">📄 Documents</a>`);
 
 document.getElementById("packRule").innerHTML =
   `${ic("scale")}<p><b>Pack to 7 kg, cabin only, until 5 Jan.</b> VietJet, Thai Lion (Saver) and AirAsia are all cabin-only, and AirAsia counts your personal item inside the 7 kg. Don’t use the 30 kg on Air India Express: collecting a bag would break the 2.5-hour connection. The IndiGo flights home allow 20 kg checked, so shop at the end.</p>`;
@@ -1375,7 +1426,7 @@ document.getElementById("dayList").innerHTML = days.map(x => `
       return `<li><a class="row" href="${maps(s[4])}" target="_blank" rel="noopener" aria-label="${esc(s[2])}, open in Google Maps">
         <span class="t">${s[0]}</span>
         <span class="k">${ic(s[1])}</span>
-        <span class="n">${s[2]}${closeTag(s[2],s[4])}${s[3]?`<span class="d">${s[3]}</span>`:""}</span>
+        <span class="n">${s[2]}${closeTag(s[2],s[4])}${s[3]?`<span class="d">${s[3]}</span>`:""}${vibeTags(s[4])}</span>
         <span class="go">${ic("ext")}</span>
       </a>${ex?`<div class="act">${cutHtml(ex.cut)}${(ex.cta||[]).map(c => cta(c[0], c[1])).join("")}${optsHtml(ex.opts)}</div>`:""}</li>`;
     }).join("")}
@@ -1417,7 +1468,7 @@ const actInfo = a => { if (!a) return ""; const free = a.status === "Free";
   return `<div class="act"><div class="ainfo"><div class="ai-top"><span class="status ${free?"ok":"todo"}">${a.status}</span><b class="ai-price">${a.price}</b><span class="ai-when">${a.when}</span></div><p class="ai-tip">${a.tip}</p>${a.status === "To book" ? refField(a.key) : ""}${a.cta.length ? `<div class="links">${a.cta.map(c => cta(c[0], c[1])).join("")}</div>` : ""}</div></div>`; };
 const listTab = data => city => `<ul class="stops">${data[city].map((p, i, arr) => dateSep(i, arr, q => q[0], "li") + `<li><a class="row" href="${maps(p[5])}" target="_blank" rel="noopener" aria-label="${esc(p[3])}, open in Google Maps">
   <span class="t">${p[0]}<br><span style="font-weight:500">${p[1]}</span></span><span class="k">${ic(p[2])}</span>
-  <span class="n">${p[3]}${closeTag(p[3],p[5])}<span class="d">${p[4]}</span></span><span class="go">${ic("ext")}</span></a>
+  <span class="n">${p[3]}${closeTag(p[3],p[5])}<span class="d">${p[4]}</span>${vibeTags(p[5])}</span><span class="go">${ic("ext")}</span></a>
   ${p[8] ? actInfo(ACT[p[8]]) : ""}${p[6]?`<div class="act">${cta(p[6][0], p[6][1])}</div>`:""}${p[7]?`<div class="act">${optsHtml(p[7])}</div>`:""}</li>`).join("")}</ul>`;
 const CR_GUIDE = [
   ["🚶 Walk", ["Wat Phra Kaew","Wat Phra Singh","Wat Chiang Yuen","Wat Mung Muang","Blue Temple"]],
@@ -1438,8 +1489,8 @@ const fvHtml = b => { const fx = b.rows.filter(r => !VAR.has(r[0])), vr = b.rows
   const sum = l => l.reduce((x, r) => x + r[2], 0); if (!vr.length) return "";
   const F = sum(fx), V = sum(vr), T = F + V, pc = Math.round(F / T * 100);
   return `<div class="bfv"><div class="fvbar"><i style="width:${pc}%"></i></div>
-    <div class="fvcol fx"><span class="l">🔒 Fixed</span><span class="a">${inr(F)}</span><span class="d">${pc}% · booked or set prices: stays, ferries, flights, tours, entry fees</span></div>
-    <div class="fvcol vr"><span class="l">🔀 Variable</span><span class="a">${inr(V)}</span><span class="d">${100 - pc}% · depends on how you spend: ${vr.map(r => SHORTB[r[0]] || r[0]).filter((x, i, a) => a.indexOf(x) === i).join(", ")}</span></div></div>`; };
+    <div class="fvcol fx"><span class="l">🔒 Fixed</span><span class="a">${inr(F)}</span><span class="d">${pc}% · booked or set prices</span><span class="fvp">${["Stays","Ferries","Flights","Tours","Entry fees"].map(x => `<i>${x}</i>`).join("")}</span></div>
+    <div class="fvcol vr"><span class="l">🔀 Variable</span><span class="a">${inr(V)}</span><span class="d">${100 - pc}% · depends on how you spend</span><span class="fvp">${vr.map(r => SHORTB[r[0]] || r[0]).filter((x, i, a) => a.indexOf(x) === i).map(x => `<i>${x}</i>`).join("")}</span></div></div>`; };
 const bchip = r => `<span class="bchip">${SHORTB[r[0]] || r[0]}<b>${inr(r[2])}</b></span>`;
 const splitHtml = b => {
   if (!b.rows.some(r => r[4])) return "";
@@ -1451,13 +1502,21 @@ const splitHtml = b => {
     <div class="bs off"><span class="l">💵 Pay in cash</span><span class="a">${inr(sum(off))}</span><div class="bchips">${off.map(bchip).join("")}</div></div>
     ${b.cash ? `<p class="bcash">${b.cash}</p>` : ""}</div>`;
 };
+const BGRP = [["stay","🛏️ Hostels"],["move","🚌 Getting around"],["act","🐘 Activities"],["food","🍜 Food and shopping"]];
+const bgrpOf = l => /Hostel|hostel/.test(l) ? "stay"
+  : /Ferries|hop-on|cabs|driver|Grab/.test(l) ? "move"
+  : /Shopping|Food and drinks/.test(l) ? "food" : "act";
+const browHtml = r => { const [cls, lab] = r[2] === 0 ? ["ok","Points"] : r[2] < 0 ? ["ok","Refunded"] : status(r);
+  return `<div class="brow st-${cls}"><span class="l">${r[0]}</span>${r[1]?`<span class="d">${r[1]}</span>`:""}
+        <span class="a">${inr(r[2])}<span class="bst ${cls}">${lab}</span></span></div>`; };
+const browsHtml = b => !b.cash ? b.rows.map(browHtml).join("")
+  : BGRP.map(([k, h]) => { const l = b.rows.filter(r => bgrpOf(r[0]) === k); if (!l.length) return "";
+      return `<div class="bgrp"><span>${h}</span><b>${inr(l.reduce((x, r) => x + r[2], 0))}</b></div>` + l.map(browHtml).join(""); }).join("");
 const budgetHtml = (data, who, extra) => { let gT = 0, gP = 0; const body = data.map(b => {
   const t = b.rows.reduce((s, r) => s + r[2], 0), pd = b.rows.reduce((s, r) => s + r[3], 0);
   gT += t; gP += pd;
   return `<div class="bcard"><h3>${b.title}</h3><p class="sub">${b.sub}</p>
-    ${b.rows.map(r => { const [cls, lab] = r[2] === 0 ? ["ok","Points"] : r[2] < 0 ? ["ok","Refunded"] : status(r);
-      return `<div class="brow st-${cls}"><span class="l">${r[0]}</span>${r[1]?`<span class="d">${r[1]}</span>`:""}
-        <span class="a">${inr(r[2])}<span class="bst ${cls}">${lab}</span></span></div>`; }).join("")}
+    ${browsHtml(b)}
     <div class="brow total"><span class="l">Subtotal</span><span class="d">${inr(pd)} paid, ${inr(t-pd)} left</span><span class="a">${inr(t)}</span></div>${fvHtml(b)}${splitHtml(b)}</div>`;
 }).join(""); return body + `<div class="grand">
   <span class="l">Whole trip (${who})</span><span class="a">${inr(Math.round(gT/100)*100)}</span>
@@ -1467,8 +1526,8 @@ const budgetHtml = (data, who, extra) => { let gT = 0, gP = 0; const body = data
 
 const SLEEP = [
   {n:"Sat 26 → Sun 27", b:23.5, w:29.5, sr:"6:35", at:"Home, Bengaluru", bed:"23:30", wake:"5:30", h:6, tags:["early"], why:"Leave Bellandur ~6:00 for the 9:45 flight.", nap:"On the flight to Bangkok (3 h).", tip:"Pack and web check-in the night before."},
-  {n:"Sun 27 → Mon 28", b:25, w:31.5, sr:"6:55", at:"Get Hi, Chiang Rai", bed:"~1:00", wake:"7:15", h:6.25, tags:["late"], why:"Jetyod Road bars after a full travel day, then a 7:30 run, breakfast at Kalae and the 8:40 temple driver.", nap:"Green Bus 16:00–19:45: sleep for an hour.", tip:"Be back by ~00:30; it’s the trip’s first short night."},
-  {n:"Mon 28 → Tue 29", b:23.5, w:31, sr:"6:55", at:"Angmo, Chiang Mai", bed:"23:00", wake:"6:30", h:7.5, tags:["early"], why:"Night Bazaar after the bus, then the BigBoy pickup at 7:00–7:30.", nap:"In the sanctuary van, if it’s a long ride.", tip:"Keep the bazaar short; you’ll be tired from the 27th."},
+  {n:"Sun 27 → Mon 28", b:25, w:31.5, sr:"6:55", at:"Get Hi, Chiang Rai", bed:"~1:00", wake:"7:15", h:6.25, tags:["late"], why:"Jetyod Road bars after a full travel day, then a 7:30 run, breakfast at Kalae and the 8:40 temple driver.", nap:"Green Bus 18:00–21:45: sleep for an hour.", tip:"Be back by ~00:30; it’s the trip’s first short night."},
+  {n:"Mon 28 → Tue 29", b:23.5, w:31, sr:"6:55", at:"Angmo, Chiang Mai", bed:"23:00", wake:"6:30", h:7.5, tags:["early"], why:"18:00 bus, check in around 22:15 with the door code, then the BigBoy pickup at 7:00–7:30.", nap:"In the sanctuary van, if it’s a long ride.", tip:"Eat on the bus or grab food near Arcade; straight to bed."},
   {n:"Tue 29 → Wed 30", b:25, w:31, sr:"6:55", at:"Angmo, Chiang Mai", bed:"~0:30", wake:"7:15", h:6.75, tags:["late"], why:"Zoe in Yellow till about midnight, then the moat run at 7:30 and temples from 9:00.", nap:"The 14:30 massage doubles as a rest before the cooking class.", tip:"Zoe in Yellow is a 10-minute walk from Angmo, so no ride home to wait for."},
   {n:"Wed 30 → Thu 31", b:25, w:31.75, sr:"6:55", at:"Angmo, Chiang Mai", bed:"~1:00", wake:"7:45", h:6.5, tags:["late"], why:"North Gate Jazz until late, then leave for CNX at 8:45.", nap:"Short flight to Bangkok (1 h 15).", tip:"Pack before jazz night; New Year’s Eve is next."},
   {n:"Thu 31 → Fri 1", b:25.5, w:33, sr:"6:40", at:"Mercure Surawong, Bangkok", bed:"~1:30", wake:"9:00", h:7.5, tags:["late","catch"], why:"CentralWorld fireworks, then a slow morning: On store at 10:00 before the run.", nap:"Flight to Phuket 15:15–16:50.", tip:"Your own room and blackout curtains: the best bed for a late night."},
@@ -1626,6 +1685,62 @@ tickCountdowns();
 syncCity(false);
 setInterval(() => { tickCountdowns(); tickDone(); syncCity(false); }, 30000);
 setTimeout(loadLiveWeather, 0);
+
+/* Documents: PDFs published alongside this page (not on the public GitHub copy). */
+const DOCS = [
+  ["✈️ Flights", [
+    ["Air India AI 6501, BLR → BKK, 27 Dec","Praharsh · ref 9CGAME","air-india-blr-bkk-praharsh.pdf"],
+    ["Thai VietJet VZ 134, BKK → CEI, 27 Dec","Praharsh · receipt","vietjet-bkk-cei.pdf"],
+    ["Thai Lion SL 507, CNX → DMK, 31 Dec","Praharsh · JVDLRM","thai-lion-cnx-dmk.pdf"],
+    ["Thai Lion receipt, CNX → DMK","Praharsh","thai-lion-cnx-dmk-receipt.pdf"],
+    ["DMK → HKT, 1 Jan","Praharsh · SCG5JP","dmk-hkt-praharsh.pdf"],
+    ["IndiGo HKT → BOM → BLR, 5 Jan","Praharsh · RHSSRX","indigo-hkt-blr-praharsh.pdf"],
+    ["Air India AI 6501, BLR → BKK, 30 Dec","Vibha · 9D56DD","air-india-blr-bkk-vibha.pdf"],
+    ["AirAsia FD 3017, DMK → HKT, 1 Jan","Vibha · DI987X","airasia-dmk-hkt-vibha.pdf"],
+    ["IndiGo HKT → BOM → BLR, 5 Jan","Vibha · U5U7SR","indigo-hkt-blr-vibha.pdf"]]],
+  ["🚌 Bus", [
+    ["Green Bus 18:00, Chiang Rai → Chiang Mai, 28 Dec","12Go #ABILGTG · seat 4A","greenbus-12go-abilgtg.pdf"],
+    ["Green Bus 16:00 (unused, non-refundable)","BusOnlineTicket DDVPQA","greenbus-old-1600-unused.pdf"]]],
+  ["🛏️ Stays", [
+    ["Get Hi Hostel, Chiang Rai, 27 Dec","Hostelworld","get-hi-chiang-rai.pdf"],
+    ["Angmo Hostel by Amaka, Chiang Mai, 28–31 Dec","Booking confirmation","angmo-chiang-mai.pdf"],
+    ["Angmo tours email (BigBoy, cooking class)","Paid ref 6H2XPX9W9R","angmo-tours-email.pdf"],
+    ["Mercure Bangkok Surawong, 31 Dec","Accor","mercure-bangkok.pdf"],
+    ["Aekkeko Hostel, Phuket Old Town, 1 Jan","Hostelworld","aekkeko-phuket.pdf"],
+    ["Blue Flow Hostel, Phi Phi, 2–4 Jan","Hostelworld","blue-flow-phi-phi.pdf"],
+    ["Sweett Lemon Hostel, Patong, 4 Jan","Booking confirmation","sweett-lemon-patong.pdf"]]]
+];
+(() => { const sec = document.getElementById("docs"); if (!sec) return;
+  if (location.hostname.endsWith("github.io")) { sec.remove(); return; }
+  document.getElementById("docList").innerHTML = DOCS.map(([h, l]) => `<div class="docgrp"><h3>${h}</h3><div class="docgrid">${l.map(([t, d, f]) =>
+    `<button type="button" class="doc" data-f="${f}" data-t="${t}"><span class="di">📄</span><span class="dt"><b>${t}</b><small>${d}</small></span><span class="do">Open</span></button>`).join("")}</div></div>`).join("");
+  const box = document.createElement("div"); box.className = "docview"; box.hidden = true;
+  box.innerHTML = `<div class="dvbar"><b class="dvt"></b><button type="button" class="chip dvx" aria-label="Close">✕ Close</button></div><div class="dvpages"></div>`;
+  document.body.appendChild(box);
+  const pages = box.querySelector(".dvpages"); let token = 0;
+  const close = () => { box.hidden = true; pages.innerHTML = ""; token++; document.body.style.overflow = ""; };
+  box.querySelector(".dvx").onclick = close;
+  document.addEventListener("keydown", e => { if (e.key === "Escape" && !box.hidden) close(); });
+  let pdfLib = null;
+  const loadLib = () => pdfLib || (pdfLib = new Promise((ok, no) => {
+    const sc = document.createElement("script"); sc.src = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js";
+    sc.onload = () => { pdfjsLib.GlobalWorkerOptions.workerSrc = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js"; ok(pdfjsLib); };
+    sc.onerror = no; document.head.appendChild(sc); }));
+  const show = async (f, t) => {
+    const my = ++token; box.querySelector(".dvt").textContent = t; pages.innerHTML = `<p class="dvmsg">Opening…</p>`;
+    box.hidden = false; document.body.style.overflow = "hidden";
+    try {
+      const [lib, buf] = await Promise.all([loadLib(), fetch("docs/" + f).then(r => { if (!r.ok) throw 0; return r.arrayBuffer(); })]);
+      const doc = await lib.getDocument({data: buf}).promise; if (my !== token) return; pages.innerHTML = "";
+      const w = Math.min(pages.clientWidth - 24, 900), dpr = Math.min(window.devicePixelRatio || 1, 2);
+      for (let i = 1; i <= doc.numPages; i++) { if (my !== token) return;
+        const pg = await doc.getPage(i), v0 = pg.getViewport({scale: 1}), sc = w / v0.width, v = pg.getViewport({scale: sc * dpr});
+        const c = document.createElement("canvas"); c.width = v.width; c.height = v.height; c.style.width = w + "px"; c.className = "dvpg";
+        pages.appendChild(c); await pg.render({canvasContext: c.getContext("2d"), viewport: v}).promise; }
+    } catch (e) { if (my === token) pages.innerHTML = `<p class="dvmsg">Couldn’t open this document here.</p>`; }
+  };
+  sec.addEventListener("click", e => { const b = e.target.closest(".doc"); if (b) show(b.dataset.f, b.dataset.t); });
+})();
 </script>
 </body>
 </html>
