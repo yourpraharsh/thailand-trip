@@ -1136,17 +1136,17 @@ const herBudget = [
 ];
 
 const todos = [
-  ["#","This week, 2–8 Dec","Peak-week stays and ferries sell out first"],
+  ["#","This week, till Sun 6 Dec","Peak-week stays and ferries sell out first"],
   ["ferry","Book the Phi Phi ferries for both of you","Sat 2: ~11:00 Rassada → Tonsai, with Old Town pickup. Mon 4: 15:30 Tonsai → Rassada, with Patong drop-off. Big boat.", URL_.klook, "Book"],
   ["herhostel","Her hostel for 30 Dec, near Surawong","Silom, Sam Yan or Chinatown, so she can walk to Mercure on the 31st.", URL_.hostelworld, "Book"],
   ["sanct","Book BigBoy (29 Dec, morning) and The Best Thai Cooking (30 Dec, afternoon) with Angmo","BigBoy observation ฿1,300, pickup 7:00–7:30. Cooking ฿900, pickup 15:30–16:00, vegetarian. Pay cash at the desk. Reply to their email or WhatsApp +66 80 821 6599.", "https://wa.me/66808216599", "WhatsApp"],
   ["inhaler","Book the herbal inhaler workshop (30 Dec, ~13:00)","Blendory Studio on Klook, ₹1,652. Free cancellation 24 hours ahead.", "https://www.klook.com/en-IN/search/?query=thai%20herbal%20inhaler%20chiang%20mai", "Book"],
-  ["#","Next week, 9–15 Dec","Insurance, cash and paperwork"],
+  ["#","Next week, Mon 7 – Sun 13 Dec","Insurance, cash and paperwork"],
   ["ins","Travel insurance for both of you","Make sure it covers trip delay and missed connections: the 27th is on separate tickets.", ""],
   ["baht","Order Thai baht cash","฿20,000 each (฿40,000 total), enough to show at immigration. You need about ฿34,500 between you, so pool it: the spare ฿5,500 is your buffer. Get ฿1,000–2,000 each in ฿20/50/100 notes for street food and tuk-tuks. Compare rates on a forex site or at your bank, and order for delivery before 22 Dec. Thai ATMs charge about ฿220 per withdrawal, so bring most of it from India.", ""],
   ["fast","Suvarnabhumi immigration fast track (27 Dec)","Optional, for the 2.5-hour connection.", URL_.klook, "Book"],
   ["print","Print the Green Bus e-ticket","Required at check-in, with your passport.", ""],
-  ["#","16–22 Dec","eSIMs, apps and cash"],
+  ["#","Mon 14 – Sun 20 Dec","eSIMs, apps and cash"],
   ["run-lhon","Recheck runs: Lhon Runner, Chiang Mai","Weekly at the CMU stadium; schedule not published. DM to ask about 29 or 30 Dec.", "https://www.instagram.com/lhon.runner", "Instagram"],
   ["run-trail","Recheck runs: Trail Tuesdays, Chiang Mai","Tue 17:00 at CUP FINE DAY, 20 min out of town. Listed only for Jan–Feb; check if it runs on Tue 29 Dec.", "https://www.chiangmaicitylife.com/citynow/whats-on/sports/trail-tuesdays-trail-running-for-beginners-at-cup-fine-day/", "Details"],
   ["run-lumpini","Recheck runs: Lumpini Running Club, Bangkok","Tue and Thu, 18:00 at Lumphini Park (Gate 4). Events listed only to 15 Dec; check Thu 31 Dec.", "https://www.meetup.com/lumpini-running-club", "Meetup"],
@@ -1154,7 +1154,7 @@ const todos = [
   ["esim","Buy eSIMs for both of you","10 days of Thai data. Install before you fly.", ""],
   ["apps","Download apps","Grab, Bolt, 12Go, Google Translate with Thai offline, and offline Google Maps for Chiang Rai, Chiang Mai, Bangkok and Phuket.", ""],
   ["baht-get","Collect the baht and split it","Keep about ฿5,000 in your day bag for the 27th (Grab from CEI, Get Hi, Happy Street) and the rest in a second place.", ""],
-  ["#","23–26 Dec","Final checks before you fly"],
+  ["#","Mon 21 – Sun 27 Dec","Final checks before you fly"],
   ["together-cx","Cancel Together Backpackers (319815-581518586)","You’re staying at Get Hi. Free until 23 Dec, 23:59 Thai time; the ₹135 deposit is refunded.", URL_.hostelworld, "Cancel"],
   ["tdac","Submit the TDAC","Within 3 days before arrival: 24–27 Dec for you, 27–30 Dec for her. Official site only (it’s free; ignore paid look-alikes). Also keep at immigration: return flight (6E, 5 Jan), hostel bookings, and ฿20,000 or equivalent cash each.", URL_.tdac, "Open TDAC"],
   ["pack","Pack light: 7 kg","Quick-dry towel, reef-safe sunscreen, a light jacket for Doi Suthep, modest clothes for temples.", ""],
@@ -1522,6 +1522,9 @@ else {
   tlist = tlist.filter(t => t[0] === "#" || src[t[0]] || String(t[0]).startsWith("u") || (prev && !old[t[0]]));
   tlist = tlist.map(t => { const s = src[t[0]], o = old[t[0]];
     return s && (!o || JSON.stringify(o) !== JSON.stringify(s)) ? JSON.parse(JSON.stringify(s)) : t; });
+  /* Refresh week headings from the page, in order. */
+  const srcH = todos.filter(t => t[0] === "#"); let hi = 0;
+  tlist = tlist.map(t => t[0] === "#" && srcH[hi] ? JSON.parse(JSON.stringify(srcH[hi++])) : t);
   todos.forEach((t, idx) => {
     if (t[0] === "#" || tlist.some(x => x[0] === t[0]) || (prev && old[t[0]])) return;
     let pos = -1;
