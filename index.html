@@ -1545,11 +1545,15 @@ function setupMap() {
   function init() { return initP || (initP = initMap()); }
   async function initMap() {
     let L; try { L = await loadLeaflet(); } catch (e) { msg.textContent = "The map couldn’t load here. Try the public site, or check your connection."; return; }
-    map = L.map(el, {scrollWheelZoom: false, zoomControl: false, tap: true, bounceAtZoomLimits: false, zoomSnap: 0.5});
+    map = L.map(el, {scrollWheelZoom: false, zoomControl: false, tap: true, bounceAtZoomLimits: false, zoomSnap: 0, zoomDelta: 1, wheelPxPerZoomLevel: 80});
     L.control.zoom({position: "bottomright"}).addTo(map);
     // Trackpad pinch (and Ctrl + scroll) zooms the map, not the page; a plain two-finger scroll still scrolls the page.
+    let pAcc = 0, pPt = null, pRaf = 0;
     el.addEventListener("wheel", e => { if (!e.ctrlKey) return; e.preventDefault();
-      map.setZoomAround(map.mouseEventToContainerPoint(e), Math.max(map.getMinZoom(), Math.min(map.getMaxZoom(), map.getZoom() - e.deltaY * 0.02)), {animate: false}); }, {passive: false});
+      pAcc -= e.deltaY * (e.deltaMode === 1 ? 0.33 : 0.012); pPt = map.mouseEventToContainerPoint(e);
+      if (!pRaf) pRaf = requestAnimationFrame(() => { pRaf = 0;
+        const z = Math.max(map.getMinZoom(), Math.min(map.getMaxZoom(), map.getZoom() + pAcc)); pAcc = 0;
+        map.setZoomAround(pPt, z, {animate: false}); }); }, {passive: false});
     // Safari trackpad pinch uses gesture events.
     let gz = null; el.addEventListener("gesturestart", e => { e.preventDefault(); gz = map.getZoom(); });
     el.addEventListener("gesturechange", e => { e.preventDefault(); if (gz != null) map.setZoom(gz + Math.log2(e.scale), {animate: false}); });
