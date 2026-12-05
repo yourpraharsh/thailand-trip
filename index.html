@@ -1294,7 +1294,9 @@ document.getElementById("jump").innerHTML = [["flights","✈️","Flights"],["st
 (() => { const nav = document.getElementById("jump"), links = [...nav.querySelectorAll("a[data-sec]")];
   const secs = links.map(a => document.getElementById(a.dataset.sec)).filter(Boolean).sort((a, b) => a.compareDocumentPosition(b) & 4 ? -1 : 1); let cur = null;
   const set = id => { if (id === cur) return; cur = id; links.forEach(a => { const on = a.dataset.sec === id; a.setAttribute("aria-current", on ? "true" : "false");
-    if (on) nav.scrollTo({left: a.offsetLeft - (nav.clientWidth - a.offsetWidth) / 2}); }); };
+    if (on) { const nr = nav.getBoundingClientRect(), ar = a.getBoundingClientRect();
+      nav.scrollTo({left: nav.scrollLeft + (ar.left - nr.left) - (nr.width - ar.width) / 2}); } }); };
+  links.forEach(a => a.addEventListener("click", () => { cur = null; setTimeout(() => set(a.dataset.sec), 0); }));
   const pick = () => { const y = innerHeight * 0.3; let best = secs[0]; for (const s of secs) if (s.getBoundingClientRect().top <= y) best = s; if (best) set(best.id); };
   addEventListener("scroll", () => requestAnimationFrame(pick), {passive: true}); pick(); })();
 
