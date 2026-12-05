@@ -1,0 +1,68 @@
+name: patch-16
+on:
+  push:
+    paths: [".github/workflows/patch-16.yml"]
+  workflow_dispatch:
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: false
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Patch
+        env:
+          PATCH: H4sIAAAAAAAC/3VUYW/TMBD9K6cIDQdlXroBgpUyjYkPSJtAAiGNJBJu4iRGrh3sC2039b9zTtpuUyFf4ty9vHv37pIsi8qyd6Jcx1PY5AaGq7TGI0QJRDGcwCRN0+kupWpgtXI+JIXWMIOMc96h53+E7qVncZFApTx6ShGAL0THOpi9BzrwkBCmlEzrBDrexHECRgpH2BuBLV8ow4hueD8ioiza4Q6EBAG788I3HOUKr6xBaRBmITk20UoniX0o8g5ep3ARVGVDBa5MJVefa3ZQO44LXipcwzmYXuuD7jGGexgOxF0L7eUeMoJCWcI8BAFOTuCKxJEca2Bt+wTurF3ICmyP8KsnKmls37SAFnxrl4CthGVrtYQg5bmHThkPwtneVIGAP2Yfuw3AL3vra6VRutH9buxnNpuNlhwd/Xsgg0l0xQ+DC+HpOA3TnEN2liZwlhabxxsTDAcmhl1CGVoQ89DXs/sbMeT2Ev16QfK2QnmtBd5QoSYUyhqqcQovgAaUFnAMDd0S2EYmY2RSFEU8PWz9jliJm2tpGmxpzPuhTl4l2wexYhMSHxpvJH4IRvofNAR2zUnHtWnGECOemHeiYilP38Rh+c5h8vJJ0cDhJX5Xcjl4d/dU01w4/ruXbv1ValmidZdaszya94jWZJVAcVwWeRTz2rqPomzZKhiwCpSXiE4RUBJeOCWOOye9l1VOPq54eJVAvHwY5QXkEbpe5hHJzKNhHYn6saANSAoOomu1bZxlQTdt/JOvNAybPL+n7iv133EffHA7JT9vbZ/3p+nkLT2GBZ7TTwEqi6AMLcPVp2+3WYAWm6go/gK/0e8VfQQAAA==
+        run: |
+          cp 'index.html' /tmp/old.html
+          cat > /tmp/apply.py <<'PY'
+          import base64, gzip, hashlib, json, os, sys
+          path, old_sha, new_sha = sys.argv[1], sys.argv[2], sys.argv[3]
+          old = open(path, encoding="utf-8").read()
+          assert hashlib.sha256(old.encode()).hexdigest() == old_sha, "old file is not the expected version"
+          changes = json.loads(gzip.decompress(base64.b64decode(os.environ["PATCH"])))
+          spans = []
+          for pre, suf, new in changes:
+              if pre:
+                  assert old.count(pre) == 1, "prefix anchor not unique: " + pre[:60]
+                  p = old.index(pre) + len(pre)
+              else:
+                  p = 0
+              s = old.index(suf, p) if suf else len(old)
+              spans.append((p, s, new))
+          spans.sort()
+          out, last = [], 0
+          for p, s, new in spans:
+              assert p >= last, "overlapping changes"
+              out += [old[last:p], new]; last = s
+          out.append(old[last:])
+          res = "".join(out)
+          assert hashlib.sha256(res.encode()).hexdigest() == new_sha, "result does not match the expected file"
+          open(path, "w", encoding="utf-8").write(res)
+          print("patched", path, len(changes), "changes")
+          PY
+          python3 /tmp/apply.py 'index.html' 5403819f788f3b8e675646b27a30854f5c2b6c832113ff7fac813fc5a39da96c 983528597de3a99646ac64655bc393c8fcc211efadfb1a25ae51d0a01060a054
+      - name: Commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "patch-16: update index.html" && git push || echo "nothing to commit"
+      - name: Site
+        run: |
+          mkdir _site
+          tar --exclude=./.git --exclude=./.github --exclude=./_site -cf - . | tar -xf - -C _site
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+      - id: deployment
+        uses: actions/deploy-pages@v4
