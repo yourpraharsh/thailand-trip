@@ -1259,7 +1259,7 @@ document.getElementById("jump").innerHTML =
   `<a href="#flights">✈️ Flights</a><a href="#stays">🛏️ Stays</a><a href="#places">📍 Places &amp; activities</a><a href="#food">🍜 Food</a>` +
   `<a href="#days">🗓️ Day by day</a><a href="#runs">🏃 Runs</a>` +
   `<a href="#sleep">😴 Sleep</a><a href="#budget">💰 Budget</a><a href="#checklist">✅ To do</a>` +
-  (location.hostname.endsWith("github.io") ? "" : `<a href="#docs">📄 Documents</a>`);
+  `<a href="#docs">📄 Documents</a>`;
 
 document.getElementById("packRule").innerHTML =
   `${ic("scale")}<p><b>Pack to 7 kg, cabin only, until 5 Jan.</b> VietJet, Thai Lion (Saver) and AirAsia are all cabin-only, and AirAsia counts your personal item inside the 7 kg. Don’t use the 30 kg on Air India Express: collecting a bag would break the 2.5-hour connection. The IndiGo flights home allow 20 kg checked, so shop at the end.</p>`;
@@ -1764,7 +1764,6 @@ const DOCS = [
     ["Sweett Lemon Hostel, Patong, 4 Jan","Booking confirmation","sweett-lemon-patong.pdf"]]]
 ];
 (() => { const sec = document.getElementById("docs"); if (!sec) return;
-  if (location.hostname.endsWith("github.io")) { sec.remove(); return; }
   document.getElementById("docList").innerHTML = DOCS.map(([h, l]) => `<div class="docgrp"><h3>${h}</h3><div class="docgrid">${l.map(([t, d, f]) =>
     `<button type="button" class="doc" data-f="${f}" data-t="${t}"><span class="di">📄</span><span class="dt"><b>${t}</b><small>${d}</small></span><span class="do">Open</span></button>`).join("")}</div></div>`).join("");
   const box = document.createElement("div"); box.className = "docview"; box.hidden = true;
