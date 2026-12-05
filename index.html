@@ -1597,9 +1597,18 @@ function setupMap() {
       if (!me) { me = L.marker(ll, {icon: L.divIcon({className: "", html: '<span class="mk-me" style="display:block"></span>', iconSize: [18, 18], iconAnchor: [9, 9]}), zIndexOffset: 1000, title: "You are here"}).addTo(map);
         meAcc = L.circle(ll, {radius: pos.coords.accuracy, color: "#1E6FD9", weight: 1, fillOpacity: .08}).addTo(map); }
       else { me.setLatLng(ll); meAcc.setLatLng(ll).setRadius(pos.coords.accuracy); }
-      const near = Math.min(...[...pts.values()].map(p => map.distance(ll, p.g))) / 1000;
-      if (first) { first = false; if (near < 30) map.setView(ll, 15); else map.fitBounds([ll, ...[...pts.values()].map(p => p.g)], {padding: [30, 30]}); }
-      msg.textContent = near < 30 ? `You’re the blue dot (accurate to about ${Math.round(pos.coords.accuracy)} m).`
+      const all = [...pts.values()], dists = all.map(p => map.distance(ll, p.g)), near = Math.min(...dists) / 1000;
+      const here = near < 60 ? all[dists.indexOf(Math.min(...dists))].city : null;
+      if (first) { first = false;
+        if (here) {
+          // Centre on you, zoomed out just enough to show the whole city's pins around you.
+          const cityPts = all.filter(p => p.city === here && map.distance(ll, p.g) < 60000).map(p => p.g);
+          const sym = cityPts.flatMap(g => [g, [2 * ll[0] - g[0], 2 * ll[1] - g[1]]]);
+          const z = sym.length ? Math.min(15, Math.max(10, map.getBoundsZoom(L.latLngBounds(sym).pad(0.08)))) : 14;
+          map.setView(ll, z);
+          bar.querySelectorAll("button[data-c]").forEach(x => x.setAttribute("aria-pressed", x.dataset.c === here ? "true" : "false"));
+        } else map.fitBounds([ll, ...all.map(p => p.g)], {padding: [30, 30]}); }
+      msg.textContent = here ? `You’re the blue dot in ${CITY[here]} (accurate to about ${Math.round(pos.coords.accuracy)} m).`
         : `You’re the blue dot, about ${Math.round(near).toLocaleString("en-IN")} km from the nearest trip place. Once you’re in Thailand, tap “Show my location” to zoom in on yourself.`; }); },
       err => { msg.textContent = err.code === 1 ? "Location permission was blocked. Allow it in your browser settings, or open the public site on your phone." : "Couldn’t get your location here. Open the public site on your phone and try again."; },
       {enableHighAccuracy: true, maximumAge: 30000, timeout: 15000});
