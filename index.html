@@ -61,9 +61,16 @@ svg.i{width:18px;height:18px;flex:none;stroke:currentColor;fill:none;stroke-widt
 .hero p{margin:10px 0 0;color:var(--muted);max-width:52ch}
 
 .jump{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:color-mix(in srgb, var(--bg) 80%, transparent);-webkit-backdrop-filter:blur(12px) saturate(1.2);backdrop-filter:blur(12px) saturate(1.2);border-bottom:1px solid var(--line)}
-.jump .wrap{display:flex;gap:6px;overflow-x:auto;padding-top:10px;padding-bottom:10px;scrollbar-width:none}
+.jump .wrap{display:flex;gap:6px;overflow-x:auto;padding-top:8px;padding-bottom:0;scrollbar-width:none;scroll-behavior:smooth}
 .jump .wrap::-webkit-scrollbar{display:none}
-.jump a{flex:none;text-decoration:none;font-weight:600;font-size:14px;padding:7px 12px;border-radius:999px;background:var(--surface);border:1px solid var(--line);white-space:nowrap}
+.jump{border-bottom:0;box-shadow:inset 0 -3px 0 var(--ok)}
+.jump a{flex:none;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:3px;min-width:66px;padding:8px 8px 9px;text-decoration:none;font-weight:600;font-size:12px;line-height:1.1;color:var(--muted);white-space:nowrap;border-radius:16px 16px 0 0;background:color-mix(in srgb, var(--ink) 5%, transparent);border:1px solid color-mix(in srgb, var(--ink) 7%, transparent);border-bottom:0;margin-top:6px;transition:background .2s,color .2s,margin .2s,padding .2s}
+.jump a .ji{width:auto;height:auto;border-radius:0;margin:0;vertical-align:0;font-size:25px;line-height:1;display:block;filter:drop-shadow(0 2px 2px rgba(0,0,0,.18));transition:transform .2s}
+.jump a:hover{color:var(--ink);background:color-mix(in srgb, var(--ink) 9%, transparent)}
+.jump a[aria-current="true"]{margin-top:0;padding-top:12px;color:#fff;background:linear-gradient(180deg, color-mix(in srgb, var(--ok) 78%, #fff), var(--ok));border-color:var(--ok)}
+.jump a[aria-current="true"] .ji{transform:translateY(-2px) scale(1.12)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .jump a[aria-current="true"]{color:#0C1B1C}}
+:root[data-theme="dark"] .jump a[aria-current="true"]{color:#0C1B1C}
 .jump a span{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px;vertical-align:1px}
 
 section{padding:30px 0 6px}
@@ -1278,11 +1285,15 @@ document.getElementById("journey").innerHTML = journey.map(n => {
   return `<div class="jn" style="--c:${c.c};--cs:${c.cs}">${EMO_CODE[n.code] ? `<div class="emo">${EMO_CODE[n.code].trim()}</div>` : `<div class="dot"></div>`}<b>${n.code}</b><small>${n.name}</small><span class="nt">${n.tag}</span></div>`;
 }).join("");
 
-document.getElementById("jump").innerHTML =
-  `<a href="#flights">✈️ Flights</a><a href="#stays">🛏️ Stays</a><a href="#places">📍 Places &amp; activities</a><a href="#food">🍜 Food</a>` +
-  `<a href="#days">🗓️ Day by day</a><a href="#map">🗺️ Map</a><a href="#runs">🏃 Runs</a>` +
-  `<a href="#sleep">😴 Sleep</a><a href="#budget">💰 Budget</a><a href="#checklist">✅ To do</a>` +
-  `<a href="#docs">📄 Documents</a>`;
+document.getElementById("jump").innerHTML = [["flights","✈️","Flights"],["stays","🛏️","Stays"],["places","📍","Places"],["food","🍜","Food"],
+  ["days","🗓️","Day by day"],["map","🗺️","Map"],["runs","🏃","Runs"],["sleep","😴","Sleep"],["budget","💰","Budget"],["checklist","✅","To do"],["docs","📄","Docs"]]
+  .map(([id, e, t]) => `<a href="#${id}" data-sec="${id}"><span class="ji" aria-hidden="true">${e}</span>${t}</a>`).join("");
+(() => { const nav = document.getElementById("jump"), links = [...nav.querySelectorAll("a[data-sec]")];
+  const secs = links.map(a => document.getElementById(a.dataset.sec)).filter(Boolean).sort((a, b) => a.compareDocumentPosition(b) & 4 ? -1 : 1); let cur = null;
+  const set = id => { if (id === cur) return; cur = id; links.forEach(a => { const on = a.dataset.sec === id; a.setAttribute("aria-current", on ? "true" : "false");
+    if (on) nav.scrollTo({left: a.offsetLeft - (nav.clientWidth - a.offsetWidth) / 2}); }); };
+  const pick = () => { const y = innerHeight * 0.3; let best = secs[0]; for (const s of secs) if (s.getBoundingClientRect().top <= y) best = s; if (best) set(best.id); };
+  addEventListener("scroll", () => requestAnimationFrame(pick), {passive: true}); pick(); })();
 
 document.getElementById("packRule").innerHTML =
   `${ic("scale")}<p><b>Pack to 7 kg, cabin only, until 5 Jan.</b> VietJet, Thai Lion (Saver) and AirAsia are all cabin-only, and AirAsia counts your personal item inside the 7 kg. Don’t use the 30 kg on Air India Express: collecting a bag would break the 2.5-hour connection. The IndiGo flights home allow 20 kg checked, so shop at the end.</p>`;
