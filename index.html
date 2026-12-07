@@ -456,6 +456,9 @@ button.doc{font:inherit;text-align:left;cursor:pointer;width:100%}
 .docview[hidden]{display:none}
 .dvbar{display:flex;align-items:center;gap:8px;padding:10px 12px;border-bottom:1px solid var(--line);background:var(--surface)}
 .dvbar .dvt{flex:1;min-width:0;font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dvfoot{flex:none;padding:10px 12px calc(10px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--line);background:var(--surface)}
+.dvfoot .dvx{display:block;width:100%;min-height:50px;border:0;border-radius:14px;background:var(--ink);color:var(--bg);font:inherit;font-size:16px;font-weight:700;cursor:pointer}
+.dvfoot .dvx:focus-visible{outline:3px solid var(--ok);outline-offset:2px}
 .dvpages{flex:1;overflow:auto;-webkit-overflow-scrolling:touch;padding:12px;display:flex;flex-direction:column;align-items:center;gap:12px}
 .dvpg{background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.15);border-radius:4px;max-width:100%;height:auto}
 .dvmsg{margin:24px 0;font-size:14px;color:var(--muted)}
@@ -661,7 +664,7 @@ const VIBE = {
   "Wat Chedi Luang Chiang Mai":"CPI","Wat Phan Tao Chiang Mai":"GPI","Wat Pha Lat Chiang Mai":"GPA","Wat Sri Suphan Chiang Mai":"UIP","Blendory Studio Chiang Mai":"US","The Best Thai Cooking Course Chiang Mai":"UF",
   "Anchan Vegetarian Restaurant Chiang Mai":"F","Goodsouls Kitchen Chiang Mai":"FS","North Gate Jazz Co-Op Chiang Mai":"NU",
   "Cafe Amazon Experience Flagship Store Ari Bangkok":"TI","Soi Ari 1 Bangkok":"TS","Grand Palace Bangkok":"CIP","Wat Pho Bangkok":"CP",
-  "Wat Arun Bangkok":"CI","Tha Tien Pier Bangkok":"UI","% Arabica Bangkok Empire Tower":"TIL","TSUTAYA BOOKSTORE One Bangkok":"TI",
+  "Wat Arun Bangkok":"CI","WATAPO Tha Tien Bangkok":"US","Tha Chang Pier Bangkok":"UI","Tha Tien Pier Bangkok":"UI","% Arabica Bangkok Empire Tower":"TIL","TSUTAYA BOOKSTORE One Bangkok":"TI",
   "Khao San Road Bangkok":"NC","Yaowarat Road Bangkok":"FCV","CentralWorld Bangkok":"NU","ICONSIAM Bangkok":"IH","On Store Bangkok One Bangkok":"HT",
   "Lumphini Park Bangkok":"AS","Supanniga Eating Room Tha Tien Bangkok":"FL","Mai Khao Beach plane spotting Phuket":"UW",
   "Thalang Road Phuket Old Town":"ISV","Khao Rang Viewpoint Phuket":"AL","Bangla Road Patong":"N","Patong Beach":"W",
@@ -987,15 +990,16 @@ const days = [
     ["9:15","temple","Old City temples (walk)","Wat Phra Singh, Wat Chedi Luang, then Wat Phan Tao next door; all walkable from Angmo.","Wat Chedi Luang Chiang Mai"],
     ["10:45","temple","Wat Sri Suphan (Silver Temple)","About 15 minutes' walk south of Chedi Luang, on Wua Lai Road (the silversmith street). The ordination hall is covered entirely in hand-hammered silver. Entry about ฿50; men only inside the silver hall. Grab from here to lunch.","Wat Sri Suphan Chiang Mai"],
     ["11:45","food","Vegan khao soi","Goodsouls Kitchen or Reform Kafé in the Old City.","Goodsouls Kitchen Chiang Mai",{opts:OPT.cmVeg}],
-    ["13:00","art","Thai herbal inhaler workshop, Blendory Studio","About an hour: blend your own yadom from Thai herbs and oils, with coconut desserts and tea. Mahidol Road, about 15 minutes south of the Old City by Grab. ₹1,652 on Klook, free cancellation 24 hours ahead; open Mon–Fri 10am–5pm.","Blendory Studio Chiang Mai",{cta:[["Klook","https://www.klook.com/en-IN/search/?query=thai%20herbal%20inhaler%20chiang%20mai"]]}],
+    ["13:00","art","Herbal inhaler workshop, Blendory Studio (waiting to hear back)","Sold out on Klook; you’ve messaged Blendory to ask if they can fit you in. About an hour: blend your own yadom from Thai herbs and oils, with coconut desserts and tea. Mahidol Road, about 15 minutes south of the Old City by Grab; open Mon–Fri 10am–5pm. If they can’t, use the hour for a slow lunch, and you still have the WATAPO workshop with her in Bangkok tomorrow.","Blendory Studio Chiang Mai"],
     ["14:30","sleep","Thai massage near Angmo","About ฿300–400 for an hour; keep it to ~50 minutes so you’re back for the 15:30 pickup.","Thai massage Old City Chiang Mai"],
     ["15:30","food","The Best Thai Cooking class","Pickup 15:30–16:00 at Angmo. Market visit, then 6 dishes on a farm in the rice fields north of town: your choice of stir-fry, curry and soup, plus Pad Thai, papaya salad and mango sticky rice. Ask for vegetarian versions. ฿900, cash at the Angmo desk. Back around 20:30.","The Best Thai Cooking Course Chiang Mai"],
     ["21:00","drink","North Gate Jazz Co-op","Live jazz spilling onto the street. Zoe in Yellow for a louder night.","North Gate Jazz Co-Op Chiang Mai",{opts:OPT.cmNight}]]},
-  {id:"thu-31", city:"bkk", place:"bkk", d:"Thu 31", move:["mai","bkk"], sum:"Meet her at the Café Amazon flagship and walk Ari’s café lanes, Grand Palace, Wat Pho and Wat Arun, late lunch facing Wat Arun through sunset, an evening boat past the lit-up temples, % Arabica on the 55th floor, the TSUTAYA bookstore, Khao San and Chinatown at night, then the CentralWorld fireworks.", todo:[
+  {id:"thu-31", city:"bkk", place:"bkk", d:"Thu 31", move:["mai","bkk"], sum:"Meet her at the Café Amazon flagship and walk Ari’s café lanes, Grand Palace and Wat Pho, a herbal inhaler workshop at WATAPO, Wat Arun, a late lunch facing Wat Arun through sunset, the hop-on hop-off boat past the lit-up temples, % Arabica on the 55th floor, the TSUTAYA bookstore, Khao San and Chinatown at night, then the CentralWorld fireworks.", todo:[
     ["Morning","Eat breakfast: no meal on SL 507"],
     ["Her","Drop her big bag at Mercure, then BTS Sala Daeng → Siam → Ari (~30 min); leave by ~11:40 to meet at Café Amazon around 12:15"],
     ["Wear","Long trousers and covered shoulders: the Grand Palace is strict"],
-    ["18:10","Be at Tha Tien pier (N8) for the evening boat; last boats around 19:00"],
+    ["15:30","WATAPO inhaler workshop at Tha Tien (Klook voucher, both of you)"],
+    ["18:20","Be at Tha Chang pier for the hop-on hop-off boat (Klook pass); last boats around 18:30–19:00"],
     ["Night","Trains for the countdown; don’t count on a Grab around midnight"]], stops:[
     ["10:30","plane","Fly CNX → DMK","SL 507, lands 11:45 at Terminal 2. PNR JVDLRM. Backpack only, so no hotel stop.",AP.DMK,{cta:[["Web check-in",URL_.lion]]}],
     ["12:00","car","Grab from DMK to Ari","20–25 minutes; Ari is on the way into the city.","Cafe Amazon Experience Flagship Store Ari Bangkok"],
@@ -1003,14 +1007,15 @@ const days = [
     ["12:40","coffee","Ari café lanes","Walk Soi Ari 1 and Phahonyothin Soi 7, right next to the flagship: leafy lanes packed with small cafés. Grab a second coffee or a snack to go.","Soi Ari 1 Bangkok"],
     ["13:05","car","Grab from Ari to the Grand Palace","30–35 minutes.","Grand Palace Bangkok"],
     ["13:40","temple","Grand Palace and Wat Phra Kaew","The Emerald Buddha. Ticket office closes 15:30; ~฿500. Strictest dress code.","Grand Palace Bangkok"],
-    ["14:45","temple","Wat Pho","10 minutes’ walk south. The Reclining Buddha.","Wat Pho Bangkok"],
-    ["15:45","temple","Wat Arun","Cross-river ferry from Tha Tien. Climb the central tower. Leave by ~16:40.","Wat Arun Bangkok"],
-    ["16:50","food","Late lunch by Tha Tien, facing Wat Arun","Supanniga Eating Room’s rooftop has the classic view (check its vegetarian options); otherwise the small places around Tha Tien. Stay through sunset (~17:55), then walk down to the pier by 18:10.","Supanniga Eating Room Tha Tien Bangkok",{opts:OPT.bkkVeg}],
-    ["18:15","boat","Evening boat past the lit-up temples: Tha Tien pier (N8) → Sathorn","Board at Tha Tien pier (N8), at the end of Soi Tha Tien off Maharat Road, about 5 minutes’ walk from Wat Pho and Supanniga. Ride downstream about 25 minutes: Wat Arun lit up on your right, the Grand Palace and Wat Pho on your left. Take whichever public boat comes first: the orange-flag Chao Phraya Express (pay on board, about ฿16) or a ThaiGo electric boat (ThaiGo day pass, ₹132 on Klook). Last boats run around 19:00, so ask at the pier in the afternoon. Missed it? Take the ฿5 cross-river ferry to Wat Arun and back for the lit view, then the MRT from Sanam Chai to Silom.","Tha Tien Pier Bangkok",{cta:[["Directions to Tha Tien pier","https://www.google.com/maps/dir/?api=1&destination=Tha+Tien+Pier+N8+Bangkok&travelmode=walking"],["ThaiGo day pass","https://www.klook.com/en-IN/search/?query=thai%20go%20day%20pass"]]}],
-    ["18:40","bus","BTS Saphan Taksin → Chong Nonsi","Two stops; Saphan Taksin is right above Sathorn pier.","Chong Nonsi BTS station Bangkok"],
-    ["18:55","coffee","% Arabica, 55th floor, Empire Tower","The skyline lit up on New Year’s Eve; open until 21:00. Exit 5, then the EA lift at the back of the lobby. No entry fee; buy a drink. Small and first-come, so expect a wait.","% Arabica Bangkok Empire Tower"],
-    ["19:40","car","Grab to One Bangkok","About 10 minutes from Empire Tower; allow more for New Year’s Eve traffic.","TSUTAYA BOOKSTORE One Bangkok"],
-    ["19:50","book","TSUTAYA BOOKSTORE, One Bangkok","Japanese bookstore and café over two floors (The Storeys, level G). Open till 22:00 on Google Maps; check New Year’s Eve hours. About 40 minutes.","TSUTAYA BOOKSTORE One Bangkok"],
+    ["14:45","temple","Wat Pho","10 minutes’ walk south. The Reclining Buddha. Leave by 15:20 for the workshop next door.","Wat Pho Bangkok"],
+    ["15:30","art","Herbal inhaler workshop at WATAPO (booked)","Booked on Klook for both of you: 1 blend, 2 bottles, ₹3,015.50. At WATAPO’s flagship store at Tha Tien, steps from Wat Pho: a Thai herbal house with four generations behind it. Hand-blend your own yadom; about an hour. If Blendory in Chiang Mai fits you in tomorrow, decide which one to keep and check this voucher’s cancellation terms first.","WATAPO Tha Tien Bangkok"],
+    ["16:35","temple","Wat Arun","฿5 cross-river ferry from Tha Tien. Climb the central tower. Open till 18:00; ferry back by ~17:25.","Wat Arun Bangkok"],
+    ["17:30","food","Late lunch by Tha Tien, facing Wat Arun","Supanniga Eating Room’s rooftop has the classic view (check its vegetarian options); otherwise the small places around Tha Tien. Sunset is around 17:55. It’s a long gap after the 12:15 pastry, so grab a snack near Wat Pho. Leave by 18:15 for Tha Chang pier, a 10-minute walk north.","Supanniga Eating Room Tha Tien Bangkok",{opts:OPT.bkkVeg}],
+    ["18:25","boat","Hop-on hop-off boat past the lit-up temples: Tha Chang → Sathorn","Your Klook 1-day pass (booked, ₹667 for two). The blue-flag tourist boat doesn’t stop at Tha Tien, so board at Tha Chang pier, about 10 minutes’ walk north of Supanniga along Maharat Road. Ride downstream to Sathorn, about 30 minutes: Wat Arun lit up on your right, the Grand Palace and Wat Pho on your left. Last boats run around 18:30–19:00, so check the time on the voucher. Missed it? The orange-flag Chao Phraya Express from Tha Tien (pay on board, about ฿16) does the same ride.","Tha Chang Pier Bangkok",{cta:[["Directions to Tha Chang pier","https://www.google.com/maps/dir/?api=1&destination=Tha+Chang+Pier+Bangkok&travelmode=walking"]]}],
+    ["18:55","bus","BTS Saphan Taksin → Chong Nonsi","Two stops; Saphan Taksin is right above Sathorn pier.","Chong Nonsi BTS station Bangkok"],
+    ["19:10","coffee","% Arabica, 55th floor, Empire Tower","The skyline lit up on New Year’s Eve; open until 21:00. Exit 5, then the EA lift at the back of the lobby. No entry fee; buy a drink. Small and first-come, so expect a wait.","% Arabica Bangkok Empire Tower"],
+    ["19:45","car","Grab to One Bangkok","About 10 minutes from Empire Tower; allow more for New Year’s Eve traffic.","TSUTAYA BOOKSTORE One Bangkok"],
+    ["19:55","book","TSUTAYA BOOKSTORE, One Bangkok","Japanese bookstore and café over two floors (The Storeys, level G). Open till 22:00 on Google Maps; check New Year’s Eve hours. About 35 minutes.","TSUTAYA BOOKSTORE One Bangkok"],
     ["20:30","car","Grab to Khao San","About 35 minutes; allow more for New Year’s Eve traffic.","Khao San Road Bangkok"],
     ["21:05","drink","Khao San Road and Soi Rambuttri at night","Neon, music from every bar, street food and the New Year’s Eve crowd.","Khao San Road Bangkok"],
     ["22:00","car","Tuk-tuk to Chinatown","About 15 minutes.","Yaowarat Road Bangkok"],
@@ -1031,27 +1036,28 @@ const days = [
     ["15:15","plane","Fly DMK → HKT","FD 3017, lands 16:50. You: SCG5JP. Her: DI987X (seat 34F, 15 kg bag).",AP.HKT,{cta:[["Web check-in",URL_.airasia]],cut:[["14:15","bag drop closes"],["14:55","gate closes"]]}],
     ["~17:35","plane","Plane spotting at Mai Khao Beach","About 10 minutes from the terminal. Planes come in low over the sand; sunset around 18:20. Stay behind the signs (jet blast).","Mai Khao Beach plane spotting Phuket"],
     ["18:45","car","Drive to Phuket Old Town","About 45–50 minutes.","Phuket Old Town"],
-    ["~19:30","bed","Check in at Aekkeko Hostel","55 Krabi Road. Pay the ฿1,003 balance. Ferry pickup or a Grab at ~10:00 tomorrow.","Aekkeko hostel Phuket"],
+    ["~19:30","bed","Check in at Aekkeko Hostel","55 Krabi Road. Pay the ฿1,003 balance. Ferry pickup is early tomorrow (around 7:15; check the voucher).","Aekkeko hostel Phuket"],
     ["20:00","food","Dinner in the Old Town","Thalang Road and Soi Romanee, lit up at night.","Thalang Road Phuket Old Town",{opts:OPT.pktOld}],
-    ["22:00","drink","Old Town after dark","Soi Romanee and Thalang Road bars; Timber Hut for live music. No early start tomorrow, so stay out till ~1:00.","Timber Hut Phuket Town"]]},
-  {id:"sat-2", city:"pp", place:"pp", d:"Sat 2", move:["pkt","pp"], sum:"Khao Rang run, late-morning ferry to Phi Phi, wander Tonsai and Loh Dalum, the Viewpoint at sunset, then roam the village and the Loh Dalum fire shows at night.", todo:[
-    ["~10:00","Ferry pickup (or a 20-minute Grab to Rassada); check the confirmed time"],
+    ["22:00","drink","Old Town after dark","Soi Romanee and Thalang Road bars; Timber Hut for live music. Early ferry pickup tomorrow, so head back by about 23:30.","Timber Hut Phuket Town"]]},
+  {id:"sat-2", city:"pp", place:"pp", d:"Sat 2", move:["pkt","pp"], sum:"Early ferry to Phi Phi, brunch in Tonsai, wander Tonsai and Loh Dalum, the Viewpoint at sunset, then roam the village and the Loh Dalum fire shows at night.", todo:[
+    ["~7:15","Ferry hotel pickup at Aekkeko for the 8:30 boat: check the exact time on the Klook voucher"],
     ["Island","Confirm tomorrow’s boat tour meeting point and time"]], stops:[
-    ["8:00","run","Morning run up Khao Rang (Rang Hill)","About 2 km each way from Aekkeko, uphill to a viewpoint over Phuket Town; roughly 45 minutes there and back.","Khao Rang Viewpoint Phuket"],
-    ["9:00","coffee","Breakfast in the Old Town","Shower and check out of Aekkeko.","Aekkeko hostel Phuket"],
-    ["~10:00","car","Pickup or Grab to Rassada Pier","About 20 minutes. Be at the pier by 10:30.","Rassada Pier Phuket"],
-    ["11:00","boat","Ferry Rassada → Tonsai","Big boat, about 2 hours. Check the sailing time when booking.","Rassada Pier Phuket"],
-    ["~13:15","bed","Drop bags at Blue Flow Hostel","A few minutes from Tonsai Pier, next to Take Care International Clinic. Pay the ฿3,400 balance; leave bags if the pods aren’t ready.","Blue Flow Hostel Phi Phi"],
-    ["13:45","food","Lunch in Tonsai","Something light near the pier.","Garlic 1992 Phi Phi",{opts:OPT.ppFood}],
-    ["14:30","beach","Explore Tonsai and Loh Dalum on foot","The village is car-free: wander the lanes between Tonsai Bay and Loh Dalum (5 minutes apart), the shops and juice stalls, and swim at Loh Dalum’s calm, shallow bay.","Loh Dalum Beach Phi Phi"],
+    ["6:30","coffee","Wake, coffee, check out of Aekkeko","Grab a coffee and something to eat at a 7-Eleven if nothing’s open yet.","Aekkeko hostel Phuket"],
+    ["~7:15","car","Hotel pickup to Rassada Pier","Included in your Klook ferry ticket (booked). Check the exact pickup time on the voucher; be ready in the lobby 10 minutes early.","Rassada Pier Phuket"],
+    ["8:30","boat","Ferry Rassada → Tonsai","Big boat, booked on Klook (₹6,825 for both of you, there and back). About 2 hours; arrives around 10:30.","Rassada Pier Phuket"],
+    ["~10:45","bed","Drop bags at Blue Flow Hostel","A few minutes from Tonsai Pier, next to Take Care International Clinic. Pay the ฿3,400 balance; leave bags until the pods are ready.","Blue Flow Hostel Phi Phi"],
+    ["11:15","food","Brunch in Tonsai","Smoothie bowls and Thai food near the pier.","Garlic 1992 Phi Phi",{opts:OPT.ppFood}],
+    ["12:30","beach","Explore Tonsai and Loh Dalum on foot","The village is car-free: wander the lanes between Tonsai Bay and Loh Dalum (5 minutes apart), the shops and juice stalls, and swim at Loh Dalum’s calm, shallow bay.","Loh Dalum Beach Phi Phi"],
+    ["15:00","bed","Check in and rest","Back at Blue Flow: shower and a nap after the early start.","Blue Flow Hostel Phi Phi"],
     ["17:15","sunset","Phi Phi Viewpoint for sunset","About 30 minutes up steep steps from Tonsai; ฿50 entry, open till 19:30. Get there by ~17:45 for a spot; sunset around 18:20 over both bays.","Phi Phi Viewpoint"],
     ["19:00","shop","Roam Tonsai village at night","Walk back down into the night market lanes, street food and shakes.","Tonsai Village Phi Phi"],
     ["20:00","food","Dinner in Tonsai","Thai curries and stir-fries are easy to get vegetarian.","Garlic 1992 Phi Phi",{opts:OPT.ppFood}],
     ["21:30","drink","Fire shows on Loh Dalum","Beach bars until late. Leave by about 23:30: the boat tour starts early tomorrow.","Loh Dalum Beach Phi Phi",{opts:OPT.ppNight}]]},
-  {id:"sun-3", city:"pp", place:"pp", d:"Sun 3", sum:"Early boat tour: Maya Bay, Pileh Lagoon, Viking Cave, Bamboo Island and snorkelling.", todo:[
-    ["Bring","Reef-safe sunscreen, a dry bag, ฿400 cash for the national park fee"]], stops:[
-    ["~7:00","boat","Boat tour","Early start beats the Maya Bay crowds. Private longtail ฿3,000–4,000 for the boat, or group speedboat ฿1,500–2,000 each. Bring ฿400 cash for the national park fee, reef-safe sunscreen and a dry bag.","Maya Bay Phi Phi Leh"],
-    ["~14:00","beach","Back at Tonsai: beach and a massage","","Tonsai Bay Phi Phi"],
+  {id:"sun-3", city:"pp", place:"pp", d:"Sun 3", sum:"Klook “Avoid the Crowds” boat tour: Maya Bay early, Pileh Lagoon, snorkelling, Bamboo Island and lunch.", todo:[
+    ["7:30","Boat tour meeting point: check the Klook voucher"],
+    ["Bring","Reef-safe sunscreen, a dry bag, and ฿400 cash in case the national park fee isn’t included"]], stops:[
+    ["7:30","boat","Boat tour: Avoid the Crowds (booked)","Klook, ₹10,378 for both of you: full day with Maya Bay first thing, Pileh Lagoon, snorkelling, Bamboo Island and lunch. Check the voucher for the meeting point and whether the national park fee (about ฿400) is included. Bring reef-safe sunscreen and a dry bag.","Maya Bay Phi Phi Leh"],
+    ["~15:00","beach","Back at Tonsai: beach and a massage","Check the return time on the voucher.","Tonsai Bay Phi Phi"],
     ["Evening","drink","Sunset drinks and dinner","Your choice of beach bar.","Loh Dalum Beach Phi Phi",{opts:OPT.ppNight}]]},
   {id:"mon-4", city:"pkt", place:"pkt", d:"Mon 4", move:["pp","pkt"], sum:"Run up to the Viewpoint, check out, a lazy beach morning at Long Beach, afternoon ferry back, then Bangla Road for the last night.", todo:[
     ["Evening","Pack fully before going out"],
@@ -1080,14 +1086,14 @@ const acts = [
   {key:"a-entry", name:"Temple entry fees", city:"rai", when:"Mon 28, from 9:00", status:"Pay on the day", price:"~฿300 total", tip:"The White Temple charges foreigners; the Blue Temple is free. Bring cash.", q:"Wat Rong Khun White Temple Chiang Rai", cta:[]},
   {key:"a-sanctuary", name:"BigBoy Elephant: observation program", city:"mai", when:"Tue 29, 7:00–14:00", status:"Paid", price:"฿1,365 paid via Angmo (ref 6H2XPX9W9R)", tip:"Observation only: no touching, bathing or riding. Pickup 7:00–7:30 at Angmo, back around 14:00. Includes food prep, a vitamin workshop and a Pad Thai workshop. Paid by card on 4 Dec together with the cooking class (฿2,310 total).", q:"BigBoy Elephant Chiang Mai", cta:[["WhatsApp Angmo","https://wa.me/66808216599"]]},
   {key:"a-cooking", name:"The Best Thai Cooking class", city:"mai", when:"Wed 30, 15:30–20:30", status:"Paid", price:"฿945 paid via Angmo (ref 6H2XPX9W9R)", tip:"6 dishes, groups of 4–10, chef Perm, farm in the rice fields 20–25 minutes north. Pickup 15:30–16:00 at Angmo. Angmo has told the school you’re vegetarian (eggs fine). Paid by card on 4 Dec.", q:"The Best Thai Cooking Course Chiang Mai", cta:[["WhatsApp Angmo","https://wa.me/66808216599"]]},
-  {key:"a-inhaler", name:"Thai herbal inhaler workshop", city:"mai", when:"Wed 30, ~13:00", status:"To book", price:"₹1,652 on Klook", tip:"Blendory Studio, Mahidol Road, about 15 minutes by Grab. About an hour, open Mon–Fri 10am–5pm. Free cancellation 24 hours ahead.", q:"Blendory Studio Chiang Mai", cta:[["Klook","https://www.klook.com/en-IN/search/?query=thai%20herbal%20inhaler%20chiang%20mai"]]},
+  {key:"a-inhaler", name:"Herbal inhaler workshop, WATAPO", city:"bkk", when:"Thu 31, 15:30", status:"Paid", price:"₹3,015.50 for two on Klook", tip:"WATAPO’s flagship at Tha Tien, steps from Wat Pho. Blendory in Chiang Mai (Wed 30, 13:00) sold out on Klook and you’ve messaged them: if they fit you in, decide which to keep.", q:"WATAPO Tha Tien Bangkok", cta:[]},
   {key:"a-doisuthep", name:"Doi Suthep", city:"mai", when:"Wed 30, 5:45", status:"Free", price:"~฿30 entry", tip:"Sunrise over the city, often above the morning mist, then run down the Monk’s Trail past Wat Pha Lat. Bring a light jacket. Angmo runs a Monk’s Trail tour (Doi Suthep, Wat Pha Lad, Wat Umong) at ฿500 each with 3+ people; ask if a group is going that afternoon.", q:"Wat Phra That Doi Suthep", cta:[]},
-  {key:"a-watpho", name:"Grand Palace, Wat Pho and Wat Arun", city:"bkk", when:"Thu 31, 13:40–16:40", status:"Pay on the day", price:"~฿500 + ~฿300 + ~฿200", tip:"Cover shoulders and knees. Cross-river ferry from Tha Tien pier.", q:"Wat Pho Bangkok", cta:[]},
+  {key:"a-watpho", name:"Grand Palace, Wat Pho and Wat Arun", city:"bkk", when:"Thu 31, 13:40–17:25", status:"Pay on the day", price:"~฿500 + ~฿300 + ~฿200", tip:"Cover shoulders and knees. Cross-river ferry from Tha Tien pier.", q:"Wat Pho Bangkok", cta:[]},
   {key:"a-countdown", name:"CentralWorld countdown", city:"bkk", when:"Thu 31, from 23:30", status:"Free", price:"Free", tip:"Fireworks and a drone show over Ratchaprasong at midnight. Arriving at 23:30 means watching from the edges; Siam station is easier than Chit Lom.", q:"CentralWorld Bangkok", cta:[]},
   {key:"a-maikhao", name:"Plane spotting at Mai Khao", city:"pkt", when:"Fri 1, ~17:35–18:30", status:"Free", price:"Free", tip:"Check Flightradar24 at the airport for the landing direction. Stay behind the signs.", q:"Mai Khao Beach plane spotting Phuket", cta:[]},
   {key:"a-fasttrack", name:"Suvarnabhumi immigration fast track", city:"bkk", when:"Sun 27, on arrival", status:"To book", price:"~฿1,000–1,500", tip:"Optional, but it protects the 2.5-hour connection to VZ 134.", q:"Suvarnabhumi Airport immigration", cta:[["Klook", URL_.klook]]},
-  {key:"a-ferry", name:"Ferries Rassada ↔ Phi Phi", city:"pp", when:"Sat 2, ~11:00 · Mon 4, ~15:30", status:"To book", price:"~₹3,850 return each", tip:"Late-morning in so you can sleep in after the Old Town; latest out. Timetables change, so check when booking.", q:"Rassada Pier Phuket", cta:[["12Go", URL_.go12]]},
-  {key:"a-boat", name:"Phi Phi boat tour", city:"pp", when:"Sun 3, from ~7:00", status:"Book on the island", price:"฿1,500–2,000 each, or ฿3,000–4,000 private longtail", tip:"Plus about ฿400 national park fee in cash. Book the day before.", q:"Maya Bay Phi Phi Leh", cta:[]}
+  {key:"a-ferry", name:"Ferries Rassada ↔ Phi Phi", city:"pp", when:"Sat 2, 8:30 · Mon 4, 15:30", status:"Paid", price:"₹6,825 for two, both ways", tip:"Big boat on Klook, with hotel pickup at Aekkeko on Sat 2 and drop-off at Sweett Lemon in Patong on Mon 4. Check the pickup time on the voucher.", q:"Rassada Pier Phuket", cta:[]},
+  {key:"a-boat", name:"Phi Phi boat tour: Avoid the Crowds", city:"pp", when:"Sun 3, 7:30", status:"Paid", price:"₹10,378 for two on Klook", tip:"Full day: Maya Bay early, Pileh Lagoon, snorkelling, Bamboo Island and lunch. Check the meeting point and whether the national park fee is included.", q:"Maya Bay Phi Phi Leh", cta:[]},
 ];
 
 /* [day, time, icon, name, note, maps query, cta?, opts?] in trip order */
@@ -1118,7 +1124,7 @@ const places = {
     ["Wed 30","9:45","temple","Wat Chedi Luang","Huge ruined chedi.","Wat Chedi Luang Chiang Mai"],
     ["Wed 30","10:15","temple","Wat Phan Tao","Teak temple next to Chedi Luang; free and photogenic.","Wat Phan Tao Chiang Mai"],
     ["Wed 30","10:45","temple","Wat Sri Suphan (Silver Temple)","Hall covered in hand-hammered silver, on Wua Lai Road.","Wat Sri Suphan Chiang Mai"],
-    ["Wed 30","13:00","art","Thai herbal inhaler workshop","Blendory Studio: blend your own yadom.","Blendory Studio Chiang Mai",null,null,"a-inhaler"],
+    ["Wed 30","13:00","art","Herbal inhaler workshop (if Blendory confirms)","Blendory Studio: blend your own yadom. Sold out on Klook; you’ve asked them directly.","Blendory Studio Chiang Mai"],
     ["Wed 30","15:30","food","The Best Thai Cooking class","Market, then 6 dishes on a farm.","The Best Thai Cooking Course Chiang Mai",null,null,"a-cooking"],
     ["Wed 30","Anytime","art","Tha Phae Gate","The Old City’s east gate, towards the Night Bazaar.","Tha Phae Gate Chiang Mai"]],
   bkk:[
@@ -1127,10 +1133,11 @@ const places = {
     ["Thu 31","12:40","coffee","Ari café lanes","Soi Ari 1 and Phahonyothin Soi 7: small cafés under the trees.","Soi Ari 1 Bangkok"],
     ["Thu 31","13:40","temple","Grand Palace and Wat Phra Kaew","The Emerald Buddha; ticket office closes 15:30.","Grand Palace Bangkok"],
     ["Thu 31","14:45","temple","Wat Pho","The Reclining Buddha.","Wat Pho Bangkok",null,null,"a-watpho"],
-    ["Thu 31","15:45","temple","Wat Arun","Riverside temple; ferry from Tha Tien.","Wat Arun Bangkok"],
-    ["Thu 31","18:15","boat","Evening boat past the lit temples","Public boat from Tha Tien pier (N8) to Sathorn: Wat Arun and the Grand Palace lit up. Last boats around 19:00.","Tha Tien Pier Bangkok"],
-    ["Thu 31","18:55","coffee","% Arabica, 55th floor","The skyline at night.","% Arabica Bangkok Empire Tower"],
-    ["Thu 31","19:50","book","TSUTAYA BOOKSTORE, One Bangkok","Japanese bookstore with a café; open till 22:00.","TSUTAYA BOOKSTORE One Bangkok"],
+    ["Thu 31","15:30","art","Herbal inhaler workshop, WATAPO","Booked for both of you, at Tha Tien by Wat Pho.","WATAPO Tha Tien Bangkok",null,null,"a-inhaler"],
+    ["Thu 31","16:35","temple","Wat Arun","Riverside temple; ferry from Tha Tien.","Wat Arun Bangkok"],
+    ["Thu 31","18:25","boat","Hop-on hop-off boat past the lit temples","Your Klook pass, from Tha Chang pier to Sathorn: Wat Arun and the Grand Palace lit up. Last boats around 18:30–19:00.","Tha Chang Pier Bangkok"],
+    ["Thu 31","19:10","coffee","% Arabica, 55th floor","The skyline at night.","% Arabica Bangkok Empire Tower"],
+    ["Thu 31","19:55","book","TSUTAYA BOOKSTORE, One Bangkok","Japanese bookstore with a café; open till 22:00.","TSUTAYA BOOKSTORE One Bangkok"],
     ["Thu 31","21:05","drink","Khao San Road at night","Neon, bars, the New Year’s Eve crowd.","Khao San Road Bangkok"],
     ["Thu 31","22:15","food","Chinatown (Yaowarat)","Street food and neon.","Yaowarat Road Bangkok"],
     ["Thu 31","23:30","sunset","CentralWorld countdown","Fireworks and drone show over Ratchaprasong, 10 minutes’ walk from Siam.","CentralWorld Bangkok",null,null,"a-countdown"],
@@ -1141,15 +1148,15 @@ const places = {
   pkt:[
     ["Fri 1","~17:35","plane","Mai Khao Beach","Planes landing low over the beach.","Mai Khao Beach plane spotting Phuket",null,null,"a-maikhao"],
     ["Fri 1","20:00","art","Phuket Old Town","Sino-Portuguese shophouses on Thalang Road and Soi Romanee.","Thalang Road Phuket Old Town"],
-    ["Sat 2","8:00","run","Khao Rang (Rang Hill) run","Uphill run to a viewpoint over Phuket Town.","Khao Rang Viewpoint Phuket"],
+
     ["Mon 4","21:00","drink","Bangla Road","Patong’s party street.","Bangla Road Patong"],
     ["Mon 4","Evening","beach","Patong Beach","Steps from Bangla Road.","Patong Beach"]],
   pp:[
-    ["Sat 2","11:00","boat","Ferry Rassada → Phi Phi","Back on Mon 4 at about 15:30.","Rassada Pier Phuket",null,null,"a-ferry"],
-    ["Sat 2","14:30","beach","Tonsai and Loh Dalum","Car-free village lanes and a calm, shallow bay.","Loh Dalum Beach Phi Phi"],
+    ["Sat 2","8:30","boat","Ferry Rassada → Phi Phi","Booked, with hotel pickup. Back on Mon 4 at 15:30.","Rassada Pier Phuket",null,null,"a-ferry"],
+    ["Sat 2","12:30","beach","Tonsai and Loh Dalum","Car-free village lanes and a calm, shallow bay.","Loh Dalum Beach Phi Phi"],
     ["Sat 2","17:15","sunset","Phi Phi Viewpoint","Sunset over both bays, about 18:20.","Phi Phi Viewpoint"],
     ["Sat 2","21:30","drink","Loh Dalum","Beach bars and fire shows.","Loh Dalum Beach Phi Phi"],
-    ["Sun 3","~7:00","boat","Maya Bay","The famous bay; view from the boardwalk, no swimming.","Maya Bay Phi Phi Leh",null,null,"a-boat"],
+    ["Sun 3","7:30","boat","Maya Bay","The famous bay; view from the boardwalk, no swimming.","Maya Bay Phi Phi Leh",null,null,"a-boat"],
     ["Sun 3","Tour","boat","Pileh Lagoon and Viking Cave","On the boat tour.","Pileh Lagoon Phi Phi"],
     ["Sun 3","Tour","beach","Bamboo Island","White sand and snorkelling.","Bamboo Island Phi Phi"],
     ["Mon 4","8:30","run","Viewpoint run","Steep steps up from Tonsai; quiet before the day-trippers.","Phi Phi Viewpoint"],
@@ -1167,7 +1174,7 @@ const food = {
     ["Wed 30","15:30","food","Cooking class dinner","You eat what you cook: 6 dishes.","The Best Thai Cooking Course Chiang Mai"],
     ["Wed 30","21:00","drink","Live music and bars","North Gate Jazz, Zoe in Yellow, Thapae East.","North Gate Jazz Co-Op Chiang Mai",null,OPT.cmNight]],
   bkk:[
-    ["Thu 31","16:50","food","Late lunch facing Wat Arun","Supanniga Eating Room rooftop or small places by Tha Tien; stay through sunset; or the 90s pizza place if it’s nearby.","Supanniga Eating Room Tha Tien Bangkok",null,OPT.bkkVeg],
+    ["Thu 31","17:30","food","Late lunch facing Wat Arun","Supanniga Eating Room rooftop or small places by Tha Tien; stay through sunset; or the 90s pizza place if it’s nearby.","Supanniga Eating Room Tha Tien Bangkok",null,OPT.bkkVeg],
     ["Thu 31","22:15","food","New Year’s Eve dinner","Chinatown jay stalls, or May Kaidee for vegan Thai.","Yaowarat Road Bangkok",null,OPT.bkkVeg]],
   pkt:[
     ["Fri 1","20:00","food","Dinner in Phuket Old Town","Thalang Road area.","Thalang Road Phuket Old Town",null,OPT.pktOld],
@@ -1180,7 +1187,7 @@ const food = {
 };
 
 const budget = [
-  {title:"India", sub:"Flights and deposits already paid (plus Air India points for AI 6501), and your bus and auto to and from BLR.", rows:[
+  {title:"India", sub:"Everything already paid from India: flights, deposits, the Green Bus and the activities booked online (Air India points cover AI 6501). Left to pay: the bus and auto to and from BLR, and insurance.", rows:[
     ["AI 6501, BLR → BKK","Award taxes ₹3,426 + fee ₹649",4075,4075],
     ["6E 1258 + 6E 5382, HKT → BOM → BLR","Incl. Zero Cancellation",20784,20784],
     ["VZ 134, BKK → CEI","HSBC portal, about 16% back in points",11417,11417],
@@ -1191,25 +1198,25 @@ const budget = [
     ["Green Bus 16:00 (unused)","BusOnlineTicket DDVPQA, ฿315, non-refundable",860,860],
     ["Green Bus 18:00, Chiang Rai → Chiang Mai","12Go #ABILGTG, seat 4A, $11.12",950,950],
     ["Mercure Bangkok Surawong, 31 Dec","12,000 Accor points + cash part",1186,1186],
+    ["Ferries to and from Phi Phi","Klook big boat both ways with pickup and Patong drop-off: ₹6,824.54 for two, your half",3412,3412],
+    ["Chao Phraya hop-on hop-off boat","Klook 1-day pass, 31 Dec: ₹667.14 for two, your half",334,334],
+    ["Elephant sanctuary","BigBoy observation, ฿1,365 paid by card via Angmo",3686,3686],
+    ["Cooking class","The Best Thai Cooking, ฿945 paid by card via Angmo",2552,2552],
+    ["Herbal inhaler workshop","WATAPO, Bangkok, 31 Dec, Klook: ₹3,015.50 for two, your half. Blendory in Chiang Mai is pending",1508,1508],
+    ["Phi Phi boat tour","Klook “Avoid the Crowds” full day with Bamboo and lunch, 3 Jan: ₹10,377.92 for two, your half",5189,5189],
     ["Bus + auto to and from BLR","About ₹400 each way, 27 Dec and 5 Jan",800,0],
     ["Travel insurance + eSIM","Not bought yet",1800,0]
   ]},
-  {title:"Thailand", cash:"Online or card means Grab, Klook and 12Go bookings, the hostel and bigger restaurants. Carry ฿20,000 in cash (the immigration amount); it covers the roughly ฿18,050 you’ll spend in cash, with spare: hostel balances ฿5,700, entry fees ฿1,900, Chiang Rai driver ฿1,000, massages ฿1,050, street food ฿6,700, shopping ฿1,850.", sub:"Estimates at about ₹2.7 per baht. Shared cabs are split with her. Accor stays are on points.", rows:[
+  {title:"Thailand", cash:"Online or card means Grab and bigger restaurants. Carry ฿20,000 in cash (the immigration amount); it covers the roughly ฿18,050 you’ll spend in cash, with spare: hostel balances ฿5,700, entry fees ฿1,900, Chiang Rai driver ฿1,000, massages ฿1,050, street food ฿6,700, shopping ฿1,850.", sub:"Estimates at about ₹2.7 per baht. Shared cabs are split with her. Accor stays are on points.", rows:[
     ["Get Hi Hostel balance","฿292 cash at check-in",790,0,"off"],
     ["Angmo Hostel, 3 nights","฿2,332.80: €14.75 deposit paid, ฿1,820 cash at check-in",6345,1475,"off"],
     ["Blue Flow Hostel, Phi Phi, 2 nights","Your half: €8.62 deposit paid, ฿1,700 at check-in",5450,860,"off"],
     ["Sweett Lemon Hostel, Patong","Your bed: ₹690 deposit paid, ฿1,364 cash at the hostel",4365,690,"off"],
     ["Aekkeko Hostel, Phuket Old Town","Your bed: ₹235 deposit paid, ฿502 at the hostel",1610,235,"off"],
-    ["Ferries to and from Phi Phi","Klook big boat both ways with pickup and Patong drop-off: ₹7,712 for two, your half",3856,0,"on"],
-    ["Chao Phraya hop-on hop-off boat","Klook 1-day pass, 31 Dec: ₹792 for two, your half",396,0,"on"],
     ["Airport, pier and bus-station cabs","CEI → hostel, Arcade → Angmo, Angmo → CNX, DMK → Siam, and your half of Siam → DMK, HKT → Mai Khao → Old Town, Patong → HKT",6000,0,"on"],
     ["Chiang Rai temple driver","Half day",2700,0,"off"],
     ["In-city Grab, BTS and songthaews","Happy Street, Doi Suthep, Nimman, Wat Pho, river ferry, Phi Phi longtails",3500,0,"on"],
     ["Entry fees","Chiang Rai temples ~฿300, Chiang Mai temples ~฿130, Grand Palace ~฿500, Wat Pho ~฿300, Wat Arun ~฿200, Phi Phi island and Viewpoint ~฿70, national park fee ~฿400",5150,0,"off"],
-    ["Elephant sanctuary","BigBoy observation, ฿1,365 paid by card via Angmo",3686,3686,"on"],
-    ["Cooking class","The Best Thai Cooking, ฿945 paid by card via Angmo",2552,2552,"on"],
-    ["Herbal inhaler workshop","Blendory Studio, Chiang Mai, Klook",1612,0,"on"],
-    ["Phi Phi boat tour","Klook “Avoid the Crowds” full day with Bamboo and lunch, 3 Jan: ₹11,732 for two, less your half of the ₹1,000 Klook payment discount",5366,0,"on"],
     ["Massages × 3","About ฿350 each",2800,0,"off"],
     ["Shopping","Night markets and souvenirs",5000,0,"off"],
     ["Food and drinks: restaurants, cafés, bars","Card, about a third",10000,0,"on"],
@@ -1218,10 +1225,14 @@ const budget = [
 ];
 
 const herBudget = [
-  {title:"India", sub:"Her flights, already paid (plus Air India points for AI 6501), and her bus and auto to and from BLR.", rows:[
+  {title:"India", sub:"Everything already paid from India: her flights and her half of the activities booked online (Air India points cover AI 6501). Left to pay: her bus and auto to and from BLR, and insurance.", rows:[
     ["AI 6501, BLR → BKK","Award taxes ₹3,418 + fee ₹649",4067,4067],
     ["6E 1258 + 6E 5382, HKT → BOM → BLR","PNR U5U7SR",21000,21000],
     ["FD 3017, DMK → HKT","฿4,982 with a 15 kg bag and Zero Change Fee",13450,13450],
+    ["Ferries to and from Phi Phi","Klook big boat both ways with pickup and Patong drop-off: her half of ₹6,824.54",3412,3412],
+    ["Chao Phraya hop-on hop-off boat","Klook 1-day pass, 31 Dec: her half of ₹667.14",334,334],
+    ["Herbal inhaler workshop","WATAPO, Bangkok, 31 Dec, Klook: her half of ₹3,015.50",1508,1508],
+    ["Phi Phi boat tour","Klook “Avoid the Crowds” full day, 3 Jan: her half of ₹10,377.92",5189,5189],
     ["Bus + auto to and from BLR","About ₹400 each way, 30 Dec and 5 Jan",800,0],
     ["Travel insurance + eSIM","Not bought yet",1500,0]
   ]},
@@ -1230,12 +1241,9 @@ const herBudget = [
     ["Aekkeko Hostel, Phuket Old Town","Her bed: ₹235 deposit paid, ฿502 at the hostel",1610,235,"off"],
     ["Her hostel in Bangkok, 30 Dec","Estimate",1500,0,"on"],
     ["Blue Flow Hostel, Phi Phi, 2 nights","Her half: €8.61 deposit paid, ฿1,700 at check-in",5450,860,"off"],
-    ["Ferries to and from Phi Phi","Klook big boat both ways with pickup and Patong drop-off: her half",3856,0,"on"],
-    ["Chao Phraya hop-on hop-off boat","Klook 1-day pass, 31 Dec: her half",396,0,"on"],
     ["Airport and pier cabs","Suvarnabhumi → Siam on 30 Dec, and her half of Siam → DMK, HKT → Mai Khao → Old Town, Patong → HKT",4400,0,"on"],
     ["In-city Grab, BTS and ferries","Bangkok on 30–31 Dec, Phi Phi longtails",1500,0,"on"],
     ["Entry fees","Grand Palace ~฿500, Wat Pho ~฿300, Wat Arun ~฿200, Phi Phi island and Viewpoint ~฿70, national park fee ~฿400",3950,0,"off"],
-    ["Phi Phi boat tour","Klook “Avoid the Crowds” full day, 3 Jan: her half, less her half of the ₹1,000 Klook payment discount",5366,0,"on"],
     ["Massages × 2","About ฿350 each",1900,0,"off"],
     ["Shopping","Night markets and souvenirs",5000,0,"off"],
     ["Food and drinks: restaurants, cafés, bars","Card; light eater",5000,0,"on"],
@@ -1245,21 +1253,20 @@ const herBudget = [
 
 const todos = [
   ["#","This week, till Sun 6 Dec","Peak-week stays and ferries sell out first"],
-  ["ferry","Book the Phi Phi ferries for both of you","Sat 2: ~11:00 Rassada → Tonsai, with Old Town pickup. Mon 4: 15:30 Tonsai → Rassada, with Patong drop-off. Big boat.", URL_.klook, "Book"],
   ["herhostel","Her hostel for 30 Dec, near Surawong","Silom, Sam Yan or Chinatown, so she can walk to Mercure on the 31st.", URL_.hostelworld, "Book"],
   ["sanct","Get Angmo’s confirmation for BigBoy (29 Dec) and the cooking class (30 Dec)","Paid ฿2,310 by card on 4 Dec (ref 6H2XPX9W9R). Check their email confirms both dates and pickups, and ask about cancellation.", "https://wa.me/66808216599", "WhatsApp"],
-  ["inhaler","Book the herbal inhaler workshop (30 Dec, ~13:00)","Blendory Studio on Klook, ₹1,652. Free cancellation 24 hours ahead.", "https://www.klook.com/en-IN/search/?query=thai%20herbal%20inhaler%20chiang%20mai", "Book"],
+  ["inhaler-cm","Hear back from Blendory (Chiang Mai, 30 Dec, 13:00)","Sold out on Klook; you’ve messaged them. If they fit you in, choose between it and WATAPO in Bangkok (31 Dec, 15:30, with her), and check WATAPO’s cancellation terms on the Klook voucher before cancelling.", ""],
   ["#","Next week, Mon 7 – Sun 13 Dec","Insurance, cash and paperwork"],
   ["ins","Travel insurance for both of you","Make sure it covers trip delay and missed connections: the 27th is on separate tickets.", ""],
   ["baht","Order Thai baht cash","฿20,000 each (฿40,000 total), enough to show at immigration. You need about ฿34,500 between you, so pool it: the spare ฿5,500 is your buffer. Get ฿1,000–2,000 each in ฿20/50/100 notes for street food and tuk-tuks. Compare rates on a forex site or at your bank, and order for delivery before 22 Dec. Thai ATMs charge about ฿220 per withdrawal, so bring most of it from India.", ""],
   ["fast","Suvarnabhumi immigration fast track (27 Dec)","Optional, for the 2.5-hour connection.", URL_.klook, "Book"],
+  ["klook-v","Save the Klook vouchers offline","Ferries (2 Jan 8:30 with pickup, 4 Jan 15:30 with drop-off), the Phi Phi tour (3 Jan 7:30), the hop-on hop-off pass and WATAPO (31 Dec). Note the ferry pickup time and the tour meeting point.", ""],
   ["print","Save the 12Go Green Bus voucher (#ABILGTG, 28 Dec 18:00)","Screenshot or print it; you board with it and your passport. The old 16:00 ticket is non-refundable, so just don’t use it.", ""],
   ["doorcode","Ask Angmo for the front-door code","You arrive around 22:15 on 28 Dec; reception closes at 22:00.", "https://wa.me/66808216599", "WhatsApp"],
   ["#","Mon 14 – Sun 20 Dec","eSIMs, apps and cash"],
   ["run-lhon","Recheck runs: Lhon Runner, Chiang Mai","Weekly at the CMU stadium; schedule not published. DM to ask about 29 or 30 Dec.", "https://www.instagram.com/lhon.runner", "Instagram"],
   ["run-trail","Recheck runs: Trail Tuesdays, Chiang Mai","Tue 17:00 at CUP FINE DAY, 20 min out of town. Listed only for Jan–Feb; check if it runs on Tue 29 Dec.", "https://www.chiangmaicitylife.com/citynow/whats-on/sports/trail-tuesdays-trail-running-for-beginners-at-cup-fine-day/", "Details"],
   ["run-lumpini","Recheck runs: Lumpini Running Club, Bangkok","Tue and Thu, 18:00 at Lumphini Park (Gate 4). Events listed only to 15 Dec; check Thu 31 Dec.", "https://www.meetup.com/lumpini-running-club", "Meetup"],
-  ["run-soi","Recheck runs: Soi Saturdays Run Club, Phuket","Sat 8:00, free, from Superfit Gym in Chalong (~20 min from the Old Town). Check Sat 2 Jan; tight with the 11:00 ferry.", "https://buttondown.com/phuketfitness/archive/phuket-fitness-weekend-23-25-october-2026/", "Details"],
   ["esim","Buy eSIMs for both of you","10 days of Thai data. Install before you fly.", ""],
   ["apps","Download apps","Grab, Bolt, 12Go, Google Translate with Thai offline, and offline Google Maps for Chiang Rai, Chiang Mai, Bangkok and Phuket.", ""],
   ["baht-get","Collect the baht and split it","Keep about ฿5,000 in your day bag for the 27th (Grab from CEI, Get Hi, Happy Street) and the rest in a second place.", ""],
@@ -1528,7 +1535,7 @@ const listTab = data => city => `<ul class="stops">${data[city].map((p, i, arr) 
   <span class="t">${p[0]}<br><span style="font-weight:500">${p[1]}</span></span><span class="k">${ic(p[2])}</span>
   <span class="n">${p[3]}${closeTag(p[3],p[5])}<span class="d">${p[4]}</span>${vibeTags(p[5],p[2])}</span><span class="go">${ic("ext")}</span></a>
   ${p[8] ? actInfo(ACT[p[8]]) : ""}${p[6]?`<div class="act">${cta(p[6][0], p[6][1])}</div>`:""}${p[7]?`<div class="act">${optsHtml(p[7])}</div>`:""}</li>`).join("")}</ul>`;
-const GEO = {"San Khong Noi Road Sunday Walking Street Chiang Rai":[19.90115,99.82083],"Clock Tower Chiang Rai":[19.90716,99.83099],"Chiang Rai Clock Tower":[19.90716,99.83099],"Wat Rong Khun White Temple Chiang Rai":[19.82388,99.7629],"Baan Dam Museum Chiang Rai":[19.99115,99.86112],"Wat Huay Pla Kang Chiang Rai":[19.94884,99.80631],"Lalitta Cafe Chiang Rai":[19.94248,99.81129],"Wat Rong Suea Ten Blue Temple Chiang Rai":[19.92336,99.84176],"Chivit Thamma Da Chiang Rai":[19.92174,99.84521],"Wat Phra Kaew Chiang Rai":[19.91166,99.82707],"CAT n A CUP Cat Cafe Chiang Rai":[19.9045,99.83318],"Jetyod Road Chiang Rai":[19.9025,99.8312],"Kalae Cafe Nangnon Coffee Chiang Rai":[19.90596,99.83107],"Wat Umong Chiang Mai":[18.7831,98.95258],"Nimmanhaemin Road Chiang Mai":[18.7983,98.9682],"Yayee Rooftop Bar Chiang Mai":[18.79443,98.96838],"Chiang Mai Night Bazaar":[18.78444,99.00038],"Zoe in Yellow Chiang Mai":[18.79086,98.9906],"Wat Phra That Doi Suthep":[18.8048,98.9217],"Wat Pha Lat Chiang Mai":[18.79923,98.934],"Wat Phra Singh Chiang Mai":[18.78821,98.98138],"Wat Chedi Luang Chiang Mai":[18.78714,98.98678],"Wat Phan Tao Chiang Mai":[18.78779,98.98744],"Wat Sri Suphan Chiang Mai":[18.77854,98.98332],"Tha Phae Gate Chiang Mai":[18.78776,98.99327],"Anchan Vegetarian Restaurant Chiang Mai":[18.79669,98.9655],"Goodsouls Kitchen Chiang Mai":[18.79327,98.98209],"North Gate Jazz Co-Op Chiang Mai":[18.79519,98.987],"Cafe Amazon Experience Flagship Store Ari Bangkok":[13.7797,100.5447],"Soi Ari 1 Bangkok":[13.78383,100.54146],"Grand Palace Bangkok":[13.74935,100.49186],"Wat Pho Bangkok":[13.74635,100.49274],"Wat Arun Bangkok":[13.7439,100.48851],"Tha Tien Pier Bangkok":[13.74579,100.4904],"% Arabica Bangkok Empire Tower":[13.72032,100.53015],"TSUTAYA BOOKSTORE One Bangkok":[13.7271,100.54677],"On Store Bangkok One Bangkok":[13.7271,100.54677],"Khao San Road Bangkok":[13.75891,100.49727],"Yaowarat Road Bangkok":[13.74401,100.5048],"CentralWorld Bangkok":[13.74658,100.53904],"ICONSIAM Bangkok":[13.72682,100.51029],"Lumphini Park Bangkok":[13.7306,100.54154],"Supanniga Eating Room Tha Tien Bangkok":[13.7459,100.4909],"Wat Saket Golden Mount Bangkok":[13.75385,100.50669],"Soi Nana Chinatown Bangkok":[13.73985,100.51403],"Talat Noi Bangkok":[13.73345,100.51297],"Mai Khao Beach plane spotting Phuket":[8.111,98.3012],"Thalang Road Phuket Old Town":[7.88478,98.38914],"Khao Rang Viewpoint Phuket":[7.89347,98.37996],"Bangla Road Patong":[7.8936,98.29656],"Patong Beach":[7.89663,98.29543],"Rassada Pier Phuket":[7.87287,98.41478],"Loh Dalum Beach Phi Phi":[7.73983,98.7703],"Phi Phi Viewpoint":[7.74587,98.77803],"Maya Bay Phi Phi Leh":[7.67663,98.76612],"Pileh Lagoon Phi Phi":[7.6831,98.76768],"Bamboo Island Phi Phi":[7.8172,98.7958],"Long Beach Phi Phi":[7.72896,98.7869],"Garlic 1992 Phi Phi":[7.74126,98.77418],"Get Hi Hostel Chiang Rai":[19.90179,99.83049],"Angmo Hostel by Amaka Chiang Mai":[18.78461,98.98743],"Mercure Bangkok Surawong":[13.72781,100.52465],"Aekkeko hostel Phuket":[7.88511,98.38382],"Blue Flow Hostel Phi Phi":[7.7392,98.7712],"Sweett Lemon Hostel Patong":[7.89149,98.29467]};
+const GEO = {"San Khong Noi Road Sunday Walking Street Chiang Rai":[19.90115,99.82083],"Clock Tower Chiang Rai":[19.90716,99.83099],"Chiang Rai Clock Tower":[19.90716,99.83099],"Wat Rong Khun White Temple Chiang Rai":[19.82388,99.7629],"Baan Dam Museum Chiang Rai":[19.99115,99.86112],"Wat Huay Pla Kang Chiang Rai":[19.94884,99.80631],"Lalitta Cafe Chiang Rai":[19.94248,99.81129],"Wat Rong Suea Ten Blue Temple Chiang Rai":[19.92336,99.84176],"Chivit Thamma Da Chiang Rai":[19.92174,99.84521],"Wat Phra Kaew Chiang Rai":[19.91166,99.82707],"CAT n A CUP Cat Cafe Chiang Rai":[19.9045,99.83318],"Jetyod Road Chiang Rai":[19.9025,99.8312],"Kalae Cafe Nangnon Coffee Chiang Rai":[19.90596,99.83107],"Wat Umong Chiang Mai":[18.7831,98.95258],"Nimmanhaemin Road Chiang Mai":[18.7983,98.9682],"Yayee Rooftop Bar Chiang Mai":[18.79443,98.96838],"Chiang Mai Night Bazaar":[18.78444,99.00038],"Zoe in Yellow Chiang Mai":[18.79086,98.9906],"Wat Phra That Doi Suthep":[18.8048,98.9217],"Wat Pha Lat Chiang Mai":[18.79923,98.934],"Wat Phra Singh Chiang Mai":[18.78821,98.98138],"Wat Chedi Luang Chiang Mai":[18.78714,98.98678],"Wat Phan Tao Chiang Mai":[18.78779,98.98744],"Wat Sri Suphan Chiang Mai":[18.77854,98.98332],"Tha Phae Gate Chiang Mai":[18.78776,98.99327],"Anchan Vegetarian Restaurant Chiang Mai":[18.79669,98.9655],"Goodsouls Kitchen Chiang Mai":[18.79327,98.98209],"North Gate Jazz Co-Op Chiang Mai":[18.79519,98.987],"Cafe Amazon Experience Flagship Store Ari Bangkok":[13.7797,100.5447],"Soi Ari 1 Bangkok":[13.78383,100.54146],"Grand Palace Bangkok":[13.74935,100.49186],"Wat Pho Bangkok":[13.74635,100.49274],"Wat Arun Bangkok":[13.7439,100.48851],"Tha Tien Pier Bangkok":[13.74579,100.4904],"WATAPO Tha Tien Bangkok":[13.7461,100.4913],"Tha Chang Pier Bangkok":[13.7525,100.4893],"% Arabica Bangkok Empire Tower":[13.72032,100.53015],"TSUTAYA BOOKSTORE One Bangkok":[13.7271,100.54677],"On Store Bangkok One Bangkok":[13.7271,100.54677],"Khao San Road Bangkok":[13.75891,100.49727],"Yaowarat Road Bangkok":[13.74401,100.5048],"CentralWorld Bangkok":[13.74658,100.53904],"ICONSIAM Bangkok":[13.72682,100.51029],"Lumphini Park Bangkok":[13.7306,100.54154],"Supanniga Eating Room Tha Tien Bangkok":[13.7459,100.4909],"Wat Saket Golden Mount Bangkok":[13.75385,100.50669],"Soi Nana Chinatown Bangkok":[13.73985,100.51403],"Talat Noi Bangkok":[13.73345,100.51297],"Mai Khao Beach plane spotting Phuket":[8.111,98.3012],"Thalang Road Phuket Old Town":[7.88478,98.38914],"Khao Rang Viewpoint Phuket":[7.89347,98.37996],"Bangla Road Patong":[7.8936,98.29656],"Patong Beach":[7.89663,98.29543],"Rassada Pier Phuket":[7.87287,98.41478],"Loh Dalum Beach Phi Phi":[7.73983,98.7703],"Phi Phi Viewpoint":[7.74587,98.77803],"Maya Bay Phi Phi Leh":[7.67663,98.76612],"Pileh Lagoon Phi Phi":[7.6831,98.76768],"Bamboo Island Phi Phi":[7.8172,98.7958],"Long Beach Phi Phi":[7.72896,98.7869],"Garlic 1992 Phi Phi":[7.74126,98.77418],"Get Hi Hostel Chiang Rai":[19.90179,99.83049],"Angmo Hostel by Amaka Chiang Mai":[18.78461,98.98743],"Mercure Bangkok Surawong":[13.72781,100.52465],"Aekkeko hostel Phuket":[7.88511,98.38382],"Blue Flow Hostel Phi Phi":[7.7392,98.7712],"Sweett Lemon Hostel Patong":[7.89149,98.29467]};
 function setupMap() {
   const el = document.getElementById("tripmap"); if (!el) return;
   const CITY = {rai:"Chiang Rai", mai:"Chiang Mai", bkk:"Bangkok", pkt:"Phuket", pp:"Phi Phi"};
@@ -1723,7 +1730,7 @@ const fvHtml = b => { const fx = b.rows.filter(r => !VAR.has(r[0])), vr = b.rows
   const sum = l => l.reduce((x, r) => x + r[2], 0); if (!vr.length) return "";
   const F = sum(fx), V = sum(vr), T = F + V, pc = Math.round(F / T * 100);
   return `<div class="bfv"><div class="fvbar"><i style="width:${pc}%"></i></div>
-    <div class="fvcol fx"><span class="l">🔒 Fixed</span><span class="a">${inr(F)}</span><span class="d">${pc}% · booked or set prices</span><span class="fvp">${["Stays","Ferries","Flights","Tours","Entry fees"].map(x => `<i>${x}</i>`).join("")}</span></div>
+    <div class="fvcol fx"><span class="l">🔒 Fixed</span><span class="a">${inr(F)}</span><span class="d">${pc}% · booked or set prices</span><span class="fvp">${[["Flights",/→/],["Stays",/Hostel|Mercure/],["Ferries",/Ferries/],["Bus",/Green Bus/],["Tours and classes",/tour|sanctuary|class|workshop|hop-on|driver/i],["Entry fees",/Entry/]].filter(([, re]) => fx.some(r => re.test(r[0]))).map(([x]) => `<i>${x}</i>`).join("")}</span></div>
     <div class="fvcol vr"><span class="l">🔀 Variable</span><span class="a">${inr(V)}</span><span class="d">${100 - pc}% · depends on how you spend</span><span class="fvp">${vr.map(r => SHORTB[r[0]] || r[0]).filter((x, i, a) => a.indexOf(x) === i).map(x => `<i>${x}</i>`).join("")}</span></div></div>`; };
 const bchip = r => `<span class="bchip">${SHORTB[r[0]] || r[0]}<b>${inr(r[2])}</b></span>`;
 const splitHtml = b => {
@@ -1765,8 +1772,8 @@ const SLEEP = [
   {n:"Tue 29 → Wed 30", b:23, w:29.25, sr:"6:55", at:"Angmo, Chiang Mai", bed:"23:00", wake:"5:15", h:6.25, tags:["early"], why:"Leave Zoe in Yellow by about 22:45: the Grab to Doi Suthep for sunrise leaves at 5:45.", nap:"The 14:30 massage doubles as a rest before the cooking class.", tip:"Zoe in Yellow is a 10-minute walk from Angmo, so no ride home to wait for."},
   {n:"Wed 30 → Thu 31", b:25, w:31.75, sr:"6:55", at:"Angmo, Chiang Mai", bed:"~1:00", wake:"7:45", h:6.5, tags:["late"], why:"North Gate Jazz until late, then leave for CNX at 8:45.", nap:"Short flight to Bangkok (1 h 15).", tip:"Pack before jazz night; New Year’s Eve is next."},
   {n:"Thu 31 → Fri 1", b:25.5, w:33, sr:"6:40", at:"Mercure Surawong, Bangkok", bed:"~1:30", wake:"9:00", h:7.5, tags:["late","catch"], why:"CentralWorld fireworks, then a slow morning: On store at 10:00 before the run.", nap:"Flight to Phuket 15:15–16:50.", tip:"Your own room and blackout curtains: the best bed for a late night."},
-  {n:"Fri 1 → Sat 2", b:25.5, w:31.75, sr:"6:50", at:"Aekkeko, Phuket Old Town", bed:"~1:30", wake:"7:45", h:6.25, tags:["late"], why:"Old Town bars late (Soi Romanee, Timber Hut), sleep in, then the 11:00 ferry.", nap:"2-hour ferry to Phi Phi.", tip:"Book the 11:00 ferry, not the 8:30, so the morning stays free."},
-  {n:"Sat 2 → Sun 3", b:25, w:30.25, sr:"6:50", at:"Blue Flow, Phi Phi", bed:"~0:00", wake:"6:15", h:6.25, tags:["early"], why:"Loh Dalum fire shows, then the early boat tour.", nap:"Back at Tonsai by ~14:00: nap before sunset.", tip:"Earplugs; the beach music carries. Leave the party by 1am."},
+  {n:"Fri 1 → Sat 2", b:23.5, w:30.5, sr:"6:50", at:"Aekkeko, Phuket Old Town", bed:"23:30", wake:"6:30", h:7, tags:["early"], why:"Old Town bars until about 23:00, then the hotel pickup around 7:15 for the 8:30 ferry.", nap:"2-hour ferry to Phi Phi, then rest at Blue Flow from 15:00.", tip:"Pack before going out; check the pickup time on the voucher."},
+  {n:"Sat 2 → Sun 3", b:25, w:30.25, sr:"6:50", at:"Blue Flow, Phi Phi", bed:"~0:00", wake:"6:15", h:6.25, tags:["early"], why:"Loh Dalum fire shows, then the 7:30 boat tour.", nap:"Back at Tonsai around 15:00: nap before dinner.", tip:"Earplugs; the beach music carries. Leave the party by 1am."},
   {n:"Sun 3 → Mon 4", b:25, w:32.25, sr:"6:50", at:"Blue Flow, Phi Phi", bed:"~1:00", wake:"8:15", h:7.25, tags:["catch"], why:"Viewpoint run at 8:30, check out, then a beach morning at Long Beach; ferry isn’t until 15:30.", nap:"Ferry back (2 h).", tip:"Nap after the run; the next night is only about 4 hours."},
   {n:"Mon 4 → Tue 5", b:25, w:29.25, sr:"6:50", at:"Sweett Lemon, Patong", bed:"~1:00", wake:"5:15", h:4, tags:["late","early"], why:"Bangla Road, then the 05:40 taxi to HKT.", nap:"Both flights home (HKT → BOM, BOM → BLR).", tip:"Pack fully before going out; two alarms."},
   {n:"Tue 5 → Wed 6", b:22, w:31, sr:"6:40", at:"Home, Bengaluru", bed:"22:00", wake:"~7:00", h:9, tags:["catch"], why:"Land at 16:50; home by ~18:30.", nap:"", tip:"Early night to recover."}
@@ -1948,7 +1955,7 @@ const DOCS = [
   document.getElementById("docList").innerHTML = DOCS.map(([h, l]) => `<div class="docgrp"><h3>${h}</h3><div class="docgrid">${l.map(([t, d, f]) =>
     `<button type="button" class="doc" data-f="${f}" data-t="${t}"><span class="di">📄</span><span class="dt"><b>${t}</b><small>${d}</small></span><span class="do">Open</span></button>`).join("")}</div></div>`).join("");
   const box = document.createElement("div"); box.className = "docview"; box.hidden = true;
-  box.innerHTML = `<div class="dvbar"><b class="dvt"></b><button type="button" class="chip dvx" aria-label="Close">✕ Close</button></div><div class="dvpages"></div>`;
+  box.innerHTML = `<div class="dvbar"><b class="dvt"></b></div><div class="dvpages"></div><div class="dvfoot"><button type="button" class="dvx">✕ Close</button></div>`;
   document.body.appendChild(box);
   const pages = box.querySelector(".dvpages"); let token = 0;
   const close = () => { box.hidden = true; pages.innerHTML = ""; token++; document.body.style.overflow = ""; };
