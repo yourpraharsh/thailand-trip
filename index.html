@@ -456,8 +456,12 @@ button.doc{font:inherit;text-align:left;cursor:pointer;width:100%}
 .docview[hidden]{display:none}
 .dvbar{display:flex;align-items:center;gap:8px;padding:10px 12px;border-bottom:1px solid var(--line);background:var(--surface)}
 .dvbar .dvt{flex:1;min-width:0;font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.dvfoot{flex:none;padding:10px 12px calc(10px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--line);background:var(--surface)}
-.dvfoot .dvx{display:block;width:100%;min-height:50px;border:0;border-radius:14px;background:var(--ink);color:var(--bg);font:inherit;font-size:16px;font-weight:700;cursor:pointer}
+.dvfoot{flex:none;display:flex;gap:10px;padding:10px 12px calc(10px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--line);background:var(--surface)}
+.dvfoot .dvdl{flex:1;min-height:50px;border:1.5px solid var(--ink);border-radius:14px;background:transparent;color:var(--ink);font:inherit;font-size:16px;font-weight:700;cursor:pointer}
+.dvfoot .dvdl[hidden]{display:none}
+.dvfoot .dvdl:disabled{opacity:.5}
+.dvfoot .dvdl:focus-visible{outline:3px solid var(--ok);outline-offset:2px}
+.dvfoot .dvx{display:block;flex:1;min-height:50px;border:0;border-radius:14px;background:var(--ink);color:var(--bg);font:inherit;font-size:16px;font-weight:700;cursor:pointer}
 .dvfoot .dvx:focus-visible{outline:3px solid var(--ok);outline-offset:2px}
 .dvpages{flex:1;overflow:auto;-webkit-overflow-scrolling:touch;padding:12px;display:flex;flex-direction:column;align-items:center;gap:12px}
 .dvpg{background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.15);border-radius:4px;max-width:100%;height:auto}
@@ -1957,11 +1961,26 @@ const DOCS = [
   document.getElementById("docList").innerHTML = DOCS.map(([h, l]) => `<div class="docgrp"><h3>${h}</h3><div class="docgrid">${l.map(([t, d, f]) =>
     `<button type="button" class="doc" data-f="${f}" data-t="${t}"><span class="di">📄</span><span class="dt"><b>${t}</b><small>${d}</small></span><span class="do">Open</span></button>`).join("")}</div></div>`).join("");
   const box = document.createElement("div"); box.className = "docview"; box.hidden = true;
-  box.innerHTML = `<div class="dvbar"><b class="dvt"></b></div><div class="dvpages"></div><div class="dvfoot"><button type="button" class="dvx">✕ Close</button></div>`;
+  box.innerHTML = `<div class="dvbar"><b class="dvt"></b></div><div class="dvpages"></div><div class="dvfoot"><button type="button" class="dvdl">⬇ Download</button><button type="button" class="dvx">✕ Close</button></div>`;
   document.body.appendChild(box);
   const pages = box.querySelector(".dvpages"); let token = 0;
   const close = () => { box.hidden = true; pages.innerHTML = ""; token++; document.body.style.overflow = ""; };
   box.querySelector(".dvx").onclick = close;
+  // Download: inside Claude it goes through the downloads capability; on the public site a plain file link works.
+  const dlBtn = box.querySelector(".dvdl"); let cur = null, dlApi;
+  const inClaude = !!(window.claude && typeof window.claude.use === "function");
+  if (inClaude) window.claude.use("downloads").then(x => { dlApi = x; if (!x) dlBtn.hidden = true; }).catch(() => { dlBtn.hidden = true; });
+  dlBtn.onclick = async () => {
+    if (!cur) return; const f = cur;
+    if (inClaude) {
+      if (!dlApi) return; dlBtn.disabled = true;
+      try { const blob = await (await fetch("docs/" + f)).blob(); await dlApi.save({filename: f, data: blob}); }
+      catch (e) { if (!e || e.code !== "declined") { const m = document.createElement("p"); m.className = "dvmsg"; m.textContent = "Couldn’t download this here. Try the public site."; pages.prepend(m); } }
+      finally { dlBtn.disabled = false; }
+      return;
+    }
+    const a = document.createElement("a"); a.href = "docs/" + f; a.download = f; document.body.appendChild(a); a.click(); a.remove();
+  };
   document.addEventListener("keydown", e => { if (e.key === "Escape" && !box.hidden) close(); });
   let pdfLib = null;
   const loadLib = () => pdfLib || (pdfLib = new Promise((ok, no) => {
@@ -1969,7 +1988,7 @@ const DOCS = [
     sc.onload = () => { pdfjsLib.GlobalWorkerOptions.workerSrc = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js"; ok(pdfjsLib); };
     sc.onerror = no; document.head.appendChild(sc); }));
   const show = async (f, t) => {
-    const my = ++token; box.querySelector(".dvt").textContent = t; pages.innerHTML = `<p class="dvmsg">Opening…</p>`;
+    const my = ++token; cur = f; box.querySelector(".dvt").textContent = t; pages.innerHTML = `<p class="dvmsg">Opening…</p>`;
     box.hidden = false; document.body.style.overflow = "hidden";
     try {
       const [lib, buf] = await Promise.all([loadLib(), fetch("docs/" + f).then(r => { if (!r.ok) throw 0; return r.arrayBuffer(); })]);
