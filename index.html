@@ -880,10 +880,6 @@ const stays = [
    ref:"293523-581520191", pay:{due:"฿292", note:"cash at check-in (€2.09 deposit paid of ฿364.80)"}, addr:"1041/7 Satharn Payabarn Road, behind Wat Jet Yod, 2–3 minutes from the Jetyod bars", tel:"+66 92 294 1592",
    note:"Standard 6-bed mixed dorm, breakfast included. Nightly group activities and weekend pub crawls. Check-in 14:00–23:00, reception 07:00–23:00, no curfew; check-out by 11:00. Quiet hours from 22:00 in the rooms. Free cancellation until 24 Dec, 16:59 (Thai time). gethichiangrai@gmail.com",
    q:"Get Hi Hostel Chiang Rai", cta:["Hostelworld", URL_.hostelworld]},
-  {key:"s-together", name:"Together Backpackers Hostel (backup, to cancel)", when:"Sun 27 – Mon 28, 1 night", city:"rai", booked:true,
-   ref:"319815-581518586", pay:{due:"~฿245", note:"balance at the hostel (€1.34 deposit paid of €8.40)"}, addr:"568 Thanalai Road, a few minutes from the Clock Tower", tel:"+66 95 328 7942",
-   note:"Still booked as a backup now that you have Get Hi. Cancel on Hostelworld before 23 Dec, 23:59 (Thai time) to get the deposit back. Standard 8-bed mixed dorm, en-suite, family-run by Mink. If you keep it instead: message ahead to confirm late entry after midnight, breakfast by ~7:00 and bag storage until 15:00 on the 28th.",
-   q:"Together Backpackers Hostel Chiang Rai", cta:["Hostelworld", URL_.hostelworld]},
   {key:"s-angmo", name:"Angmo Hostel by Amaka", when:"Mon 28 – Thu 31, 3 nights", city:"mai", booked:true,
    ref:"331888-581519819", pay:{due:"฿1,820", note:"cash only at check-in (€14.75 deposit paid)"},
    addr:"29/2 Prapokklao Road Lane 7, Phra Singh: central Old City, ~5 minutes to Wat Chedi Luang", tel:"+66 80 821 6599",
@@ -894,9 +890,10 @@ const stays = [
    addr:"222 Surawong Road, Si Phraya: 10 minutes’ walk to the river and Si Phraya pier", tel:"+66 2 352 4999",
    note:"Superior room, 1 king bed, 2 people. Check-in from 14:00, check-out by 12:00. Gold welcome drink in the ALL app. Prepaid; check the cancellation terms in the app.",
    q:"Mercure Bangkok Surawong", cta:["ALL Accor", URL_.accor]},
-  {key:"s-herhostel", name:"Her hostel for 30 Dec", when:"Wed 30 – Thu 31, 1 night (her)", city:"bkk", booked:false,
-   addr:"Near Surawong: Silom, Sam Yan or Chinatown", note:"Close to Mercure so she can drop her bag there on the 31st. She lands at Suvarnabhumi at 15:20.",
-   q:"hostel Silom Bangkok", cta:["Hostelworld", URL_.hostelworld]},
+  {key:"s-herhostel", name:"C’HOUSE Bangkok (her)", when:"Wed 30 – Thu 31, 1 night (her)", city:"bkk", booked:true,
+   addr:"114 Trok Salakhin, Rong Mueang, Pathum Wan: 5 minutes’ walk from Hua Lamphong MRT, 8 minutes to Yaowarat", tel:"+66 97 005 4500",
+   note:"Hostel near Hua Lamphong, about 2 km from Mercure. She lands at Suvarnabhumi at 15:20; Grab or the Airport Rail Link to Phaya Thai, then a Grab. Check-in from 14:00; ask them about late arrival if she’s delayed. Streets around it are quiet at night, so take a Grab to the door after dark. c.house.bangkok@gmail.com",
+   q:"C'HOUSE Bangkok Hua Lamphong", cta:["Hostelworld", URL_.hostelworld]},
   {key:"s-aekkeko", name:"Aekkeko Hostel", when:"Fri 1 – Sat 2, 1 night", city:"pkt", booked:true,
    ref:"286381-581512402", pay:{due:"฿1,003", note:"for both of you at the hostel ($5.59 deposit paid)"},
    addr:"55 Krabi Road, Phuket Old Town, about 8 minutes’ walk to Thalang Road", tel:"+66 89 941 3525",
@@ -1001,7 +998,7 @@ const days = [
     ["21:00","drink","North Gate Jazz Co-op","Live jazz spilling onto the street. Zoe in Yellow for a louder night.","North Gate Jazz Co-Op Chiang Mai",{opts:OPT.cmNight}]]},
   {id:"thu-31", city:"bkk", place:"bkk", d:"Thu 31", move:["mai","bkk"], sum:"Meet her at the Café Amazon flagship and walk Ari’s café lanes, Grand Palace and Wat Pho, a herbal inhaler workshop at WATAPO, Wat Arun, a late lunch facing Wat Arun through sunset, the hop-on hop-off boat past the lit-up temples, % Arabica on the 55th floor, the TSUTAYA bookstore, Khao San and Chinatown at night, then the CentralWorld fireworks.", todo:[
     ["Morning","Eat breakfast: no meal on SL 507"],
-    ["Her","Drop her big bag at Mercure, then BTS Sala Daeng → Siam → Ari (~30 min); leave by ~11:40 to meet at Café Amazon around 12:15"],
+    ["Her","Check out of C’HOUSE and Grab ~10 min to Mercure to drop her big bag, then BTS Sala Daeng → Siam → Ari (~30 min); leave by ~11:40 to meet at Café Amazon around 12:15"],
     ["Wear","Long trousers and covered shoulders: the Grand Palace is strict"],
     ["15:30","WATAPO inhaler workshop at Tha Tien (Klook voucher, both of you)"],
     ["18:20","Be at Tha Chang pier for the hop-on hop-off boat (Klook pass); last boats around 18:30–19:00"],
@@ -1199,7 +1196,7 @@ const budget = [
     ["SL 507, CNX → DMK","After a ₹3,368 travel credit",6039,6039],
     ["FD 3017, DMK → HKT","HSBC portal, about 16% back (approx. fare)",12000,12000],
     ["HSBC best price guarantee refund","Credited back to your card",-1000,-1000],
-    ["Get Hi Hostel deposit","€2.09 on Hostelworld (Together’s ₹135 comes back when you cancel)",210,210],
+    ["Get Hi Hostel deposit","€2.09 on Hostelworld",210,210],
     ["Green Bus 16:00 (unused)","BusOnlineTicket DDVPQA, ฿315, non-refundable",860,860],
     ["Green Bus 18:00, Chiang Rai → Chiang Mai","12Go #ABILGTG, seat 4A, $11.12",950,950],
     ["Mercure Bangkok Surawong, 31 Dec","12,000 Accor points + cash part",1186,1186],
@@ -1245,9 +1242,9 @@ const herBudget = [
   {title:"Thailand", cash:"Online or card means Grab, 12Go and bigger restaurants. She should carry ฿20,000 in cash (the immigration amount); she needs about ฿10,750, so the rest covers you or comes home: hostel balances ฿3,550, entry fees ฿1,450, massages ฿700, street food ฿3,350, shopping ฿1,850.", sub:"Estimates at about ₹2.7 per baht. Shared cabs are split with you. ", rows:[
     ["Sweett Lemon Hostel, Patong","Her bed: ₹690 deposit paid, ฿1,364 cash at the hostel",4365,690,"off"],
     ["Aekkeko Hostel, Phuket Old Town","Her bed: ₹235 deposit paid, ฿502 at the hostel",1610,235,"off"],
-    ["Her hostel in Bangkok, 30 Dec","Estimate",1500,0,"on"],
+    ["C’HOUSE Bangkok, 30 Dec","Her bed near Hua Lamphong (estimate; update with the real price)",1500,0,"on"],
     ["Blue Flow Hostel, Phi Phi, 2 nights","Her half: €8.61 deposit paid, ฿1,700 at check-in",5450,860,"off"],
-    ["Airport and pier cabs","Suvarnabhumi → Siam on 30 Dec, and her half of Siam → DMK, HKT → Mai Khao → Old Town, Patong → HKT",4400,0,"on"],
+    ["Airport and pier cabs","Suvarnabhumi → C’HOUSE (Hua Lamphong) on 30 Dec, and her half of Siam → DMK, HKT → Mai Khao → Old Town, Patong → HKT",4400,0,"on"],
     ["In-city Grab, BTS and ferries","Bangkok on 30–31 Dec, Phi Phi longtails",1500,0,"on"],
     ["Entry fees","Grand Palace ~฿500, Wat Pho ~฿300, Wat Arun ~฿200, Phi Phi island and Viewpoint ~฿70, national park fee ~฿400",3950,0,"off"],
     ["Massages × 2","About ฿350 each",1900,0,"off"],
@@ -1259,7 +1256,6 @@ const herBudget = [
 
 const todos = [
   ["#","This week, till Sun 6 Dec","Peak-week stays and ferries sell out first"],
-  ["herhostel","Her hostel for 30 Dec, near Surawong","Silom, Sam Yan or Chinatown, so she can walk to Mercure on the 31st.", URL_.hostelworld, "Book"],
   ["sanct","Get Angmo’s confirmation for BigBoy (29 Dec) and the cooking class (30 Dec)","Paid ฿2,310 by card on 4 Dec (ref 6H2XPX9W9R). Check their email confirms both dates and pickups, and ask about cancellation.", "https://wa.me/66808216599", "WhatsApp"],
   ["watapo-dec","After Blendory on 29 Dec: cancel the 30 Dec 13:00 backup and WATAPO","Once the 29 Dec 16:00 workshop is done, cancel the backup Blendory slot (30 Dec, 13:00) and WATAPO on Klook (31 Dec, 15:30). Check both cancellation deadlines now: the backup is only about 19 hours after the workshop, and WATAPO about 40 hours, so if either needs more notice, cancel it earlier.", ""],
   ["#","Next week, Mon 7 – Sun 13 Dec","Insurance, cash and paperwork"],
@@ -1277,7 +1273,6 @@ const todos = [
   ["apps","Download apps","Grab, Bolt, 12Go, Google Translate with Thai offline, and offline Google Maps for Chiang Rai, Chiang Mai, Bangkok and Phuket.", ""],
   ["baht-get","Collect the baht and split it","Keep about ฿5,000 in your day bag for the 27th (Grab from CEI, Get Hi, Happy Street) and the rest in a second place.", ""],
   ["#","Mon 21 – Sun 27 Dec","Final checks before you fly"],
-  ["together-cx","Cancel Together Backpackers (319815-581518586)","You’re staying at Get Hi. Free until 23 Dec, 23:59 Thai time; the ₹135 deposit is refunded.", URL_.hostelworld, "Cancel"],
   ["tdac","Submit the TDAC","Within 3 days before arrival: 24–27 Dec for you, 27–30 Dec for her. Official site only (it’s free; ignore paid look-alikes). Also keep at immigration: return flight (6E, 5 Jan), hostel bookings, and ฿20,000 or equivalent cash each.", URL_.tdac, "Open TDAC"],
   ["pack","Pack light: 7 kg","Quick-dry towel, reef-safe sunscreen, a light jacket for Doi Suthep, modest clothes for temples.", ""],
   ["#","During the trip","Bookings on the road"],
@@ -1541,7 +1536,7 @@ const listTab = data => city => `<ul class="stops">${data[city].map((p, i, arr) 
   <span class="t">${p[0]}<br><span style="font-weight:500">${p[1]}</span></span><span class="k">${ic(p[2])}</span>
   <span class="n">${p[3]}${closeTag(p[3],p[5])}<span class="d">${p[4]}</span>${vibeTags(p[5],p[2])}</span><span class="go">${ic("ext")}</span></a>
   ${p[8] ? actInfo(ACT[p[8]]) : ""}${p[6]?`<div class="act">${cta(p[6][0], p[6][1])}</div>`:""}${p[7]?`<div class="act">${optsHtml(p[7])}</div>`:""}</li>`).join("")}</ul>`;
-const GEO = {"San Khong Noi Road Sunday Walking Street Chiang Rai":[19.90115,99.82083],"Clock Tower Chiang Rai":[19.90716,99.83099],"Chiang Rai Clock Tower":[19.90716,99.83099],"Wat Rong Khun White Temple Chiang Rai":[19.82388,99.7629],"Baan Dam Museum Chiang Rai":[19.99115,99.86112],"Wat Huay Pla Kang Chiang Rai":[19.94884,99.80631],"Lalitta Cafe Chiang Rai":[19.94248,99.81129],"Wat Rong Suea Ten Blue Temple Chiang Rai":[19.92336,99.84176],"Chivit Thamma Da Chiang Rai":[19.92174,99.84521],"Wat Phra Kaew Chiang Rai":[19.91166,99.82707],"CAT n A CUP Cat Cafe Chiang Rai":[19.9045,99.83318],"Jetyod Road Chiang Rai":[19.9025,99.8312],"Kalae Cafe Nangnon Coffee Chiang Rai":[19.90596,99.83107],"Wat Umong Chiang Mai":[18.7831,98.95258],"Nimmanhaemin Road Chiang Mai":[18.7983,98.9682],"Yayee Rooftop Bar Chiang Mai":[18.79443,98.96838],"Chiang Mai Night Bazaar":[18.78444,99.00038],"Zoe in Yellow Chiang Mai":[18.79086,98.9906],"Wat Phra That Doi Suthep":[18.8048,98.9217],"Wat Pha Lat Chiang Mai":[18.79923,98.934],"Wat Phra Singh Chiang Mai":[18.78821,98.98138],"Wat Chedi Luang Chiang Mai":[18.78714,98.98678],"Wat Phan Tao Chiang Mai":[18.78779,98.98744],"Wat Sri Suphan Chiang Mai":[18.77854,98.98332],"Tha Phae Gate Chiang Mai":[18.78776,98.99327],"Anchan Vegetarian Restaurant Chiang Mai":[18.79669,98.9655],"Goodsouls Kitchen Chiang Mai":[18.79327,98.98209],"North Gate Jazz Co-Op Chiang Mai":[18.79519,98.987],"Cafe Amazon Experience Flagship Store Ari Bangkok":[13.7797,100.5447],"Soi Ari 1 Bangkok":[13.78383,100.54146],"Grand Palace Bangkok":[13.74935,100.49186],"Wat Pho Bangkok":[13.74635,100.49274],"Wat Arun Bangkok":[13.7439,100.48851],"Tha Tien Pier Bangkok":[13.74579,100.4904],"WATAPO Tha Tien Bangkok":[13.7461,100.4913],"Tha Chang Pier Bangkok":[13.7525,100.4893],"% Arabica Bangkok Empire Tower":[13.72032,100.53015],"TSUTAYA BOOKSTORE One Bangkok":[13.7271,100.54677],"On Store Bangkok One Bangkok":[13.7271,100.54677],"Khao San Road Bangkok":[13.75891,100.49727],"Yaowarat Road Bangkok":[13.74401,100.5048],"CentralWorld Bangkok":[13.74658,100.53904],"ICONSIAM Bangkok":[13.72682,100.51029],"Lumphini Park Bangkok":[13.7306,100.54154],"Supanniga Eating Room Tha Tien Bangkok":[13.7459,100.4909],"Wat Saket Golden Mount Bangkok":[13.75385,100.50669],"Soi Nana Chinatown Bangkok":[13.73985,100.51403],"Talat Noi Bangkok":[13.73345,100.51297],"Mai Khao Beach plane spotting Phuket":[8.111,98.3012],"Thalang Road Phuket Old Town":[7.88478,98.38914],"Khao Rang Viewpoint Phuket":[7.89347,98.37996],"Bangla Road Patong":[7.8936,98.29656],"Patong Beach":[7.89663,98.29543],"Rassada Pier Phuket":[7.87287,98.41478],"Loh Dalum Beach Phi Phi":[7.73983,98.7703],"Phi Phi Viewpoint":[7.74587,98.77803],"Maya Bay Phi Phi Leh":[7.67663,98.76612],"Pileh Lagoon Phi Phi":[7.6831,98.76768],"Bamboo Island Phi Phi":[7.8172,98.7958],"Long Beach Phi Phi":[7.72896,98.7869],"Garlic 1992 Phi Phi":[7.74126,98.77418],"Get Hi Hostel Chiang Rai":[19.90179,99.83049],"Angmo Hostel by Amaka Chiang Mai":[18.78461,98.98743],"Mercure Bangkok Surawong":[13.72781,100.52465],"Aekkeko hostel Phuket":[7.88511,98.38382],"Blue Flow Hostel Phi Phi":[7.7392,98.7712],"Sweett Lemon Hostel Patong":[7.89149,98.29467]};
+const GEO = {"San Khong Noi Road Sunday Walking Street Chiang Rai":[19.90115,99.82083],"Clock Tower Chiang Rai":[19.90716,99.83099],"Chiang Rai Clock Tower":[19.90716,99.83099],"Wat Rong Khun White Temple Chiang Rai":[19.82388,99.7629],"Baan Dam Museum Chiang Rai":[19.99115,99.86112],"Wat Huay Pla Kang Chiang Rai":[19.94884,99.80631],"Lalitta Cafe Chiang Rai":[19.94248,99.81129],"Wat Rong Suea Ten Blue Temple Chiang Rai":[19.92336,99.84176],"Chivit Thamma Da Chiang Rai":[19.92174,99.84521],"Wat Phra Kaew Chiang Rai":[19.91166,99.82707],"CAT n A CUP Cat Cafe Chiang Rai":[19.9045,99.83318],"Jetyod Road Chiang Rai":[19.9025,99.8312],"Kalae Cafe Nangnon Coffee Chiang Rai":[19.90596,99.83107],"Wat Umong Chiang Mai":[18.7831,98.95258],"Nimmanhaemin Road Chiang Mai":[18.7983,98.9682],"Yayee Rooftop Bar Chiang Mai":[18.79443,98.96838],"Chiang Mai Night Bazaar":[18.78444,99.00038],"Zoe in Yellow Chiang Mai":[18.79086,98.9906],"Wat Phra That Doi Suthep":[18.8048,98.9217],"Wat Pha Lat Chiang Mai":[18.79923,98.934],"Wat Phra Singh Chiang Mai":[18.78821,98.98138],"Wat Chedi Luang Chiang Mai":[18.78714,98.98678],"Wat Phan Tao Chiang Mai":[18.78779,98.98744],"Wat Sri Suphan Chiang Mai":[18.77854,98.98332],"Tha Phae Gate Chiang Mai":[18.78776,98.99327],"Anchan Vegetarian Restaurant Chiang Mai":[18.79669,98.9655],"Goodsouls Kitchen Chiang Mai":[18.79327,98.98209],"North Gate Jazz Co-Op Chiang Mai":[18.79519,98.987],"Cafe Amazon Experience Flagship Store Ari Bangkok":[13.7797,100.5447],"Soi Ari 1 Bangkok":[13.78383,100.54146],"Grand Palace Bangkok":[13.74935,100.49186],"Wat Pho Bangkok":[13.74635,100.49274],"Wat Arun Bangkok":[13.7439,100.48851],"Tha Tien Pier Bangkok":[13.74579,100.4904],"WATAPO Tha Tien Bangkok":[13.7461,100.4913],"Tha Chang Pier Bangkok":[13.7525,100.4893],"% Arabica Bangkok Empire Tower":[13.72032,100.53015],"TSUTAYA BOOKSTORE One Bangkok":[13.7271,100.54677],"On Store Bangkok One Bangkok":[13.7271,100.54677],"Khao San Road Bangkok":[13.75891,100.49727],"Yaowarat Road Bangkok":[13.74401,100.5048],"CentralWorld Bangkok":[13.74658,100.53904],"ICONSIAM Bangkok":[13.72682,100.51029],"Lumphini Park Bangkok":[13.7306,100.54154],"Supanniga Eating Room Tha Tien Bangkok":[13.7459,100.4909],"Wat Saket Golden Mount Bangkok":[13.75385,100.50669],"Soi Nana Chinatown Bangkok":[13.73985,100.51403],"Talat Noi Bangkok":[13.73345,100.51297],"Mai Khao Beach plane spotting Phuket":[8.111,98.3012],"Thalang Road Phuket Old Town":[7.88478,98.38914],"Khao Rang Viewpoint Phuket":[7.89347,98.37996],"Bangla Road Patong":[7.8936,98.29656],"Patong Beach":[7.89663,98.29543],"Rassada Pier Phuket":[7.87287,98.41478],"Loh Dalum Beach Phi Phi":[7.73983,98.7703],"Phi Phi Viewpoint":[7.74587,98.77803],"Maya Bay Phi Phi Leh":[7.67663,98.76612],"Pileh Lagoon Phi Phi":[7.6831,98.76768],"Bamboo Island Phi Phi":[7.8172,98.7958],"Long Beach Phi Phi":[7.72896,98.7869],"Garlic 1992 Phi Phi":[7.74126,98.77418],"Get Hi Hostel Chiang Rai":[19.90179,99.83049],"Angmo Hostel by Amaka Chiang Mai":[18.78461,98.98743],"Mercure Bangkok Surawong":[13.72781,100.52465],"Aekkeko hostel Phuket":[7.88511,98.38382],"Blue Flow Hostel Phi Phi":[7.7392,98.7712],"Sweett Lemon Hostel Patong":[7.89149,98.29467],"C'HOUSE Bangkok Hua Lamphong":[13.73992,100.51774]};
 function setupMap() {
   const el = document.getElementById("tripmap"); if (!el) return;
   const CITY = {rai:"Chiang Rai", mai:"Chiang Mai", bkk:"Bangkok", pkt:"Phuket", pp:"Phi Phi"};
@@ -1553,7 +1548,7 @@ function setupMap() {
     for (const c in obj) for (const x of obj[c]) { if (SKIP.has(x[2])) continue;
       add(x[5], src === "food" || FOODI.has(x[2]) ? "food" : "place", c, {t: x[3], m: `${x[0]} · ${x[1]}`, d: x[4]}); } }
   if (typeof BKK_WISH !== "undefined") for (const w of BKK_WISH) add(w[1], "place", "bkk", {t: w[0], m: "Wishlist", d: w[3] || ""});
-  for (const st of stays) { if (/backup|Her hostel/.test(st.name) || !st.city) continue; add(st.q, "home", st.city, {t: st.name, m: st.when, d: st.addr || ""}); }
+  for (const st of stays) { if (/backup/.test(st.name) || !st.city) continue; add(st.q, "home", st.city, {t: st.name, m: st.when, d: st.addr || ""}); }
   const bar = document.getElementById("mapbar"), msg = document.getElementById("mapmsg");
   bar.innerHTML = `<button type="button" class="loc" id="locBtn">📍 Show my location</button><button type="button" data-c="all" aria-pressed="true">All</button>` +
     Object.entries(CITY).map(([k, n]) => `<button type="button" data-c="${k}" aria-pressed="false">${n}</button>`).join("");
